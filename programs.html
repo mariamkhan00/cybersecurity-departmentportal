@@ -1,49 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Undergraduate Programs - QUEST Cyber Security</title>
+<title>Undergraduate Programs | Cyber Security Department | QUEST Nawabshah</title>
 
+<meta name="description" content="Explore the BS Cyber Security undergraduate program at the Department of Cyber Security, QUEST Nawabshah. View program details, eligibility criteria, and career opportunities.">
+
+<!-- FAVICON (Large Size) -->
+<link rel="icon" type="image/png" sizes="512x512" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="192x192" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="apple-touch-icon" href="Department%20of%20Cyber%20Security%20Seal.png">
+
+<!-- LIBRARIES -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 <style>
-
 /* ==============================
-   1. ORIGINAL THEME COLORS
+   THEME VARIABLES (Same as Department)
 ================================ */
-
 :root {
     --primary: #0B72B9;
+    --primary-dark: #084e80;
     --nav-bg: #ffffff;
     --nav-text: #333333;
     --body-bg: #f4f7fb;
     --text-color: #333333;
     --card-bg: #ffffff;
-    --card-border: rgba(0,0,0,0.08);
-    --hero-overlay: rgba(10,25,41,0.60);
-    --hero-text: #ffffff;
-    --contact-bg: #ffffff;
+    --card-border: rgba(0,0,0,.08);
     --footer-bg: #0A1929;
-    --footer-text: #ffffff;
+    --muted: #778394;
 }
 
 body.dark-mode {
     --nav-bg: #0f172a;
     --nav-text: #e2e8f0;
-    --body-bg: #0f172a;
+    --body-bg: #0b1220;
     --text-color: #e2e8f0;
-    --card-bg: #1e293b;
-    --card-border: rgba(255,255,255,0.1);
-    --hero-overlay: rgba(10,25,41,0.85);
-    --hero-text: #ffffff;
-    --contact-bg: #0f172a;
+    --card-bg: #172338;
+    --card-border: rgba(255,255,255,.1);
     --footer-bg: #020617;
-    --footer-text: #e2e8f0;
+    --muted: #a6b4c7;
 }
 
 * {
@@ -52,7 +51,7 @@ body.dark-mode {
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -60,97 +59,200 @@ body {
     font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
     background: var(--body-bg);
     color: var(--text-color);
-    transition: 0.3s;
+    transition: background .3s, color .3s;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
+a {
+    transition: .25s;
+}
 
 /* ==============================
-   2. TOP HEADER
-   SAME AS INDEX PAGE
+   TOP BLUE STRIP (Same as Department)
 ================================ */
-
-.top-header {
-    background: var(--nav-bg);
-    padding: 12px 22px;
+.top-strip {
+    min-height: 34px;
+    padding: 0 6.2%;
+    background: #0B4F91;
+    color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+
+.top-strip-left,
+.top-strip-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.top-strip a {
+    color: white;
+    text-decoration: none;
+}
+
+.top-strip a:hover {
+    color: #bfeaff;
+}
+
+.apply-top {
+    background: #F39A12;
+    padding: 9px 18px;
+    font-weight: 700;
+}
+
+/* ==============================
+   MAIN NAVIGATION (Same as Department)
+================================ */
+.top-header {
+    min-height: 86px;
+    padding: 12px 6.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
     position: sticky;
     top: 0;
     z-index: 2000;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    transition: 0.3s;
+    background: var(--nav-bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
 }
 
 .header-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 .university-logo {
-    width: 53px;
-    height: 53px;
+    width: 57px;
+    height: 57px;
     object-fit: contain;
-    background: white;
+    background: #fff;
     border-radius: 50%;
     padding: 3px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
 }
 
 .brand-name {
     color: var(--nav-text);
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 700;
     line-height: 1.3;
+    white-space: nowrap;
 }
 
 .brand-subtitle {
     color: #888;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
+    letter-spacing: .35px;
 }
 
-.menu-toggle {
-    width: 43px;
-    height: 43px;
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.45vw, 23px);
+    margin-left: auto;
+}
+
+.main-nav a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--primary);
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-drop-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 0;
+}
+
+.nav-drop-trigger i {
+    font-size: 10px;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 205px;
+    padding: 8px;
+    background: var(--nav-bg);
     border: 1px solid var(--card-border);
-    border-radius: 8px;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.16);
+    z-index: 2500;
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+}
+
+.nav-dropdown-menu a:hover {
+    background: rgba(11,114,185,.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle-btn,
+.menu-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
     background: transparent;
     color: var(--nav-text);
-    font-size: 19px;
     cursor: pointer;
-    transition: 0.3s;
+    font-size: 17px;
+    transition: .25s;
 }
 
+.theme-toggle-btn:hover,
 .menu-toggle:hover {
     background: var(--primary);
     color: white;
 }
 
-.theme-toggle-btn {
-    background: transparent;
-    border: 1px solid var(--card-border);
-    color: var(--nav-text);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    cursor: pointer;
+.menu-toggle {
+    display: none;
 }
-
-.theme-toggle-btn:hover {
-    background: var(--primary);
-    color: white;
-}
-
 
 /* ==============================
-   3. LEFT SIDEBAR NAVIGATION
-   SAME AS INDEX PAGE
+   SIDEBAR (Same as Department)
 ================================ */
-
 .sidebar {
     position: fixed;
     top: 0;
@@ -161,8 +263,8 @@ body {
     z-index: 3000;
     padding: 22px 18px;
     overflow-y: auto;
-    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
-    transition: left 0.3s ease;
+    box-shadow: 5px 0 25px rgba(0,0,0,.15);
+    transition: left .3s ease;
 }
 
 .sidebar.active {
@@ -203,7 +305,7 @@ body {
     text-decoration: none;
     font-size: 15px;
     font-weight: 600;
-    transition: 0.25s;
+    cursor: pointer;
 }
 
 .sidebar-link i {
@@ -214,12 +316,8 @@ body {
 
 .sidebar-link:hover,
 .sidebar-link.active {
-    background: rgba(11,114,185,0.12);
+    background: rgba(11,114,185,.12);
     color: var(--primary);
-}
-
-.sidebar-link.dropdown-toggle::after {
-    margin-left: auto;
 }
 
 .submenu {
@@ -238,14 +336,14 @@ body {
 
 .submenu a:hover,
 .submenu a.active {
-    background: rgba(11,114,185,0.12);
+    background: rgba(11,114,185,.12);
     color: var(--primary);
 }
 
 .sidebar-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.45);
+    background: rgba(0,0,0,.45);
     z-index: 2500;
     display: none;
 }
@@ -254,143 +352,357 @@ body {
     display: block;
 }
 
-
 /* ==============================
-   4. PROGRAM PAGE HEADER
+   HERO SECTION (New Look for Program Page)
 ================================ */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    padding: 65px 6.2%;
+    background:
+        linear-gradient(110deg, rgba(4,23,48,.95), rgba(7,70,125,.82)),
+        url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg') center/cover no-repeat;
+}
 
-.page-header {
-    background: var(--primary);
+.page-hero:before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: 5%;
+    top: -100px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 40px rgba(255,255,255,.025),
+                0 0 0 80px rgba(255,255,255,.02);
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
     color: white;
-    padding: 65px 20px 50px;
-    text-align: center;
 }
 
-.page-header h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    font-weight: 750;
-    margin-bottom: 12px;
+.breadcrumb-custom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-bottom: 25px;
+    color: rgba(255,255,255,.75);
 }
 
-.page-header p {
+.breadcrumb-custom a {
+    color: white;
+    text-decoration: none;
+}
+
+.breadcrumb-custom a:hover {
+    color: #5ddcff;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.page-hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    color: white;
+}
+
+.page-hero p {
     font-size: 17px;
-    margin-bottom: 0;
-    opacity: 0.95;
+    line-height: 1.8;
+    color: rgba(255,255,255,.86);
+    max-width: 670px;
+    margin: 0;
 }
 
+.hero-divider {
+    width: 75px;
+    height: 4px;
+    border-radius: 5px;
+    background: #36b9ed;
+    margin-top: 24px;
+}
 
 /* ==============================
-   5. PROGRAM CONTENT
+   PROGRAM CONTENT (New Look)
 ================================ */
-
-.program-section {
-    padding: 65px 0;
+.section {
+    padding: 75px 0;
     flex: 1;
 }
 
-.program-card {
-    background: var(--card-bg);
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    padding: 40px;
-    margin-bottom: 30px;
-    border-left: 5px solid var(--primary);
-    border-top: 1px solid var(--card-border);
-    border-right: 1px solid var(--card-border);
-    border-bottom: 1px solid var(--card-border);
-    transition: 0.3s;
-}
-
-.program-card:hover {
-    box-shadow: 0 14px 35px rgba(11,114,185,0.12);
-    transform: translateY(-3px);
-}
-
-.program-title {
+.section-label {
     color: var(--primary);
-    font-weight: 700;
-    font-size: 27px;
-    margin-bottom: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    display: block;
+    margin-bottom: 12px;
 }
 
-.program-info p {
-    font-size: 1.05rem;
+.section-title {
+    color: var(--text-color);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 auto 42px;
+    max-width: 680px;
     line-height: 1.8;
-    color: var(--text-color);
 }
 
-.program-info h5 {
-    color: var(--text-color);
+/* Program Intro Card */
+.program-intro-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 40px;
+    margin-bottom: 40px;
+    border: 1px solid var(--card-border);
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 8px 25px rgba(0,0,0,.045);
+    transition: .3s;
 }
 
-.program-info ul {
+.program-intro-card:hover {
+    box-shadow: 0 15px 35px rgba(11,114,185,.12);
+}
+
+.program-intro-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0B72B9, #19b9e8);
+    color: white;
+    font-size: 37px;
+    box-shadow: 0 10px 25px rgba(11,114,185,.2);
+    margin-bottom: 25px;
+}
+
+.program-intro-card h2 {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.program-intro-card p {
+    font-size: 16px;
     line-height: 1.9;
     color: var(--text-color);
+    opacity: .9;
+    margin-bottom: 0;
 }
 
-.program-info li {
+/* Program Details Grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 35px 0;
+}
+
+.detail-item {
+    background: var(--body-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    transition: .3s;
+}
+
+.detail-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(11,114,185,.4);
+    box-shadow: 0 10px 25px rgba(11,114,185,.1);
+}
+
+.detail-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11,114,185,.12);
+    color: var(--primary);
+    font-size: 22px;
+    margin: 0 auto 15px;
+    transition: .3s;
+}
+
+.detail-item:hover .detail-icon {
+    background: var(--primary);
+    color: white;
+    transform: rotate(-5deg);
+}
+
+.detail-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     margin-bottom: 8px;
 }
 
+.detail-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+}
 
-/* ==============================
-   6. PROGRAM BADGES
-================================ */
+/* Info Sections */
+.info-section {
+    margin-bottom: 35px;
+}
 
-.badge-custom {
-    background: #e3f2fd;
+.info-section h4 {
     color: var(--primary);
-    padding: 9px 15px;
-    border-radius: 20px;
-    font-weight: 600;
-    display: inline-block;
-    margin: 5px;
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-section h4 i {
+    font-size: 18px;
+}
+
+.info-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-section ul li {
+    padding: 12px 0 12px 35px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.info-section ul li:last-child {
+    border-bottom: none;
+}
+
+.info-section ul li:before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* Career Cards */
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.career-card {
+    background: var(--body-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(11,114,185,.4);
+    box-shadow: 0 10px 25px rgba(11,114,185,.1);
+}
+
+.career-card i {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.career-card span {
     font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
 }
 
-body.dark-mode .badge-custom {
-    background: #334155;
-    color: #e2e8f0;
+/* CTA Button */
+.cta-section {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 35px;
+    border-top: 1px solid var(--card-border);
 }
-
-body.dark-mode .text-muted {
-    color: #cbd5e1 !important;
-}
-
-
-/* ==============================
-   7. CURRICULUM BUTTON
-================================ */
 
 .btn-program {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     background: var(--primary);
-    border: none;
-    color: #ffffff;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-weight: 600;
+    color: white;
+    padding: 15px 32px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
     text-decoration: none;
-    display: inline-block;
-    transition: 0.25s ease;
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(11,114,185,.3);
 }
 
 .btn-program:hover {
-    background: #084e80;
-    color: #ffffff;
+    background: var(--primary-dark);
+    color: white;
     transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(11,114,185,.4);
 }
 
-
 /* ==============================
-   8. FOOTER
-   SAME AS INDEX PAGE
+   FOOTER (Same as Department)
 ================================ */
-
 footer {
     background: var(--footer-bg);
-    color: var(--footer-text);
+    color: white;
     text-align: center;
-    padding: 30px 15px;
+    padding: 35px 15px;
     margin-top: auto;
 }
 
@@ -398,425 +710,523 @@ footer p {
     margin: 5px;
 }
 
-footer .developer {
-    font-size: 0.8rem;
-    color: #888;
-    margin-top: 10px;
+.footer-credit {
+    font-size: 13px;
+    color: #aab5c5;
+    margin-top: 12px;
 }
 
-
 /* ==============================
-   9. DARK MODE FIXES
+   DARK MODE FIXES
 ================================ */
-
-body.dark-mode .program-card {
+body.dark-mode .program-intro-card {
     background: var(--card-bg);
     border-color: var(--card-border);
     border-left-color: var(--primary);
 }
 
-body.dark-mode .program-info p,
-body.dark-mode .program-info ul,
-body.dark-mode .program-info h5 {
-    color: var(--text-color);
+body.dark-mode .detail-item,
+body.dark-mode .career-card {
+    background: var(--card-bg);
 }
 
-body.dark-mode .submenu a:hover {
-    background: rgba(255,255,255,0.1);
+body.dark-mode .info-section ul li {
+    border-bottom-color: var(--card-border);
 }
-
 
 /* ==============================
-   10. MOBILE RESPONSIVE
+   ANIMATIONS
 ================================ */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-@media(max-width:768px) {
+.page-hero-content {
+    animation: fadeUp .8s ease both;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+@media(max-width:1200px) {
+    .top-header {
+        padding-left: 2.5%;
+        padding-right: 2.5%;
+        gap: 12px;
+    }
+
+    .main-nav {
+        gap: 9px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+}
+
+@media(max-width:900px) {
+    .top-strip {
+        padding: 7px 16px;
+    }
+
+    .top-strip-left span,
+    .top-strip-right {
+        display: none;
+    }
 
     .top-header {
-        padding: 10px 12px;
+        min-height: 76px;
+        padding: 10px 16px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .page-hero {
+        min-height: 340px;
+        padding: 50px 6%;
+    }
+}
+
+@media(max-width:768px) {
+    .top-strip {
+        font-size: 11px;
+    }
+
+    .top-strip-left {
+        gap: 12px;
     }
 
     .brand-name {
         font-size: 14px;
+        white-space: normal;
     }
 
     .brand-subtitle {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .university-logo {
-        width: 43px;
-        height: 43px;
+        width: 45px;
+        height: 45px;
     }
 
     .header-left {
         gap: 9px;
     }
 
-    .page-header {
-        padding: 50px 15px 40px;
+    .nav-actions {
+        gap: 7px;
     }
 
-    .page-header h1 {
-        font-size: 28px;
+    .theme-toggle-btn,
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
     }
 
-    .program-section {
-        padding: 40px 0;
+    .page-hero {
+        min-height: 350px;
+        padding: 45px 22px;
     }
 
-    .program-card {
-        padding: 25px 20px;
+    .page-hero h1 {
+        font-size: 34px;
     }
 
-    .program-title {
+    .page-hero p {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 48px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .program-intro-card {
+        padding: 28px 22px;
+    }
+
+    .program-intro-card h2 {
         font-size: 23px;
     }
 
-    .program-info p {
-        font-size: 1rem;
+    .details-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
     }
 
-    .theme-toggle-btn {
-        width: 37px;
-        height: 37px;
+    .career-grid {
+        grid-template-columns: 1fr 1fr;
     }
-
 }
 
+@media(max-width:480px) {
+    .top-strip-left {
+        gap: 9px;
+    }
+
+    .top-strip-left a {
+        font-size: 10px;
+    }
+
+    .page-hero h1 {
+        font-size: 29px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-program {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- ==============================
+     TOP BLUE STRIP (Same as Department)
+================================ -->
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk">
+            <i class="fas fa-envelope me-1"></i> info@quest.edu.pk
+        </a>
+        <a href="tel:+922449370367">
+            <i class="fas fa-phone me-1"></i> +92 244 9370367
+        </a>
+    </div>
+
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">
+            QUEST Official Website
+            <i class="fas fa-external-link-alt ms-1"></i>
+        </a>
+
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">
+            APPLY NOW <i class="fas fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+</div>
 
 <!-- ==============================
-     HEADER WITH UNIVERSITY LOGO
-     SAME AS INDEX PAGE
+     HEADER (Same as Department)
 ================================ -->
-
 <header class="top-header">
 
     <div class="header-left">
 
-        <button class="menu-toggle"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu">
-
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation">
             <i class="fas fa-bars"></i>
-
         </button>
 
         <img
-        src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-        alt="QUEST University Logo"
-        class="university-logo">
+            src="Department%20of%20Cyber%20Security%20Seal.png"
+            alt="Department of Cyber Security Logo"
+            class="university-logo">
 
         <div>
-
-            <div class="brand-name">
-                Cyber Security Department
-            </div>
-
-            <div class="brand-subtitle">
-                QUEST Nawabshah
-            </div>
-
+            <div class="brand-name">Cyber Security Department</div>
+            <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
 
     </div>
 
+    <nav class="main-nav" aria-label="Main navigation">
 
-    <button class="theme-toggle-btn"
-            onclick="toggleTheme()"
-            title="Change Theme">
+        <a href="index.html">Home</a>
 
-        <i class="fas fa-moon" id="theme-icon"></i>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger">
+                About <i class="fas fa-chevron-down"></i>
+            </a>
 
-    </button>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
+                <a href="department.html">Department</a>
+                <a href="labs.html">Laboratories</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger active">
+                Programs <i class="fas fa-chevron-down"></i>
+            </a>
+
+            <div class="nav-dropdown-menu">
+                <a href="programs.html" class="active">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
 
 </header>
 
-
 <!-- ==============================
-     SIDEBAR OVERLAY
+     MOBILE SIDEBAR (Same as Department)
 ================================ -->
-
-<div class="sidebar-overlay"
-     id="sidebarOverlay"
-     onclick="closeSidebar()">
-</div>
-
-
-<!-- ==============================
-     LEFT SIDEBAR MENU
-     SAME AS INDEX PAGE
-================================ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 <aside class="sidebar" id="sidebar">
 
     <div class="sidebar-header">
-
         <div class="sidebar-heading">
-            <i class="fas fa-shield-halved me-2"></i>
-            Navigation
+            <i class="fas fa-shield-halved me-2"></i> Navigation
         </div>
 
-        <button class="sidebar-close"
-                onclick="closeSidebar()">
-
+        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
             <i class="fas fa-times"></i>
-
         </button>
-
     </div>
 
-
-    <!-- HOME -->
-
-    <a href="index.html" class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-home"></i>
-        Home
-
+    <a href="index.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-home"></i> Home
     </a>
 
-
-    <!-- ABOUT DROPDOWN -->
-
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse"
-       href="#aboutMenu"
-       role="button"
-       aria-expanded="false">
-
-        <i class="fas fa-university"></i>
-        About
-
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#aboutMenu" role="button">
+        <i class="fas fa-university"></i> About
     </a>
 
     <div class="collapse submenu" id="aboutMenu">
-
-        <a href="chairman.html">
-            <i class="fas fa-user-tie me-2"></i>
-            Chairman
-        </a>
-
-        <a href="department.html">
-            <i class="fas fa-building me-2"></i>
-            Department
-        </a>
-
-        <a href="labs.html">
-            <i class="fas fa-microscope me-2"></i>
-            Laboratories
-        </a>
-
+        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman &amp; Dean</a>
+        <a href="department.html"><i class="fas fa-shield-halved me-2"></i> Department</a>
+        <a href="labs.html"><i class="fas fa-microscope me-2"></i> Laboratories</a>
     </div>
 
-
-    <!-- PROGRAMS DROPDOWN -->
-
-    <a class="sidebar-link dropdown-toggle active"
-       data-bs-toggle="collapse"
-       href="#programMenu"
-       role="button"
-       aria-expanded="true">
-
-        <i class="fas fa-graduation-cap"></i>
-        Programs
-
+    <a class="sidebar-link active" data-bs-toggle="collapse" href="#programMenu" role="button">
+        <i class="fas fa-graduation-cap"></i> Programs
     </a>
 
-    <div class="collapse submenu show" id="programMenu">
-
-        <a href="programs.html" class="active">
-            🎓 Undergraduate (BS)
-        </a>
-
-        <a href="curriculum.html">
-            📚 Curriculum
-        </a>
-
-        <a href="timetable.html">
-            🗓️ Timetable
-        </a>
-
+    <div class="collapse show submenu" id="programMenu">
+        <a href="programs.html" class="active"><i class="fas fa-book me-2"></i> Undergraduate (BS)</a>
+        <a href="curriculum.html"><i class="fas fa-list me-2"></i> Curriculum</a>
+        <a href="timetable.html"><i class="fas fa-calendar me-2"></i> Timetable</a>
     </div>
 
-
-    <!-- PEOPLE -->
-
-    <a href="people.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-users"></i>
-        People
-
+    <a href="people.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-users"></i> People
     </a>
 
-
-    <!-- RESEARCH -->
-
-    <a href="research.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-flask"></i>
-        Research
-
+    <a href="research.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-flask"></i> Research
     </a>
 
-
-    <!-- EVENTS -->
-
-    <a href="events.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-calendar-alt"></i>
-        Events
-
+    <a href="events.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-calendar-alt"></i> Events
     </a>
 
-
-    <!-- CONTACT -->
-
-    <a href="index.html#contact"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-envelope"></i>
-        Contact
-
+    <a href="index.html#contact" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-envelope"></i> Contact
     </a>
 
 </aside>
 
-
 <!-- ==============================
-     PAGE HEADER
+     HERO SECTION (New Look)
 ================================ -->
+<section class="page-hero">
 
-<section class="page-header">
+    <div class="page-hero-content">
 
-    <div class="container">
+        <div class="breadcrumb-custom">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Programs</span>
+            <i class="fas fa-chevron-right"></i>
+            <span>Undergraduate</span>
+        </div>
 
-        <h1>
-            Undergraduate Program
-        </h1>
+        <span class="hero-label">
+            <i class="fas fa-graduation-cap me-2"></i>
+            UNDERGRADUATE PROGRAM
+        </span>
+
+        <h1>BS Cyber<br>Security</h1>
 
         <p>
-            Bachelor of Science in Cyber Security
+            A 4-year degree program designed to prepare students
+            for the growing cybersecurity industry with hands-on
+            skills and industry-relevant knowledge.
         </p>
+
+        <div class="hero-divider"></div>
 
     </div>
 
 </section>
 
-
 <!-- ==============================
-     MAIN PROGRAM CONTENT
+     MAIN PROGRAM CONTENT (New Look)
 ================================ -->
-
-<main class="program-section">
+<main class="section">
 
     <div class="container">
+
+        <span class="section-label">Program Overview</span>
+
+        <h2 class="section-title">Bachelor of Science in Cyber Security</h2>
+
+        <p class="section-subtitle">
+            Equipping students with the knowledge and skills to protect
+            computer systems, networks, and data from cyber threats.
+        </p>
 
         <div class="row">
 
             <div class="col-lg-10 mx-auto">
 
-                <div class="program-card">
+                <div class="program-intro-card">
 
-                    <h2 class="program-title">
-                        BS Cyber Security
-                    </h2>
+                    <div class="program-intro-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
 
-                    <div class="program-info">
+                    <h2>BS Cyber Security</h2>
 
-                        <p>
-                            The Bachelor of Science in Cyber Security is a 4-year
-                            degree program designed to prepare students for the
-                            growing cybersecurity industry. The program equips
-                            students with the knowledge and skills to protect
-                            computer systems, networks, and data from cyber threats.
-                        </p>
+                    <p>
+                        The Bachelor of Science in Cyber Security is a 4-year
+                        degree program designed to prepare students for the
+                        growing cybersecurity industry. The program equips
+                        students with the knowledge and skills to protect
+                        computer systems, networks, and data from cyber threats.
+                    </p>
 
+                    <!-- Program Details -->
+                    <div class="details-grid">
 
-                        <!-- PROGRAM DETAILS -->
-
-                        <h5 class="mt-4 fw-bold">
-                            Program Details:
-                        </h5>
-
-                        <div class="d-flex flex-wrap mb-3">
-
-                            <span class="badge-custom">
-                                Duration: 4 Years (8 Semesters)
-                            </span>
-
-                            <span class="badge-custom">
-                                Credit Hours: 135
-                            </span>
-
-                            <span class="badge-custom">
-                                Degree: BS Cyber Security
-                            </span>
-
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="detail-label">Duration</div>
+                            <div class="detail-value">4 Years (8 Semesters)</div>
                         </div>
 
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="detail-label">Credit Hours</div>
+                            <div class="detail-value">135</div>
+                        </div>
 
-                        <!-- ELIGIBILITY -->
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="detail-label">Degree</div>
+                            <div class="detail-value">BS Cyber Security</div>
+                        </div>
 
-                        <h5 class="mt-4 fw-bold">
-                            Eligibility Criteria:
-                        </h5>
+                    </div>
 
-                        <ul class="text-muted">
-
-                            <li>
-                                FSc Pre-Engineering with minimum 60% marks.
-                            </li>
-
-                            <li>
-                                Must pass the university entry test / interview.
-                            </li>
-
+                    <!-- Eligibility -->
+                    <div class="info-section">
+                        <h4><i class="fas fa-check-circle"></i> Eligibility Criteria</h4>
+                        <ul>
+                            <li>FSc Pre-Engineering with minimum 60% marks.</li>
+                            <li>Must pass the university entry test / interview.</li>
                         </ul>
+                    </div>
 
-
-                        <!-- CAREER OPPORTUNITIES -->
-
-                        <h5 class="mt-4 fw-bold">
-                            Career Opportunities:
-                        </h5>
-
-                        <p>
-                            Graduates can work as Security Analysts,
-                            Penetration Testers, Digital Forensics Experts,
-                            SOC Analysts, and Network Security Engineers
-                            in public and private sectors.
+                    <!-- Career Opportunities -->
+                    <div class="info-section">
+                        <h4><i class="fas fa-briefcase"></i> Career Opportunities</h4>
+                        <p style="font-size: 15px; line-height: 1.8; color: var(--text-color); opacity: .9; margin-bottom: 20px;">
+                            Graduates can work in public and private sectors as:
                         </p>
 
+                        <div class="career-grid">
 
-                        <!-- CURRICULUM BUTTON -->
+                            <div class="career-card">
+                                <i class="fas fa-user-secret"></i>
+                                <span>Security Analyst</span>
+                            </div>
 
-                        <div class="mt-4">
+                            <div class="career-card">
+                                <i class="fas fa-bug"></i>
+                                <span>Penetration Tester</span>
+                            </div>
 
-                            <a href="curriculum.html"
-                               class="btn-program">
+                            <div class="career-card">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Digital Forensics Expert</span>
+                            </div>
 
-                                <i class="fas fa-book-open me-2"></i>
+                            <div class="career-card">
+                                <i class="fas fa-desktop"></i>
+                                <span>SOC Analyst</span>
+                            </div>
 
-                                View Full Curriculum
+                            <div class="career-card">
+                                <i class="fas fa-network-wired"></i>
+                                <span>Network Security Engineer</span>
+                            </div>
 
-                            </a>
+                            <div class="career-card">
+                                <i class="fas fa-lock"></i>
+                                <span>Cybersecurity Consultant</span>
+                            </div>
 
                         </div>
+                    </div>
 
+                    <!-- CTA -->
+                    <div class="cta-section">
+                        <a href="curriculum.html" class="btn-program">
+                            <i class="fas fa-book-open"></i>
+                            View Full Curriculum
+                        </a>
                     </div>
 
                 </div>
@@ -829,12 +1239,9 @@ body.dark-mode .submenu a:hover {
 
 </main>
 
-
 <!-- ==============================
-     FOOTER
-     SAME AS INDEX PAGE
+     FOOTER (Same as Department)
 ================================ -->
-
 <footer>
 
     <p>
@@ -842,116 +1249,63 @@ body.dark-mode .submenu a:hover {
         All Rights Reserved.
     </p>
 
-    <p class="developer">
+    <p class="footer-credit">
         Developed by Mariam Khan
     </p>
 
 </footer>
 
-
 <!-- ==============================
-     BOOTSTRAP JS
+     SCRIPTS
 ================================ -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-
-<!-- ==============================
-     JAVASCRIPT
-================================ -->
 
 <script>
 
 /* ==============================
-   DARK / LIGHT MODE
+   THEME (Same as Department)
 ================================ */
+function applyTheme(theme) {
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+    const icon = document.getElementById('theme-icon');
+    if (icon) {
+        icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+}
 
 function toggleTheme() {
-
-    const body = document.body;
-    const icon = document.getElementById('theme-icon');
-
-    body.classList.toggle('dark-mode');
-
-    if (body.classList.contains('dark-mode')) {
-
-        localStorage.setItem('theme', 'dark');
-
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
-
-    } else {
-
-        localStorage.setItem('theme', 'light');
-
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-
-    }
-
+    const newTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
 }
 
-
-/* RESTORE SAVED THEME */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const savedTheme = localStorage.getItem('theme');
-
-    const icon = document.getElementById('theme-icon');
-
-    if (savedTheme === 'dark') {
-
-        document.body.classList.add('dark-mode');
-
-        if (icon) {
-
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-
-        }
-
-    }
-
+document.addEventListener('DOMContentLoaded', function() {
+    applyTheme(localStorage.getItem('theme') || 'light');
 });
 
+window.addEventListener('storage', function(event) {
+    if (event.key === 'theme') {
+        applyTheme(event.newValue || 'light');
+    }
+});
 
 /* ==============================
-   SIDEBAR OPEN
+   SIDEBAR (Same as Department)
 ================================ */
-
 function toggleSidebar() {
-
     document.getElementById('sidebar').classList.add('active');
-
     document.getElementById('sidebarOverlay').classList.add('active');
-
 }
-
-
-/* ==============================
-   SIDEBAR CLOSE
-================================ */
 
 function closeSidebar() {
-
     document.getElementById('sidebar').classList.remove('active');
-
     document.getElementById('sidebarOverlay').classList.remove('active');
-
 }
 
-
-/* CLOSE SIDEBAR WITH ESCAPE KEY */
-
 document.addEventListener('keydown', function(event) {
-
     if (event.key === 'Escape') {
-
         closeSidebar();
-
     }
-
 });
 
 </script>

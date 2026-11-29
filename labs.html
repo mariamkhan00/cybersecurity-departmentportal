@@ -36,6 +36,11 @@
     --navy: #0A1929;
     --shadow: 0 12px 35px rgba(15, 50, 80, .09);
     --radius: 18px;
+    --nav-bg: #ffffff;
+    --nav-text: #333333;
+    --card-border: rgba(0,0,0,0.08);
+    --footer-bg: #0A1929;
+    --footer-text: #ffffff;
 }
 
 html {
@@ -65,199 +70,228 @@ body.dark-mode {
     --border: #263d51;
     --navy: #050e18;
     --shadow: 0 12px 35px rgba(0,0,0,.22);
+    --nav-bg: #0f172a;
+    --nav-text: #e2e8f0;
+    --card-border: rgba(255,255,255,0.1);
+    --footer-bg: #020617;
+    --footer-text: #e2e8f0;
 }
 
-/* TOP BLUE STRIP */
+/* ==============================
+   HOME-STYLE TOP STRIP + HEADER
+================================ */
+
 .top-strip {
+    min-height: 34px;
+    padding: 0 6.2%;
     background: #0B4F91;
     color: #fff;
-    padding: 9px 6.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
     font-size: 12px;
     position: relative;
     z-index: 1002;
 }
 
-.top-strip-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.top-contact {
+.top-strip-left,
+.top-strip-right {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
 .top-strip a {
     color: #fff;
     text-decoration: none;
-    transition: opacity .2s;
+    transition: .2s;
 }
 
 .top-strip a:hover {
-    opacity: .75;
+    color: #bfeaff;
 }
 
 .top-strip i {
     margin-right: 6px;
 }
 
-.apply-btn {
-    background: #fff;
-    color: #0B4F91 !important;
-    padding: 6px 15px;
-    border-radius: 5px;
+.top-strip .apply-top {
+    background: #F39A12;
+    padding: 9px 18px;
+    margin-left: 4px;
     font-weight: 700;
+    letter-spacing: .3px;
+    border-radius: 4px;
 }
 
-/* MAIN NAVBAR */
-.main-navbar {
+.top-strip .apply-top:hover {
+    background: #e48800;
+    color: #fff;
+}
+
+.top-header {
     min-height: 86px;
     padding: 12px 6.2%;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 22px;
     position: sticky;
     top: 0;
     z-index: 1001;
+    background: var(--nav-bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
     transition: background .3s;
-    box-shadow: 0 4px 18px rgba(0,0,0,.035);
 }
 
-.brand {
+.header-left {
     display: flex;
     align-items: center;
-    gap: 13px;
-    text-decoration: none;
-    color: var(--text);
-    min-width: 230px;
+    gap: 12px;
+    flex: 0 0 auto;
 }
 
-.brand img {
-    width: 59px;
-    height: 59px;
+.header-left .menu-toggle {
+    display: none;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--nav-text);
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.header-left .menu-toggle:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.university-logo {
+    width: 55px;
+    height: 55px;
     object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 3px;
 }
 
-.brand-text strong {
-    display: block;
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.2;
+.brand-name {
+    color: var(--nav-text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
 }
 
-.brand-text small {
-    color: var(--muted);
+.brand-subtitle {
+    color: #888;
     font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: .35px;
 }
 
-.desktop-nav {
+.main-nav {
     display: flex;
     align-items: center;
-    gap: 20px;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.45vw, 23px);
+    margin-left: auto;
 }
 
-.desktop-nav > a,
-.nav-dropdown > a {
+.main-nav a {
+    color: var(--nav-text);
     text-decoration: none;
-    color: var(--text);
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
     transition: color .2s;
 }
 
-.desktop-nav > a:hover,
-.nav-dropdown > a:hover,
-.desktop-nav a.active {
+.main-nav a:hover,
+.main-nav a.active {
     color: var(--primary);
 }
 
 .nav-dropdown {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
-.nav-dropdown > a i {
+.nav-drop-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 0;
+}
+
+.nav-drop-trigger i {
     font-size: 10px;
-    margin-left: 4px;
+    transition: transform .2s;
 }
 
-.dropdown-menu-custom {
+.nav-dropdown-menu {
     display: none;
     position: absolute;
     top: 100%;
-    left: -15px;
+    left: 0;
     min-width: 205px;
-    padding: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    z-index: 1005;
-    margin-top: 15px;
+    padding: 8px;
+    background: var(--nav-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.16);
+    z-index: 2500;
 }
 
-.nav-dropdown:hover .dropdown-menu-custom,
-.nav-dropdown:focus-within .dropdown-menu-custom {
-    display: block;
-}
-
-.dropdown-menu-custom a {
+.nav-dropdown-menu a {
     display: block;
     padding: 10px 12px;
     border-radius: 7px;
-    text-decoration: none;
-    color: var(--text);
     font-size: 13px;
 }
 
-.dropdown-menu-custom a:hover,
-.dropdown-menu-custom a.active {
-    background: var(--surface-2);
-    color: var(--primary);
+.nav-dropdown-menu a:hover {
+    background: rgba(11,114,185,.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}
+
+.nav-dropdown:hover .nav-drop-trigger i {
+    transform: rotate(180deg);
 }
 
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 10px;
 }
 
-.theme-toggle,
-.menu-toggle {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    width: 39px;
-    height: 39px;
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--nav-text);
     border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    width: 42px;
+    height: 42px;
     cursor: pointer;
     transition: .25s;
 }
 
-.theme-toggle:hover,
-.menu-toggle:hover {
+.theme-toggle-btn:hover {
     background: var(--primary);
-    color: #fff;
+    color: white;
 }
 
-.menu-toggle {
-    display: none;
-    font-size: 17px;
-}
-
-/* MOBILE SIDEBAR */
+/* MOBILE SIDEBAR (labs page original) */
 .sidebar-overlay {
     position: fixed;
     inset: 0;
@@ -864,28 +898,25 @@ body.dark-mode {
     font-size: 13px;
 }
 
-/* FOOTER */
+/* HOME-STYLE FOOTER */
 .site-footer {
-    background: #0A1929;
-    color: #d5e0eb;
-    padding: 35px 6.2%;
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 30px 15px;
 }
 
-.footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+.site-footer p {
+    margin: 5px;
 }
 
-.footer-inner p {
-    margin: 0;
-    font-size: 12px;
-    color: #a9bacb;
+.site-footer .footer-note {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
 }
 
-.footer-inner a {
+.site-footer a {
     color: #65bdf4;
     text-decoration: none;
     font-weight: 700;
@@ -919,12 +950,15 @@ body.dark-mode {
 }
 
 @media (max-width: 1150px) {
-    .desktop-nav {
-        gap: 12px;
+    .main-nav {
+        gap: 10px;
     }
 
-    .desktop-nav > a,
-    .nav-dropdown > a {
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .nav-dropdown-menu a {
         font-size: 12px;
     }
 
@@ -934,16 +968,31 @@ body.dark-mode {
 }
 
 @media (max-width: 900px) {
-    .desktop-nav {
+    .top-strip-left {
+        gap: 12px;
+    }
+
+    .top-strip-left span {
         display: none;
     }
 
-    .menu-toggle {
-        display: inline-flex;
+    .top-strip-right {
+        display: none;
     }
 
-    .main-navbar {
-        padding: 12px 5%;
+    .header-left .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .top-header {
+        min-height: 76px;
+        padding: 10px 16px;
     }
 
     .feature-grid {
@@ -965,7 +1014,7 @@ body.dark-mode {
 
 @media (max-width: 600px) {
     .top-strip {
-        padding: 9px 5%;
+        padding: 7px 16px;
     }
 
     .top-strip-inner {
@@ -1046,9 +1095,32 @@ body.dark-mode {
         font-size: 23px;
     }
 
-    .footer-inner {
-        flex-direction: column;
-        text-align: center;
+    .site-footer {
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-name {
+        font-size: 14px;
+        white-space: normal;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
+    }
+
+    .university-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .header-left {
+        gap: 9px;
+    }
+
+    .nav-actions {
+        gap: 7px;
     }
 }
 
@@ -1058,7 +1130,7 @@ body.dark-mode {
         grid-template-columns: 1fr;
     }
 
-    .theme-toggle,
+    .theme-toggle-btn,
     .menu-toggle {
         width: 35px;
         height: 35px;
@@ -1077,82 +1149,65 @@ body.dark-mode {
 
 <body>
 
-<!-- TOP STRIP -->
+<!-- HOME-STYLE TOP STRIP -->
 <div class="top-strip">
-    <div class="top-strip-inner">
-        <div class="top-contact">
-            <span><i class="fa-solid fa-envelope"></i> info@quest.edu.pk</span>
-            <span><i class="fa-solid fa-phone"></i> +92 244 9370367</span>
-        </div>
-
-        <div class="top-contact top-extra">
-            <a href="https://quest.edu.pk/" target="_blank" rel="noopener">
-                <i class="fa-solid fa-globe"></i> QUEST Official Website
-            </a>
-            <a href="https://quest.edu.pk/" target="_blank" rel="noopener" class="apply-btn">
-                Apply Now
-            </a>
-        </div>
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
+        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
+    </div>
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
 </div>
 
-<!-- MAIN NAVBAR -->
-<header class="main-navbar">
-
-    <a href="index.html" class="brand">
+<!-- HOME-STYLE MAIN HEADER -->
+<header class="top-header">
+    <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
         <img src="Department%20of%20Cyber%20Security%20Seal.png"
-             alt="Cyber Security Department Logo">
-        <div class="brand-text">
-            <strong>Cyber Security Department</strong>
-            <small>QUEST Nawabshah</small>
+             alt="QUEST Department of Cyber Security Seal" class="university-logo">
+        <div>
+            <div class="brand-name">Cyber Security Department</div>
+            <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
-    </a>
+    </div>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
-
+    <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-
         <div class="nav-dropdown">
-            <a href="department.html" class="active">
-                About <i class="fa-solid fa-chevron-down"></i>
-            </a>
-            <div class="dropdown-menu-custom">
-                <a href="chairman.html">Chairman & Dean</a>
+            <a href="department.html" class="nav-drop-trigger active">About <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
                 <a href="department.html">Department</a>
-                <a href="labs.html" class="active">Laboratories</a>
+                <a href="labs.html">Laboratories</a>
             </div>
         </div>
-
         <div class="nav-dropdown">
-            <a href="programs.html">
-                Programs <i class="fa-solid fa-chevron-down"></i>
-            </a>
-            <div class="dropdown-menu-custom">
-                <a href="programs.html">Undergraduate BS</a>
+            <a href="programs.html" class="nav-drop-trigger">Programs <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
                 <a href="curriculum.html">Curriculum</a>
                 <a href="timetable.html">Timetable</a>
             </div>
         </div>
-
         <a href="people.html">People</a>
         <a href="research.html">Research</a>
         <a href="events.html">Events</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
     </nav>
 
     <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <i class="fa-solid fa-moon"></i>
-        </button>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-            <i class="fa-solid fa-bars"></i>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Change theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
         </button>
     </div>
 </header>
 
 <!-- MOBILE SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 <aside class="mobile-sidebar" id="mobileSidebar">
     <div class="sidebar-head">
@@ -1161,7 +1216,7 @@ body.dark-mode {
                  alt="Department Logo">
             <span>Cyber Security<br>Department</span>
         </div>
-        <button class="close-sidebar" id="closeSidebar" aria-label="Close menu">
+        <button class="close-sidebar" id="closeSidebar" aria-label="Close menu" onclick="closeSidebar()">
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
@@ -1635,18 +1690,15 @@ body.dark-mode {
     </div>
 </section>
 
-<!-- FOOTER -->
+<!-- HOME-STYLE FOOTER -->
 <footer class="site-footer">
-    <div class="footer-inner">
-        <p>
-            © 2026 Cyber Security Department, QUEST. All Rights Reserved.
-        </p>
+    <p>
+        © 2026 Cyber Security Department, QUEST. All Rights Reserved.
+    </p>
 
-        <p>
-            Developed by
-            <a href="index.html">Mariam Khan</a>
-        </p>
-    </div>
+    <p class="footer-note">
+        Developed by <a href="index.html">Mariam Khan</a>
+    </p>
 </footer>
 
 <!-- BACK TO TOP -->

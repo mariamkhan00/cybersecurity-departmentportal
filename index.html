@@ -752,6 +752,171 @@ body.dark-mode .submenu a:hover {
     }
 }
 
+
+/* ==============================
+   UPDATED TOP BAR + HORIZONTAL NAV
+   Original theme and typography preserved
+================================ */
+.top-strip {
+    min-height: 34px;
+    padding: 0 6.2%;
+    background: #0B4F91;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+.top-strip-left, .top-strip-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.top-strip a {
+    color: #fff;
+    text-decoration: none;
+    transition: .2s;
+}
+.top-strip a:hover { color: #bfeaff; }
+.top-header {
+    min-height: 86px;
+    padding: 12px 6.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    background: var(--nav-bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+.header-left { flex: 0 0 auto; gap: 12px; }
+.header-left .menu-toggle { display: none; }
+.university-logo { width: 55px; height: 55px; }
+.brand-name { font-size: 19px; white-space: nowrap; }
+.brand-subtitle { font-size: 11px; letter-spacing: .35px; }
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.45vw, 23px);
+    margin-left: auto;
+}
+.main-nav a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .2s;
+}
+.main-nav a:hover, .main-nav a.active { color: var(--primary); }
+.main-nav .assistant-nav {
+    color: #fff;
+    background: linear-gradient(110deg, #19b9e8, #7461f5);
+    padding: 10px 15px;
+    border-radius: 24px;
+    box-shadow: 0 5px 13px rgba(50,130,220,.22);
+}
+.main-nav .assistant-nav:hover { color: #fff; transform: translateY(-1px); }
+.nav-actions { display:flex; align-items:center; gap:10px; }
+.nav-search {
+    width: 42px; height: 42px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--card-border);
+    border-radius:10px; color:var(--nav-text);
+    text-decoration:none;
+}
+.nav-search:hover { background:var(--primary); color:#fff; }
+.theme-toggle-btn { flex:0 0 auto; }
+body.dark-mode .top-strip { background:#071b35; }
+
+/* Full-width campus hero with left-aligned overlay text */
+.hero {
+    min-height: 540px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 65px 6.2%;
+    text-align: left;
+    overflow: hidden;
+    background-image:
+        linear-gradient(90deg, rgba(5, 22, 45, .88) 0%, rgba(5, 22, 45, .68) 38%, rgba(5, 22, 45, .20) 72%, rgba(5, 22, 45, .08) 100%),
+        url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.hero-content {
+    width: min(650px, 58%);
+    max-width: 650px;
+    padding: 28px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    background: transparent;
+}
+.hero-label {
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 5px;
+    background: #0B72B9;
+    padding: 9px 14px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+.hero h1 {
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.12;
+    margin-bottom: 18px;
+    color: #fff;
+    text-shadow: 2px 3px 10px rgba(0,0,0,.42);
+}
+.hero p {
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #fff;
+    text-shadow: 1px 2px 5px rgba(0,0,0,.45);
+}
+.hero-btn { margin: 12px 8px 0 0; }
+.hero-btn-outline { border: 1px solid rgba(255,255,255,.8); }
+
+@media (max-width: 1200px) {
+    .top-header { padding-left: 2.5%; padding-right: 2.5%; gap: 12px; }
+    .main-nav { gap: 9px; }
+    .main-nav a { font-size: 12px; }
+    .brand-name { font-size: 16px; }
+    .university-logo { width: 49px; height: 49px; }
+}
+@media (max-width: 900px) {
+    .top-strip { padding: 7px 16px; }
+    .top-strip-right { display: none; }
+    .top-header { min-height: 76px; padding: 10px 16px; }
+    .header-left .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .main-nav { display: none; }
+    .hero { min-height: 480px; padding: 55px 6%; background-position: center; }
+    .hero-content { width: min(650px, 78%); }
+}
+@media (max-width: 768px) {
+    .hero { min-height: 440px; padding: 42px 22px; background-position: 58% center; }
+    .hero-content { width: 100%; max-width: 580px; }
+    .hero h1 { font-size: clamp(30px, 8vw, 42px); }
+    .hero p { font-size: 15px; }
+    .brand-name { font-size: 14px; white-space: normal; }
+    .brand-subtitle { font-size: 10px; }
+    .university-logo { width: 44px; height: 44px; }
+    .header-left { gap: 9px; }
+    .nav-actions { gap: 7px; }
+}
+
 </style>
 </head>
 
@@ -762,46 +927,51 @@ body.dark-mode .submenu a:hover {
      HEADER WITH UNIVERSITY LOGO
 ================================ -->
 
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="#contact"><i class="fab fa-facebook-f me-1"></i> QUEST Cyber Security</a>
+        <a href="#contact"><i class="fas fa-envelope me-1"></i> Message us</a>
+        <span>Department of Cyber Security · QUEST Nawabshah</span>
+    </div>
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website</a>
+        <a href="news.html">Department News</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
 <header class="top-header">
-
     <div class="header-left">
-
-        <button class="menu-toggle"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu">
-
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu">
             <i class="fas fa-bars"></i>
-
         </button>
-
-        <img
-        src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-        alt="QUEST University Logo"
-        class="university-logo">
-
+        <img src="Department%20of%20Cyber%20Security%20Seal.png"
+             alt="QUEST Department of Cyber Security Seal" class="university-logo">
         <div>
-
-            <div class="brand-name">
-                Cyber Security Department
-            </div>
-
-            <div class="brand-subtitle">
-                QUEST Nawabshah
-            </div>
-
+            <div class="brand-name">Cyber Security Department</div>
+            <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
-
     </div>
 
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="department.html">About <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
+        <a href="programs.html">Academics <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
+        <a href="curriculum.html">Learning <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
+        <a href="events.html">CTF &amp; Hackathons</a>
+        <a href="javascript:void(0)" class="assistant-nav" onclick="toggleChat()"><i class="fas fa-robot me-1"></i> AI Assistant</a>
+        <a href="people.html">Community <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-    <button class="theme-toggle-btn"
-            onclick="toggleTheme()"
-            title="Change Theme">
-
-        <i class="fas fa-moon" id="theme-icon"></i>
-
-    </button>
-
+    <div class="nav-actions">
+        <a class="nav-search" href="#news" aria-label="Go to news and announcements" title="News & announcements">
+            <i class="fas fa-search"></i>
+        </a>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Change theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
 </header>
 
 
@@ -958,41 +1128,21 @@ body.dark-mode .submenu a:hover {
      HERO SECTION
 ================================ -->
 
-<section class="hero">
-
-    <div class="container hero-content">
-
-        <span class="hero-label">
-            QUEST NAWABSHAH
-        </span>
-
-        <h1>
-            Shaping Cyber-Smart Innovators
-            for a Safer Digital Tomorrow
-        </h1>
-
+<section class="hero" aria-label="QUEST Nawabshah campus">
+    <div class="hero-content">
+        <span class="hero-label">QUEST NAWABSHAH · DEPARTMENT OF CYBER SECURITY</span>
+        <h1>Shaping Cyber-Smart Innovators for a Safer Digital Tomorrow</h1>
         <p>
-            Cyber Security Department
-            <br>
-
-            Quaid-e-Awam University of Engineering,
-            Science & Technology
+            Cyber Security Department<br>
+            Quaid-e-Awam University of Engineering, Science &amp; Technology
         </p>
-
-        <a href="department.html" class="hero-btn">
-            Explore Department
-            <i class="fas fa-arrow-right ms-2"></i>
-        </a>
-
-        <a href="programs.html"
-           class="hero-btn hero-btn-outline">
-
-            Explore Programs
-
-        </a>
-
+        <div class="hero-buttons">
+            <a href="department.html" class="hero-btn">
+                Explore Department <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+            <a href="programs.html" class="hero-btn hero-btn-outline">Explore Programs</a>
+        </div>
     </div>
-
 </section>
 
 

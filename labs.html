@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,1655 +6,1753 @@
 
 <title>Laboratories | Cyber Security Department - QUEST</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="512x512"
+      href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="192x192"
+      href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="apple-touch-icon" sizes="180x180"
+      href="Department%20of%20Cyber%20Security%20Seal.png">
+
+<!-- Fonts & Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   1. QUEST THEME - SAME AS INDEX
-===================================== */
-
 :root {
     --primary: #0B72B9;
-    --nav-bg: #ffffff;
-    --nav-text: #333333;
-    --body-bg: #f4f7fb;
-    --text-color: #333333;
-    --card-bg: #ffffff;
-    --card-border: rgba(0,0,0,0.08);
-    --footer-bg: #0A1929;
-    --footer-text: #ffffff;
+    --primary-dark: #084e80;
+    --accent: #16a6e8;
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #edf4fa;
+    --text: #172b40;
+    --muted: #65788c;
+    --border: #dce6ef;
+    --navy: #0A1929;
+    --shadow: 0 12px 35px rgba(15, 50, 80, .09);
+    --radius: 18px;
 }
 
-body.dark-mode {
-    --nav-bg: #0f172a;
-    --nav-text: #e2e8f0;
-    --body-bg: #0f172a;
-    --text-color: #e2e8f0;
-    --card-bg: #1e293b;
-    --card-border: rgba(255,255,255,0.1);
-    --footer-bg: #020617;
-    --footer-text: #e2e8f0;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
-
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    background: var(--body-bg);
-    color: var(--text-color);
+    background: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
     transition: background .3s, color .3s;
 }
 
-a {
-    text-decoration: none;
+body.dark-mode {
+    --bg: #081522;
+    --surface: #102235;
+    --surface-2: #142b40;
+    --text: #e9f2fb;
+    --muted: #a5b7c9;
+    --border: #263d51;
+    --navy: #050e18;
+    --shadow: 0 12px 35px rgba(0,0,0,.22);
 }
 
+/* TOP BLUE STRIP */
+.top-strip {
+    background: #0B4F91;
+    color: #fff;
+    padding: 9px 6.2%;
+    font-size: 12px;
+    position: relative;
+    z-index: 1002;
+}
 
-/* =====================================
-   2. TOP HEADER - SAME AS INDEX
-===================================== */
+.top-strip-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-.top-header {
-    background: var(--nav-bg);
-    padding: 12px 22px;
+.top-contact {
     display: flex;
     align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.top-strip a {
+    color: #fff;
+    text-decoration: none;
+    transition: opacity .2s;
+}
+
+.top-strip a:hover {
+    opacity: .75;
+}
+
+.top-strip i {
+    margin-right: 6px;
+}
+
+.apply-btn {
+    background: #fff;
+    color: #0B4F91 !important;
+    padding: 6px 15px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+/* MAIN NAVBAR */
+.main-navbar {
+    min-height: 86px;
+    padding: 12px 6.2%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
     justify-content: space-between;
+    align-items: center;
     position: sticky;
     top: 0;
-    z-index: 2000;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    transition: .3s;
+    z-index: 1001;
+    transition: background .3s;
+    box-shadow: 0 4px 18px rgba(0,0,0,.035);
 }
 
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.university-logo {
-    width: 53px;
-    height: 53px;
-    object-fit: contain;
-    background: white;
-    border-radius: 50%;
-    padding: 3px;
-}
-
-.brand-name {
-    color: var(--nav-text);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.brand-subtitle {
-    color: #888;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.menu-toggle {
-    width: 43px;
-    height: 43px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 19px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.menu-toggle:hover {
-    background: var(--primary);
-    color: white;
-}
-
-.theme-toggle-btn {
-    background: transparent;
-    border: 1px solid var(--card-border);
-    color: var(--nav-text);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.theme-toggle-btn:hover {
-    background: var(--primary);
-    color: white;
-}
-
-
-/* =====================================
-   3. SIDEBAR - SAME AS INDEX
-===================================== */
-
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: -290px;
-    width: 280px;
-    max-width: 85vw;
-    height: 100vh;
-    background: var(--nav-bg);
-    z-index: 3000;
-    padding: 22px 18px;
-    overflow-y: auto;
-    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
-    transition: left .3s ease;
-}
-
-.sidebar.active {
-    left: 0;
-}
-
-.sidebar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--card-border);
-}
-
-.sidebar-heading {
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--primary);
-}
-
-.sidebar-close {
-    border: none;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.sidebar-link {
+.brand {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 13px 14px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    color: var(--nav-text);
-    font-size: 15px;
+    text-decoration: none;
+    color: var(--text);
+    min-width: 230px;
+}
+
+.brand img {
+    width: 59px;
+    height: 59px;
+    object-fit: contain;
+}
+
+.brand-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.brand-text small {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.desktop-nav > a,
+.nav-dropdown > a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.desktop-nav > a:hover,
+.nav-dropdown > a:hover,
+.desktop-nav a.active {
+    color: var(--primary);
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown > a i {
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+.dropdown-menu-custom {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    min-width: 205px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 1005;
+    margin-top: 15px;
+}
+
+.nav-dropdown:hover .dropdown-menu-custom,
+.nav-dropdown:focus-within .dropdown-menu-custom {
+    display: block;
+}
+
+.dropdown-menu-custom a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.dropdown-menu-custom a:hover,
+.dropdown-menu-custom a.active {
+    background: var(--surface-2);
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.theme-toggle,
+.menu-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
     transition: .25s;
 }
 
-.sidebar-link i {
-    width: 22px;
-    text-align: center;
-    color: var(--primary);
+.theme-toggle:hover,
+.menu-toggle:hover {
+    background: var(--primary);
+    color: #fff;
 }
 
-.sidebar-link:hover,
-.sidebar-link.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
+.menu-toggle {
+    display: none;
+    font-size: 17px;
 }
 
-.sidebar-link.dropdown-toggle::after {
-    margin-left: auto;
-}
-
-.submenu {
-    padding-left: 30px;
-    margin-bottom: 8px;
-}
-
-.submenu a {
-    display: block;
-    padding: 10px 12px;
-    color: var(--nav-text);
-    font-size: 14px;
-    border-radius: 7px;
-    transition: .2s;
-}
-
-.submenu a:hover,
-.submenu a.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-}
-
+/* MOBILE SIDEBAR */
 .sidebar-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.45);
-    z-index: 2500;
-    display: none;
-}
-
-.sidebar-overlay.active {
-    display: block;
-}
-
-
-/* =====================================
-   4. PAGE HERO
-===================================== */
-
-.page-hero {
-    text-align: center;
-    padding: 45px 25px;
-    margin-top: 35px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.04);
-}
-
-.page-hero h1 {
-    color: var(--primary);
-    font-size: clamp(2rem,5vw,3rem);
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-.page-hero p {
-    color: var(--text-color);
-    font-size: 1.05rem;
-    margin: 0;
-    opacity: .85;
-}
-
-
-/* =====================================
-   5. GENERAL SECTIONS
-===================================== */
-
-.section-panel {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 30px;
-    margin-top: 35px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.04);
-}
-
-.section-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--text-color);
-    border-left: 4px solid var(--primary);
-    padding-left: 15px;
-    margin: 45px 0 20px;
-}
-
-.section-panel .section-title {
-    margin-top: 0;
-}
-
-.section-description {
-    color: var(--text-color);
-    opacity: .8;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-
-/* =====================================
-   6. LAB HERO IMAGE
-===================================== */
-
-.lab-hero {
-    height: 430px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    margin-top: 35px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.15);
-    background: #0A1929;
-}
-
-.lab-hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    inset: 0;
-}
-
-.lab-hero-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 40px;
-    background: linear-gradient(
-        transparent,
-        rgba(3,8,25,.9)
-    );
-}
-
-.lab-badge {
-    display: inline-block;
-    width: fit-content;
-    background: var(--primary);
-    color: white;
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.lab-hero h2 {
-    color: white;
-    font-size: clamp(2rem,4vw,3rem);
-    font-weight: 700;
-}
-
-.lab-hero p {
-    color: #eee;
-    max-width: 750px;
-    line-height: 1.7;
-}
-
-
-/* =====================================
-   7. FEATURE CARDS
-===================================== */
-
-.feature-card {
-    height: 100%;
-    padding: 28px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.04);
+    background: rgba(0,0,0,.55);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
     transition: .3s;
 }
 
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    height: 100%;
+    width: 300px;
+    max-width: 85%;
+    background: var(--surface);
+    z-index: 1101;
+    padding: 25px 22px;
+    transition: right .3s ease;
+    overflow-y: auto;
+    box-shadow: -10px 0 30px rgba(0,0,0,.15);
+}
+
+.mobile-sidebar.show {
+    right: 0;
+}
+
+.sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.sidebar-brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.close-sidebar {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--text);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.mobile-sidebar > a,
+.mobile-sidebar .side-heading {
+    display: block;
+    padding: 12px 13px;
+    margin: 3px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.mobile-sidebar > a:hover,
+.mobile-sidebar > a.active {
+    background: var(--surface-2);
+    color: var(--primary);
+}
+
+.side-heading {
+    color: var(--muted) !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 15px !important;
+}
+
+.mobile-sidebar .sub-link {
+    padding-left: 28px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* HERO */
+.page-hero {
+    position: relative;
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(110deg, rgba(5,25,48,.96), rgba(5,55,94,.82)),
+        url("https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/download%20(2).jpg") center/cover;
+}
+
+.page-hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.12);
+    right: -100px;
+    top: -120px;
+    box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+                0 0 0 90px rgba(255,255,255,.02);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 65px 8%;
+    max-width: 900px;
+    color: #fff;
+}
+
+.breadcrumb-text {
+    color: #b8d8f2;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.breadcrumb-text a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.09);
+    border-radius: 30px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 17px;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 17px;
+}
+
+.hero-content p {
+    max-width: 650px;
+    color: #d5e5f4;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.hero-line {
+    width: 75px;
+    height: 4px;
+    border-radius: 5px;
+    background: #22a8f2;
+    margin-top: 25px;
+}
+
+/* COMMON SECTIONS */
+.section-wrap {
+    max-width: 1180px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-kicker {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 720px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.heading-line {
+    width: 55px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 5px;
+    margin-top: 18px;
+}
+
+.intro-section {
+    background: var(--surface);
+}
+
+.intro-box {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.intro-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.intro-visual {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 260px;
+    box-shadow: var(--shadow);
+}
+
+.intro-visual img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.intro-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(3,24,43,.3), transparent);
+}
+
+/* FEATURE CARDS */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    box-shadow: var(--shadow);
+    transition: transform .3s, border-color .3s;
+}
+
 .feature-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
     border-color: var(--primary);
-    box-shadow: 0 10px 25px rgba(11,114,185,.12);
 }
 
 .feature-icon {
-    font-size: 2.2rem;
+    width: 53px;
+    height: 53px;
+    border-radius: 14px;
+    background: rgba(11,114,185,.11);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* PRACTICAL AREAS */
+.areas-section {
+    background: var(--surface-2);
+}
+
+.areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.area-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+    transition: .25s;
+}
+
+.area-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.area-item i {
+    color: var(--primary);
+    font-size: 20px;
+    width: 25px;
+    text-align: center;
+}
+
+.area-item span {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* INFRASTRUCTURE */
+.infrastructure-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.infra-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 23px 19px;
+    text-align: center;
+}
+
+.infra-card i {
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.infra-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.infra-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* SOFTWARE */
+.software-section {
+    background: var(--surface-2);
+}
+
+.software-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.software-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    transition: .25s;
+}
+
+.software-tag i {
+    color: var(--primary);
+}
+
+.software-tag:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.software-tag:hover i {
+    color: #fff;
+}
+
+.notice {
+    margin-top: 23px;
+    padding: 15px 18px;
+    border-left: 4px solid var(--primary);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    border-radius: 7px;
+}
+
+/* ACTIVITIES */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.activity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px 20px;
+    transition: .25s;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.activity-card i {
+    font-size: 24px;
     color: var(--primary);
     margin-bottom: 18px;
 }
 
-.feature-card h4 {
-    color: var(--primary);
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 12px;
+.activity-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 9px;
 }
 
-.feature-card p {
-    color: var(--text-color);
-    opacity: .85;
+.activity-card p {
+    color: var(--muted);
+    font-size: 13px;
     line-height: 1.7;
-    margin-bottom: 0;
+    margin: 0;
 }
 
-
-/* =====================================
-   8. TECHNOLOGY TAGS
-===================================== */
-
-.tech-tag {
-    display: inline-block;
-    padding: 9px 16px;
-    border: 1px solid rgba(11,114,185,.25);
-    background: rgba(11,114,185,.08);
-    color: var(--primary);
-    border-radius: 30px;
-    margin: 5px;
-    font-size: .9rem;
-    font-weight: 600;
+/* RULES */
+.rules-section {
+    background: var(--surface-2);
 }
 
+.rules-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+}
 
-/* =====================================
-   9. LAB ACTIVITIES
-===================================== */
-
-.activity-item {
+.rule {
     display: flex;
-    gap: 18px;
     align-items: flex-start;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    background: var(--body-bg);
-    border: 1px solid var(--card-border);
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-.activity-item i {
+.rule:last-child {
+    border-bottom: 0;
+}
+
+.rule i {
     color: var(--primary);
-    font-size: 1.5rem;
-    margin-top: 5px;
+    margin-top: 4px;
+    font-size: 17px;
 }
 
-.activity-item h5 {
-    color: var(--text-color);
-    font-weight: 700;
+.rule p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.activity-item p {
-    color: var(--text-color);
-    opacity: .8;
-    margin-bottom: 0;
-    line-height: 1.6;
+/* FAQ */
+.faq-list {
+    max-width: 900px;
 }
-
-
-/* =====================================
-   10. GUIDELINES
-===================================== */
-
-.guideline {
-    padding: 15px 18px;
-    border-bottom: 1px solid var(--card-border);
-    color: var(--text-color);
-    line-height: 1.6;
-}
-
-.guideline:last-child {
-    border-bottom: none;
-}
-
-.guideline i {
-    color: #159b73;
-    margin-right: 12px;
-}
-
-
-/* =====================================
-   11. FAQ
-===================================== */
 
 .faq-item {
-    margin-bottom: 12px;
-    border: 1px solid var(--card-border) !important;
-    border-radius: 10px !important;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 13px;
     overflow: hidden;
-    background: var(--card-bg) !important;
 }
 
-.faq-item button {
-    background: var(--card-bg) !important;
-    color: var(--text-color) !important;
-    box-shadow: none !important;
-    font-weight: 600;
-    padding: 20px;
+.faq-question {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    padding: 19px 21px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
-body.dark-mode .faq-item button::after {
-    filter: invert(1);
+.faq-question i {
+    color: var(--primary);
+    transition: transform .25s;
 }
 
-.accordion-button:not(.collapsed) {
-    color: var(--primary) !important;
+.faq-answer {
+    display: none;
+    padding: 0 21px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-.faq-body {
-    color: var(--text-color);
-    opacity: .85;
-    padding: 5px 20px 20px;
-    line-height: 1.7;
+.faq-item.open .faq-answer {
+    display: block;
 }
 
+.faq-item.open .faq-question i {
+    transform: rotate(180deg);
+}
 
-/* =====================================
-   12. SUPERVISOR
-===================================== */
+/* SUPERVISOR */
+.supervisor-section {
+    background: var(--surface-2);
+}
 
 .supervisor-card {
-    text-align: center;
+    max-width: 650px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    box-shadow: var(--shadow);
 }
 
-.supervisor-card h2 {
-    color: var(--text-color);
-    font-weight: 700;
-}
-
-.supervisor-card h4 {
+.supervisor-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    background: rgba(11,114,185,.12);
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--primary);
+    font-size: 30px;
+}
+
+.supervisor-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.supervisor-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.contact-link {
+    color: var(--primary);
+    text-decoration: none;
     font-weight: 700;
+    font-size: 13px;
 }
 
-.contact-btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 12px 30px;
-    display: inline-block;
-    transition: .3s;
-}
-
-.contact-btn:hover {
+/* FOOTER */
+.site-footer {
     background: #0A1929;
-    color: white;
+    color: #d5e0eb;
+    padding: 35px 6.2%;
 }
 
-
-/* =====================================
-   13. FOOTER - SAME AS INDEX
-===================================== */
-
-footer {
-    background: var(--footer-bg);
-    color: var(--footer-text);
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 50px;
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-footer p {
-    margin: 5px;
+.footer-inner p {
+    margin: 0;
+    font-size: 12px;
+    color: #a9bacb;
 }
 
-footer .dev-name {
-    color: #58b8f0;
+.footer-inner a {
+    color: #65bdf4;
+    text-decoration: none;
     font-weight: 700;
 }
 
-
-/* =====================================
-   14. BACK TO TOP
-===================================== */
-
-.back-top {
+/* BACK TO TOP */
+.back-to-top {
     position: fixed;
     right: 25px;
     bottom: 25px;
     width: 45px;
     height: 45px;
-    border-radius: 50%;
+    border: 0;
+    border-radius: 12px;
     background: var(--primary);
-    color: white;
-    border: none;
-    z-index: 900;
-    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    color: #fff;
+    font-size: 17px;
+    box-shadow: 0 6px 20px rgba(11,114,185,.3);
     cursor: pointer;
-    transition: .3s;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px);
+    transform: translateY(12px);
+    transition: .25s;
+    z-index: 999;
 }
 
-.back-top.show {
+.back-to-top.show {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-.back-top:hover {
-    background: #0A1929;
-    transform: translateY(-4px);
-}
-
-
-/* =====================================
-   15. DARK MODE FIXES
-===================================== */
-
-body.dark-mode .section-description,
-body.dark-mode .feature-card p,
-body.dark-mode .activity-item p,
-body.dark-mode .guideline,
-body.dark-mode .faq-body {
-    color: #e2e8f0;
-}
-
-body.dark-mode .submenu a:hover {
-    background: rgba(255,255,255,.1);
-}
-
-
-/* =====================================
-   16. RESPONSIVE DESIGN
-===================================== */
-
-@media(max-width:991px) {
-    .lab-hero {
-        height: 350px;
-    }
-
-    .lab-hero-overlay {
-        padding: 25px;
-    }
-}
-
-@media(max-width:768px) {
-    .top-header {
-        padding: 10px 12px;
-    }
-
-    .brand-name {
-        font-size: 14px;
-    }
-
-    .brand-subtitle {
-        font-size: 11px;
-    }
-
-    .university-logo {
-        width: 43px;
-        height: 43px;
-    }
-
-    .header-left {
-        gap: 9px;
-    }
-
-    .theme-toggle-btn {
-        width: 37px;
-        height: 37px;
-    }
-}
-
-@media(max-width:576px) {
-    .page-hero {
-        padding: 30px 15px;
-        margin-top: 20px;
-    }
-
-    .lab-hero {
-        height: 320px;
-        margin-top: 20px;
-    }
-
-    .lab-hero h2 {
-        font-size: 1.8rem;
-    }
-
-    .lab-hero-overlay {
-        padding: 20px;
-    }
-
-    .section-panel {
-        padding: 20px;
-    }
-
-    .section-title {
-        font-size: 1.4rem;
-    }
-
-    .feature-card {
-        padding: 22px;
-    }
-
-    .activity-item {
-        padding: 15px;
+@media (max-width: 1150px) {
+    .desktop-nav {
         gap: 12px;
     }
 
-    .sidebar {
-        max-width: 85vw;
+    .desktop-nav > a,
+    .nav-dropdown > a {
+        font-size: 12px;
+    }
+
+    .brand {
+        min-width: 200px;
     }
 }
 
+@media (max-width: 900px) {
+    .desktop-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .main-navbar {
+        padding: 12px 5%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .infrastructure-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .areas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .top-strip {
+        padding: 9px 5%;
+    }
+
+    .top-strip-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .top-contact {
+        justify-content: center;
+        gap: 9px 15px;
+    }
+
+    .top-contact span {
+        font-size: 11px;
+    }
+
+    .top-extra {
+        display: none;
+    }
+
+    .brand img {
+        width: 47px;
+        height: 47px;
+    }
+
+    .brand-text strong {
+        font-size: 13px;
+    }
+
+    .brand-text small {
+        font-size: 9px;
+    }
+
+    .brand {
+        min-width: 0;
+        gap: 9px;
+    }
+
+    .main-navbar {
+        min-height: 72px;
+    }
+
+    .hero-content {
+        padding: 55px 7%;
+    }
+
+    .page-hero {
+        min-height: 320px;
+    }
+
+    .section-wrap {
+        padding: 55px 20px;
+    }
+
+    .intro-box {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .feature-grid,
+    .areas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .infrastructure-grid,
+    .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .supervisor-card {
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .supervisor-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .infrastructure-grid,
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
-
-<!-- =====================================
-     TOP HEADER - SAME AS INDEX
-===================================== -->
-
-<header class="top-header">
-
-    <div class="header-left">
-
-        <button class="menu-toggle"
-                type="button"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu"
-                aria-controls="sidebar">
-
-            <i class="fas fa-bars"></i>
-
-        </button>
-
-        <img
-            src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-            alt="QUEST University Logo"
-            class="university-logo">
-
-        <div>
-
-            <div class="brand-name">
-                Cyber Security Department
-            </div>
-
-            <div class="brand-subtitle">
-                QUEST Nawabshah
-            </div>
-
+<!-- TOP STRIP -->
+<div class="top-strip">
+    <div class="top-strip-inner">
+        <div class="top-contact">
+            <span><i class="fa-solid fa-envelope"></i> info@quest.edu.pk</span>
+            <span><i class="fa-solid fa-phone"></i> +92 244 9370367</span>
         </div>
 
+        <div class="top-contact top-extra">
+            <a href="https://quest.edu.pk/" target="_blank" rel="noopener">
+                <i class="fa-solid fa-globe"></i> QUEST Official Website
+            </a>
+            <a href="https://quest.edu.pk/" target="_blank" rel="noopener" class="apply-btn">
+                Apply Now
+            </a>
+        </div>
     </div>
+</div>
 
-    <button class="theme-toggle-btn"
-            type="button"
-            onclick="toggleTheme()"
-            title="Change Theme"
-            aria-label="Toggle dark mode">
+<!-- MAIN NAVBAR -->
+<header class="main-navbar">
 
-        <i class="fas fa-moon" id="theme-icon"></i>
+    <a href="index.html" class="brand">
+        <img src="Department%20of%20Cyber%20Security%20Seal.png"
+             alt="Cyber Security Department Logo">
+        <div class="brand-text">
+            <strong>Cyber Security Department</strong>
+            <small>QUEST Nawabshah</small>
+        </div>
+    </a>
 
-    </button>
+    <nav class="desktop-nav" aria-label="Main navigation">
 
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+            <a href="department.html" class="active">
+                About <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <div class="dropdown-menu-custom">
+                <a href="chairman.html">Chairman & Dean</a>
+                <a href="department.html">Department</a>
+                <a href="labs.html" class="active">Laboratories</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="programs.html">
+                Programs <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <div class="dropdown-menu-custom">
+                <a href="programs.html">Undergraduate BS</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
 </header>
 
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- =====================================
-     SIDEBAR OVERLAY
-===================================== -->
-
-<div class="sidebar-overlay"
-     id="sidebarOverlay"
-     onclick="closeSidebar()">
-</div>
-
-
-<!-- =====================================
-     SIDEBAR - SAME LINKS AS INDEX
-===================================== -->
-
-<aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-header">
-
-        <div class="sidebar-heading">
-            <i class="fas fa-shield-halved me-2"></i>
-            Navigation
+<aside class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-head">
+        <div class="sidebar-brand">
+            <img src="Department%20of%20Cyber%20Security%20Seal.png"
+                 alt="Department Logo">
+            <span>Cyber Security<br>Department</span>
         </div>
-
-        <button class="sidebar-close"
-                type="button"
-                onclick="closeSidebar()"
-                aria-label="Close menu">
-
-            <i class="fas fa-times"></i>
-
+        <button class="close-sidebar" id="closeSidebar" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
         </button>
-
     </div>
 
+    <a href="index.html"><i class="fa-solid fa-house me-2"></i> Home</a>
 
-    <!-- HOME -->
+    <div class="side-heading">About Department</div>
+    <a href="chairman.html" class="sub-link">Chairman & Dean</a>
+    <a href="department.html" class="sub-link">Department</a>
+    <a href="labs.html" class="sub-link active">Laboratories</a>
 
-    <a href="index.html" class="sidebar-link"
-       onclick="closeSidebar()">
+    <div class="side-heading">Academic Programs</div>
+    <a href="programs.html" class="sub-link">Undergraduate BS</a>
+    <a href="curriculum.html" class="sub-link">Curriculum</a>
+    <a href="timetable.html" class="sub-link">Timetable</a>
 
-        <i class="fas fa-home"></i>
-        Home
-
-    </a>
-
-
-    <!-- ABOUT DROPDOWN -->
-
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse"
-       href="#aboutMenu"
-       role="button"
-       aria-expanded="false">
-
-        <i class="fas fa-university"></i>
-        About
-
-    </a>
-
-    <div class="collapse submenu" id="aboutMenu">
-
-        <a href="chairman.html">
-            <i class="fas fa-user-tie me-2"></i>
-            Chairman
-        </a>
-
-        <a href="department.html">
-            <i class="fas fa-building me-2"></i>
-            Department
-        </a>
-
-        <a href="labs.html" class="active">
-            <i class="fas fa-microscope me-2"></i>
-            Laboratories
-        </a>
-
-    </div>
-
-
-    <!-- PROGRAMS DROPDOWN -->
-
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse"
-       href="#programMenu"
-       role="button"
-       aria-expanded="false">
-
-        <i class="fas fa-graduation-cap"></i>
-        Programs
-
-    </a>
-
-    <div class="collapse submenu" id="programMenu">
-
-        <a href="programs.html">
-            <i class="fas fa-book-open me-2"></i>
-            Undergraduate (BS)
-        </a>
-
-        <a href="curriculum.html">
-            <i class="fas fa-book me-2"></i>
-            Curriculum
-        </a>
-
-        <a href="timetable.html">
-            <i class="fas fa-calendar-alt me-2"></i>
-            Timetable
-        </a>
-
-    </div>
-
-
-    <!-- OTHER LINKS -->
-
-    <a href="people.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-users"></i>
-        People
-
-    </a>
-
-    <a href="research.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-flask"></i>
-        Research
-
-    </a>
-
-    <a href="events.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-calendar-alt"></i>
-        Events
-
-    </a>
-
-    <a href="index.html#contact"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-envelope"></i>
-        Contact
-
-    </a>
-
+    <div class="side-heading">Explore</div>
+    <a href="people.html">People</a>
+    <a href="research.html">Research</a>
+    <a href="events.html">Events</a>
+    <a href="index.html#contact">Contact</a>
 </aside>
 
+<!-- HERO -->
+<section class="page-hero">
+    <div class="hero-content">
+        <div class="breadcrumb-text">
+            <a href="index.html">Home</a>
+            <span class="mx-2">/</span>
+            <a href="department.html">About</a>
+            <span class="mx-2">/</span>
+            Laboratories
+        </div>
 
-<!-- =====================================
-     MAIN CONTENT
-===================================== -->
+        <div class="hero-label">
+            <i class="fa-solid fa-shield-halved"></i>
+            Department of Cyber Security
+        </div>
 
-<main>
-
-<div class="container">
-
-
-    <!-- PAGE INTRO -->
-
-    <section class="page-hero">
-
-        <h1>Department Laboratories</h1>
+        <h1>Our Laboratories</h1>
 
         <p>
-            Exploring practical facilities, technical resources,
-            research areas and cybersecurity technologies at QUEST Nawabshah.
+            Exploring technology through practical learning, network security
+            experiments, digital investigation and hands-on cybersecurity activities.
         </p>
 
-    </section>
+        <div class="hero-line"></div>
+    </div>
+</section>
 
+<!-- INTRODUCTION -->
+<section class="intro-section">
+    <div class="section-wrap">
+        <div class="intro-box">
 
-    <!-- LAB HERO IMAGE -->
+            <div class="intro-text">
+                <div class="section-kicker">Learning Through Practice</div>
+                <div class="section-heading">
+                    <h2>Department Laboratories</h2>
+                    <div class="heading-line"></div>
+                </div>
 
-    <section class="lab-hero">
+                <p>
+                    The Department of Cyber Security at QUEST Nawabshah emphasizes
+                    practical learning alongside academic study. Laboratory-based
+                    activities help students understand computer networks, operating
+                    systems, information security and cybersecurity concepts.
+                </p>
 
-        <img
-            src="https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/download%20(2).jpg"
-            alt="Cyber Security Department Laboratory">
+                <p>
+                    Through guided exercises and supervised practical work, students
+                    can develop technical skills, explore security technologies and
+                    strengthen their understanding of real-world computing environments.
+                </p>
+            </div>
 
-        <div class="lab-hero-overlay">
+            <div class="intro-visual">
+                <img
+                    src="https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/download%20(2).jpg"
+                    alt="Cyber Security Department Laboratory">
+            </div>
 
-            <span class="lab-badge">
+        </div>
+    </div>
+</section>
 
-                <i class="fas fa-shield-alt me-2"></i>
-                Department of Cyber Security
+<!-- ABOUT LABORATORIES -->
+<section>
+    <div class="section-wrap">
 
-            </span>
-
-            <h2>Network Security Lab</h2>
-
+        <div class="section-heading">
+            <div class="section-kicker">Our Learning Environment</div>
+            <h2>About Our Laboratories</h2>
             <p>
-                A practical environment for exploring networking,
-                cybersecurity concepts, system security and digital technologies.
+                A practical environment designed to support technical learning,
+                experimentation and responsible cybersecurity education.
             </p>
-
+            <div class="heading-line"></div>
         </div>
 
-    </section>
+        <div class="feature-grid">
 
-
-    <!-- ABOUT LABORATORIES -->
-
-    <section class="section-panel">
-
-        <h2 class="section-title">
-            About Our Laboratories
-        </h2>
-
-        <p class="section-description">
-            The laboratories of the Cyber Security Department support
-            practical activities, technical demonstrations and
-            hands-on exploration of cybersecurity concepts.
-            They provide an environment for understanding how computer
-            systems, networks and digital information can be protected.
-        </p>
-
-        <div class="row g-4">
-
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="fas fa-laptop-code feature-icon"></i>
-                    <h4>Practical Environment</h4>
-                    <p>
-                        Explore technical concepts through practical
-                        exercises, demonstrations and laboratory activities.
-                    </p>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-computer"></i>
                 </div>
+                <h3>Practical Environment</h3>
+                <p>
+                    Laboratory exercises help students connect theoretical concepts
+                    with practical computer and networking activities.
+                </p>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="fas fa-shield-halved feature-icon"></i>
-                    <h4>Security Exploration</h4>
-                    <p>
-                        Understand network protection, system security
-                        and cybersecurity practices.
-                    </p>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
+                <h3>Security Exploration</h3>
+                <p>
+                    Students explore security concepts and learn how to identify
+                    and understand common cybersecurity challenges.
+                </p>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="fas fa-microscope feature-icon"></i>
-                    <h4>Technical Research</h4>
-                    <p>
-                        Explore emerging technologies and security
-                        challenges through supervised technical work.
-                    </p>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-microscope"></i>
                 </div>
+                <h3>Technical Research</h3>
+                <p>
+                    Practical work encourages analytical thinking, technical
+                    investigation and problem-solving skills.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRACTICAL AREAS -->
+<section class="areas-section">
+    <div class="section-wrap">
+
+        <div class="section-heading">
+            <div class="section-kicker">Areas of Learning</div>
+            <h2>Cybersecurity Practical Areas</h2>
+            <p>
+                Students may explore different technical areas through supervised
+                laboratory exercises and academic projects.
+            </p>
+            <div class="heading-line"></div>
+        </div>
+
+        <div class="areas-grid">
+
+            <div class="area-item">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>Network Security</span>
+            </div>
+
+            <div class="area-item">
+                <i class="fa-solid fa-bug"></i>
+                <span>Malware Analysis</span>
+            </div>
+
+            <div class="area-item">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>Digital Forensics</span>
+            </div>
+
+            <div class="area-item">
+                <i class="fa-solid fa-user-secret"></i>
+                <span>Ethical Hacking</span>
+            </div>
+
+            <div class="area-item">
+                <i class="fa-solid fa-server"></i>
+                <span>System Administration</span>
+            </div>
+
+            <div class="area-item">
+                <i class="fa-solid fa-lock"></i>
+                <span>Data & Cryptography</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+<section>
+    <div class="section-wrap">
+
+        <div class="section-heading">
+            <div class="section-kicker">Technical Resources</div>
+            <h2>Laboratory Infrastructure</h2>
+            <p>
+                The following categories represent resources relevant to
+                cybersecurity laboratory learning.
+            </p>
+            <div class="heading-line"></div>
+        </div>
+
+        <div class="infrastructure-grid">
+
+            <div class="infra-card">
+                <i class="fa-solid fa-desktop"></i>
+                <h3>Computing Infrastructure</h3>
+                <p>Computer systems and workstations for practical computing activities.</p>
+            </div>
+
+            <div class="infra-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>Networking Equipment</h3>
+                <p>Networking resources for learning network communication and configuration.</p>
+            </div>
+
+            <div class="infra-card">
+                <i class="fa-solid fa-cubes"></i>
+                <h3>Virtualization Systems</h3>
+                <p>Virtual environments for controlled operating system and security exercises.</p>
+            </div>
+
+            <div class="infra-card">
+                <i class="fa-solid fa-hard-drive"></i>
+                <h3>Forensics Resources</h3>
+                <p>Resources relevant to digital investigation and evidence-handling concepts.</p>
             </div>
 
         </div>
 
-    </section>
-
-
-    <!-- PRACTICAL AREAS -->
-
-    <h2 class="section-title">
-        Cybersecurity Practical Areas
-    </h2>
-
-    <p class="section-description">
-        Key technical areas related to cybersecurity laboratory work.
-    </p>
-
-    <div class="row g-4">
-
-        <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-                <i class="fas fa-network-wired feature-icon"></i>
-                <h4>Network Security</h4>
-                <p>
-                    Network monitoring, traffic analysis,
-                    network configuration and security concepts.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-                <i class="fas fa-bug feature-icon"></i>
-                <h4>Malware Analysis</h4>
-                <p>
-                    Explore malware behaviour and defensive
-                    analysis techniques in controlled environments.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-                <i class="fas fa-magnifying-glass-chart feature-icon"></i>
-                <h4>Digital Forensics</h4>
-                <p>
-                    Understand digital evidence, data examination
-                    and forensic investigation concepts.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-                <i class="fas fa-terminal feature-icon"></i>
-                <h4>Ethical Hacking</h4>
-                <p>
-                    Learn authorized security testing and
-                    vulnerability assessment concepts.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-                <i class="fas fa-server feature-icon"></i>
-                <h4>System Administration</h4>
-                <p>
-                    Explore operating systems, server management,
-                    virtualization and system protection.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-                <i class="fas fa-database feature-icon"></i>
-                <h4>Data & Cryptography</h4>
-                <p>
-                    Understand encryption, data protection
-                    and information security principles.
-                </p>
-            </div>
+        <div class="notice">
+            <i class="fa-solid fa-circle-info me-2"></i>
+            Actual equipment, resources and availability may vary according to
+            the department's laboratory setup.
         </div>
 
     </div>
+</section>
 
+<!-- SOFTWARE -->
+<section class="software-section">
+    <div class="section-wrap">
 
-    <!-- INFRASTRUCTURE -->
+        <div class="section-heading">
+            <div class="section-kicker">Technical Toolkit</div>
+            <h2>Software & Technologies</h2>
+            <p>
+                Examples of software and technologies relevant to cybersecurity
+                education and laboratory exercises.
+            </p>
+            <div class="heading-line"></div>
+        </div>
 
-    <section class="section-panel">
+        <div class="software-tags">
+            <span class="software-tag"><i class="fa-brands fa-linux"></i> Kali Linux</span>
+            <span class="software-tag"><i class="fa-brands fa-ubuntu"></i> Ubuntu</span>
+            <span class="software-tag"><i class="fa-brands fa-windows"></i> Windows</span>
+            <span class="software-tag"><i class="fa-solid fa-network-wired"></i> Wireshark</span>
+            <span class="software-tag"><i class="fa-solid fa-magnifying-glass"></i> Nmap</span>
+            <span class="software-tag"><i class="fa-solid fa-globe"></i> Burp Suite</span>
+            <span class="software-tag"><i class="fa-solid fa-bug"></i> Metasploit</span>
+            <span class="software-tag"><i class="fa-solid fa-diagram-project"></i> Cisco Packet Tracer</span>
+            <span class="software-tag"><i class="fa-solid fa-cubes"></i> VirtualBox</span>
+            <span class="software-tag"><i class="fa-solid fa-server"></i> VMware</span>
+            <span class="software-tag"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="software-tag"><i class="fa-solid fa-terminal"></i> Linux Terminal</span>
+        </div>
 
-        <h2 class="section-title">
-            Laboratory Infrastructure
-        </h2>
+        <div class="notice">
+            <i class="fa-solid fa-circle-info me-2"></i>
+            These are examples of commonly used educational technologies.
+            Their installation and availability depend on the laboratory setup
+            and course requirements.
+        </div>
 
-        <p class="section-description">
-            Examples of the hardware and infrastructure categories
-            relevant to cybersecurity laboratory environments.
-            Actual inventory and availability should be confirmed
-            by the department.
-        </p>
+    </div>
+</section>
 
-        <div class="row g-4">
+<!-- ACTIVITIES -->
+<section>
+    <div class="section-wrap">
 
-            <div class="col-md-6">
-                <div class="feature-card">
-                    <i class="fas fa-desktop feature-icon"></i>
-                    <h4>Computing Infrastructure</h4>
-                    <p>
-                        Desktop workstations, instructor systems,
-                        storage devices and computing resources.
-                    </p>
-                </div>
+        <div class="section-heading">
+            <div class="section-kicker">Hands-on Experience</div>
+            <h2>Laboratory Activities</h2>
+            <p>
+                Practical activities help students build technical confidence
+                through structured exercises and supervised learning.
+            </p>
+            <div class="heading-line"></div>
+        </div>
+
+        <div class="activities-grid">
+
+            <div class="activity-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>Network Configuration</h3>
+                <p>Learning network setup, addressing and basic connectivity concepts.</p>
             </div>
 
-            <div class="col-md-6">
-                <div class="feature-card">
-                    <i class="fas fa-router feature-icon"></i>
-                    <h4>Networking Equipment</h4>
-                    <p>
-                        Routers, switches, network cables and
-                        network configuration equipment.
-                    </p>
-                </div>
+            <div class="activity-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Network Traffic Analysis</h3>
+                <p>Understanding network traffic and communication patterns.</p>
             </div>
 
-            <div class="col-md-6">
-                <div class="feature-card">
-                    <i class="fas fa-cloud feature-icon"></i>
-                    <h4>Virtualization Systems</h4>
-                    <p>
-                        Virtual machines, isolated testing environments
-                        and operating system installations.
-                    </p>
-                </div>
+            <div class="activity-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Security Assessment</h3>
+                <p>Studying security weaknesses in authorized and controlled environments.</p>
             </div>
 
-            <div class="col-md-6">
-                <div class="feature-card">
-                    <i class="fas fa-hard-drive feature-icon"></i>
-                    <h4>Forensics Resources</h4>
-                    <p>
-                        Storage media, forensic software and
-                        digital investigation resources.
-                    </p>
-                </div>
+            <div class="activity-card">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>Digital Investigation</h3>
+                <p>Exploring digital evidence and basic forensic investigation concepts.</p>
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<!-- RULES -->
+<section class="rules-section">
+    <div class="section-wrap">
 
+        <div class="section-heading">
+            <div class="section-kicker">Responsible Learning</div>
+            <h2>Laboratory Rules & Guidelines</h2>
+            <p>
+                Every student is expected to follow professional conduct and
+                responsible laboratory practices.
+            </p>
+            <div class="heading-line"></div>
+        </div>
 
-    <!-- SOFTWARE & TECHNOLOGIES -->
+        <div class="rules-box">
 
-    <h2 class="section-title">
-        Software & Technologies
-    </h2>
-
-    <p class="section-description">
-        Examples of tools used across cybersecurity and networking
-        practice. Their availability depends on the laboratory setup.
-    </p>
-
-    <section class="section-panel text-center">
-
-        <span class="tech-tag">Kali Linux</span>
-        <span class="tech-tag">Ubuntu</span>
-        <span class="tech-tag">Windows</span>
-        <span class="tech-tag">Wireshark</span>
-        <span class="tech-tag">Nmap</span>
-        <span class="tech-tag">Burp Suite</span>
-        <span class="tech-tag">Metasploit</span>
-        <span class="tech-tag">Cisco Packet Tracer</span>
-        <span class="tech-tag">VirtualBox</span>
-        <span class="tech-tag">VMware</span>
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Linux Terminal</span>
-
-    </section>
-
-
-    <!-- LAB ACTIVITIES -->
-
-    <h2 class="section-title">
-        Laboratory Activities
-    </h2>
-
-    <p class="section-description">
-        Examples of supervised technical activities and demonstrations.
-    </p>
-
-    <section class="section-panel">
-
-        <div class="activity-item">
-            <i class="fas fa-network-wired"></i>
-            <div>
-                <h5>Network Configuration</h5>
-                <p>
-                    Network setup, IP addressing, connectivity
-                    testing and network troubleshooting.
-                </p>
+            <div class="rule">
+                <i class="fa-solid fa-user-check"></i>
+                <p>Follow all instructions provided by the laboratory supervisor and teaching staff.</p>
             </div>
-        </div>
 
-        <div class="activity-item">
-            <i class="fas fa-chart-line"></i>
-            <div>
-                <h5>Network Traffic Analysis</h5>
-                <p>
-                    Examine network packets and understand
-                    communication protocols.
-                </p>
+            <div class="rule">
+                <i class="fa-solid fa-computer"></i>
+                <p>Use computers, networking devices and other equipment carefully and responsibly.</p>
             </div>
-        </div>
 
-        <div class="activity-item">
-            <i class="fas fa-shield-alt"></i>
-            <div>
-                <h5>Security Assessment</h5>
-                <p>
-                    Explore vulnerability assessment and
-                    security testing within authorized lab environments.
-                </p>
+            <div class="rule">
+                <i class="fa-solid fa-ban"></i>
+                <p>Do not attempt unauthorized access, testing or activities on systems and networks.</p>
             </div>
-        </div>
 
-        <div class="activity-item">
-            <i class="fas fa-file-shield"></i>
-            <div>
-                <h5>Digital Investigation</h5>
-                <p>
-                    Learn basic digital evidence handling
-                    and forensic examination concepts.
-                </p>
+            <div class="rule">
+                <i class="fa-solid fa-folder-open"></i>
+                <p>Keep laboratory resources, files and workstations organized after practical sessions.</p>
             </div>
+
+            <div class="rule">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <p>Respect privacy, academic integrity and ethical cybersecurity practices.</p>
+            </div>
+
+            <div class="rule">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>Immediately report equipment problems, technical issues or unusual activity to the supervisor.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section>
+    <div class="section-wrap">
+
+        <div class="section-heading">
+            <div class="section-kicker">Need to Know</div>
+            <h2>Frequently Asked Questions</h2>
+            <p>
+                Find answers to common questions about laboratory learning
+                and cybersecurity practical activities.
+            </p>
+            <div class="heading-line"></div>
         </div>
 
-    </section>
+        <div class="faq-list">
 
-
-    <!-- LAB GUIDELINES -->
-
-    <section class="section-panel">
-
-        <h2 class="section-title">
-            Laboratory Rules & Guidelines
-        </h2>
-
-        <p class="section-description">
-            General guidelines for maintaining a safe,
-            responsible and productive laboratory environment.
-        </p>
-
-        <div class="guideline">
-            <i class="fas fa-check-circle"></i>
-            Follow instructions provided by the laboratory supervisor.
-        </div>
-
-        <div class="guideline">
-            <i class="fas fa-check-circle"></i>
-            Use computers and equipment responsibly.
-        </div>
-
-        <div class="guideline">
-            <i class="fas fa-check-circle"></i>
-            Do not access systems or networks without authorization.
-        </div>
-
-        <div class="guideline">
-            <i class="fas fa-check-circle"></i>
-            Keep laboratory equipment and workstations organized.
-        </div>
-
-        <div class="guideline">
-            <i class="fas fa-check-circle"></i>
-            Follow cybersecurity ethics and data privacy practices.
-        </div>
-
-        <div class="guideline">
-            <i class="fas fa-check-circle"></i>
-            Report technical problems to the laboratory supervisor.
-        </div>
-
-    </section>
-
-
-    <!-- FAQ -->
-
-    <h2 class="section-title">
-        Frequently Asked Questions
-    </h2>
-
-    <div class="accordion" id="labFAQ">
-
-        <div class="accordion-item faq-item">
-
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq1">
-
+            <div class="faq-item open">
+                <button class="faq-question">
                     What is the purpose of the Network Security Lab?
-
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
-            </h2>
-
-            <div id="faq1"
-                 class="accordion-collapse collapse"
-                 data-bs-parent="#labFAQ">
-
-                <div class="faq-body">
-                    The laboratory provides an environment for
-                    exploring networking, cybersecurity concepts,
-                    technical demonstrations and supervised practical work.
+                <div class="faq-answer">
+                    The laboratory supports practical learning in networking,
+                    information security and cybersecurity concepts through
+                    guided exercises and supervised activities.
                 </div>
+            </div>
 
+            <div class="faq-item">
+                <button class="faq-question">
+                    Which software tools are relevant to cybersecurity practicals?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Tools such as Kali Linux, Wireshark, Nmap, VirtualBox,
+                    Python and Cisco Packet Tracer are commonly used in
+                    cybersecurity education. Actual availability depends
+                    on the laboratory setup and course requirements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can students perform security testing in the laboratory?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Security testing should only be performed in authorized,
+                    controlled environments and under the guidance of the
+                    relevant instructor or laboratory supervisor.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Who supervises laboratory activities?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Laboratory activities are conducted under the guidance
+                    and supervision of the assigned laboratory supervisor
+                    and relevant teaching staff.
+                </div>
             </div>
 
         </div>
+    </div>
+</section>
 
+<!-- SUPERVISOR -->
+<section class="supervisor-section">
+    <div class="section-wrap">
 
-        <div class="accordion-item faq-item">
-
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq2">
-
-                    Which software tools are relevant to cybersecurity?
-
-                </button>
-            </h2>
-
-            <div id="faq2"
-                 class="accordion-collapse collapse"
-                 data-bs-parent="#labFAQ">
-
-                <div class="faq-body">
-                    Tools such as Wireshark, Nmap, Kali Linux,
-                    Python and Cisco Packet Tracer are examples
-                    of technologies used for cybersecurity practice.
-                    Actual availability depends on the lab setup.
-                </div>
-
-            </div>
-
+        <div class="section-heading">
+            <div class="section-kicker">Academic Guidance</div>
+            <h2>Laboratory Supervision</h2>
+            <p>
+                Laboratory learning is supported through academic guidance
+                and supervised practical sessions.
+            </p>
+            <div class="heading-line"></div>
         </div>
 
-
-        <div class="accordion-item faq-item">
-
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq3">
-
-                    Can students perform practical security testing?
-
-                </button>
-            </h2>
-
-            <div id="faq3"
-                 class="accordion-collapse collapse"
-                 data-bs-parent="#labFAQ">
-
-                <div class="faq-body">
-                    Security testing should only be performed
-                    in authorized environments and under
-                    appropriate supervision.
-                </div>
-
+        <div class="supervisor-card">
+            <div class="supervisor-icon">
+                <i class="fa-solid fa-user-tie"></i>
             </div>
 
-        </div>
-
-
-        <div class="accordion-item faq-item">
-
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq4">
-
-                    Who supervises the laboratory?
-
-                </button>
-            </h2>
-
-            <div id="faq4"
-                 class="accordion-collapse collapse"
-                 data-bs-parent="#labFAQ">
-
-                <div class="faq-body">
-                    The supervisor listed for the Network Security
-                    Lab on this portal is Dr. Adnan Ahmed.
-                </div>
-
+            <div>
+                <h3>Dr. Adnan Ahmed</h3>
+                <p>Laboratory Supervisor · Network Security Lab</p>
+                <a href="index.html#contact" class="contact-link">
+                    Contact Department <i class="fa-solid fa-arrow-right ms-1"></i>
+                </a>
             </div>
-
         </div>
 
     </div>
+</section>
 
-
-    <!-- LAB SUPERVISION -->
-
-    <section class="section-panel supervisor-card">
-
-        <i class="fas fa-user-shield feature-icon"></i>
-
-        <h2>
-            Laboratory Supervision
-        </h2>
-
-        <p class="section-description">
-            Network Security Lab
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p>
+            © 2026 Cyber Security Department, QUEST. All Rights Reserved.
         </p>
 
-        <h4>
-            Dr. Adnan Ahmed
-        </h4>
-
-        <p style="color:var(--text-color);opacity:.7;">
-            Laboratory Supervisor
+        <p>
+            Developed by
+            <a href="index.html">Mariam Khan</a>
         </p>
-
-        <a href="index.html#contact" class="contact-btn">
-
-            <i class="fas fa-envelope me-2"></i>
-            Department Contact
-
-        </a>
-
-    </section>
-
-
-</div>
-
-</main>
-
-
-<!-- =====================================
-     FOOTER - SAME AS INDEX
-===================================== -->
-
-<footer>
-
-    <p>
-        © 2026 Cyber Security Department, QUEST.
-        All Rights Reserved.
-    </p>
-
-    <p class="dev-name"
-       style="font-size:0.8rem; margin-top:10px;">
-
-        Developed by Mariam Khan
-
-    </p>
-
+    </div>
 </footer>
 
-
-<!-- =====================================
-     BACK TO TOP BUTTON
-===================================== -->
-
-<button class="back-top"
-        id="backTop"
-        type="button"
-        onclick="window.scrollTo({top:0,behavior:'smooth'})"
-        aria-label="Back to top">
-
-    <i class="fas fa-arrow-up"></i>
-
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
 </button>
 
-
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+/* THEME MANAGEMENT */
+const themeToggle = document.getElementById("themeToggle");
 
-/* =====================================
-   THEME TOGGLE - SAME AS INDEX
-===================================== */
+function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
 
-function toggleTheme() {
+    themeToggle.innerHTML = theme === "dark"
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+}
 
-    const body = document.body;
-    const icon = document.getElementById('theme-icon');
+const savedTheme = localStorage.getItem("theme") || "light";
+applyTheme(savedTheme);
 
-    body.classList.toggle('dark-mode');
+themeToggle.addEventListener("click", () => {
+    const newTheme = document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
 
-    if (body.classList.contains('dark-mode')) {
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+});
 
-        localStorage.setItem('theme', 'dark');
+window.addEventListener("storage", (event) => {
+    if (event.key === "theme") {
+        applyTheme(event.newValue || "light");
+    }
+});
 
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
+/* MOBILE SIDEBAR */
+const mobileSidebar = document.getElementById("mobileSidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+const menuToggle = document.getElementById("menuToggle");
+const closeSidebar = document.getElementById("closeSidebar");
 
+function openSidebar() {
+    mobileSidebar.classList.add("show");
+    sidebarOverlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function hideSidebar() {
+    mobileSidebar.classList.remove("show");
+    sidebarOverlay.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+menuToggle.addEventListener("click", openSidebar);
+closeSidebar.addEventListener("click", hideSidebar);
+sidebarOverlay.addEventListener("click", hideSidebar);
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        hideSidebar();
+    }
+});
+
+mobileSidebar.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", hideSidebar);
+});
+
+window.addEventListener("pageshow", hideSidebar);
+
+/* BACK TO TOP */
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 350) {
+        backToTop.classList.add("show");
     } else {
-
-        localStorage.setItem('theme', 'light');
-
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-
+        backToTop.classList.remove("show");
     }
-
-}
-
-
-/* RESTORE SAVED THEME */
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    const savedTheme = localStorage.getItem('theme');
-    const icon = document.getElementById('theme-icon');
-
-    if (savedTheme === 'dark') {
-
-        document.body.classList.add('dark-mode');
-
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-
-    }
-
 });
 
-
-/* =====================================
-   SIDEBAR OPEN
-===================================== */
-
-function toggleSidebar() {
-
-    document.getElementById('sidebar').classList.add('active');
-
-    document.getElementById('sidebarOverlay').classList.add('active');
-
-    document.body.style.overflow = 'hidden';
-
-}
-
-
-/* =====================================
-   SIDEBAR CLOSE
-===================================== */
-
-function closeSidebar() {
-
-    document.getElementById('sidebar').classList.remove('active');
-
-    document.getElementById('sidebarOverlay').classList.remove('active');
-
-    document.body.style.overflow = '';
-
-}
-
-
-/* =====================================
-   CLOSE SIDEBAR WITH ESCAPE KEY
-===================================== */
-
-document.addEventListener('keydown', function(event) {
-
-    if (event.key === 'Escape') {
-        closeSidebar();
-    }
-
-});
-
-
-/* =====================================
-   CLOSE SIDEBAR AFTER NAVIGATION
-===================================== */
-
-document.querySelectorAll('.sidebar a[href]').forEach(function(link) {
-
-    link.addEventListener('click', function() {
-
-        const href = link.getAttribute('href');
-
-        if (href && href !== '#') {
-            closeSidebar();
-        }
-
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
-
 });
 
+/* FAQ ACCORDION */
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const currentItem = button.closest(".faq-item");
+        const wasOpen = currentItem.classList.contains("open");
 
-/* =====================================
-   BACK TO TOP BUTTON
-===================================== */
+        document.querySelectorAll(".faq-item").forEach(item => {
+            item.classList.remove("open");
+        });
 
-const backTopButton = document.getElementById('backTop');
-
-window.addEventListener('scroll', function() {
-
-    if (window.scrollY > 300) {
-
-        backTopButton.classList.add('show');
-
-    } else {
-
-        backTopButton.classList.remove('show');
-
-    }
-
+        if (!wasOpen) {
+            currentItem.classList.add("open");
+        }
+    });
 });
-
-
-/* =====================================
-   CLOSE SIDEBAR WHEN PAGE IS RESTORED
-===================================== */
-
-window.addEventListener('pageshow', function() {
-
-    closeSidebar();
-
-});
-
 </script>
 
 </body>

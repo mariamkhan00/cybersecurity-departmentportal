@@ -219,7 +219,7 @@ body {
     border-radius: 7px;
 }
 
-.submenu a:hover {
+.submenu a:hover, .submenu a.active {
     background: rgba(11,114,185,0.12);
     color: var(--primary);
 }
@@ -455,56 +455,115 @@ footer p {
     }
 }
 
+
+
+/* HOME-PAGE MATCHING TOP STRIP + VISIBLE DESKTOP NAVIGATION */
+.top-strip{min-height:34px;padding:0 6.2%;background:#0B4F91;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px}
+.top-strip-left,.top-strip-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top-strip a{color:#fff;text-decoration:none;transition:.2s}
+.top-strip a:hover{color:#bfeaff}
+.top-strip .apply-top{background:#F39A12;padding:9px 18px;margin-left:4px;font-weight:700;letter-spacing:.3px}
+.top-strip .apply-top:hover{background:#e48800;color:#fff}
+.top-header{min-height:86px;padding:12px 6.2%;display:flex;align-items:center;justify-content:space-between;gap:22px;position:sticky;top:0;z-index:2000;background:var(--nav-bg);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.header-left{flex:0 0 auto;gap:12px}
+.header-left .menu-toggle{display:none}
+.university-logo{width:55px;height:55px}
+.brand-name{font-size:18px;white-space:nowrap}
+.brand-subtitle{font-size:11px;letter-spacing:.35px}
+.main-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.45vw,23px);margin-left:auto}
+.main-nav a{color:var(--nav-text);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;transition:color .2s}
+.main-nav a:hover,.main-nav a.active{color:var(--primary)}
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-drop-trigger{display:flex;align-items:center;gap:6px;padding:12px 0}
+.nav-drop-trigger i{font-size:10px;transition:transform .2s}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:205px;padding:8px;background:var(--nav-bg);border:1px solid var(--card-border);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.16);z-index:2500}
+.nav-dropdown-menu a{display:block;padding:10px 12px;border-radius:7px;font-size:13px}
+.nav-dropdown-menu a:hover{background:rgba(11,114,185,.12)}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+.nav-dropdown:hover .nav-drop-trigger i{transform:rotate(180deg)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-search{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--card-border);border-radius:10px;color:var(--nav-text);text-decoration:none}
+.nav-search:hover{background:var(--primary);color:#fff}
+.theme-toggle-btn{flex:0 0 auto}
+body.dark-mode .top-strip{background:#071b35}
+/* Chairman page visual refinement */
+.page-header{position:relative;overflow:hidden;text-align:left;min-height:310px;display:flex;align-items:center;padding:70px 6.2%;background-image:linear-gradient(90deg,rgba(5,22,45,.90),rgba(5,22,45,.60)),url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg');background-position:center;background-size:cover}
+.page-header .container{position:relative;z-index:1}
+.page-header .header-label{border-radius:5px;background:#0B72B9;border:1px solid rgba(255,255,255,.45);padding:9px 14px;letter-spacing:1px}
+.page-header h1{font-size:clamp(34px,4.2vw,54px);font-weight:800;line-height:1.12;margin:20px 0 14px}
+.page-header p{max-width:650px;font-size:17px;line-height:1.75}
+.section{padding:75px 0}
+.profile-card{position:relative;padding:clamp(22px,3.2vw,42px);border-radius:18px;box-shadow:0 12px 34px rgba(0,35,75,.08);overflow:hidden}
+.profile-card:before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,#0B72B9,#38bdf8)}
+.profile-img{max-width:290px;height:340px;border-radius:16px;object-position:center;transition:transform .5s,box-shadow .3s}
+.profile-card:hover .profile-img{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,114,185,.18)}
+.profile-name{font-size:clamp(21px,2.3vw,27px)}
+.profile-title{font-weight:600;color:#64748b}
+.profile-text{font-size:15.5px;line-height:1.95}
+.profile-divider{height:4px;width:72px}
+.quote-icon{font-size:36px}
+body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
+@media(max-width:1200px){.top-header{padding-left:2.5%;padding-right:2.5%;gap:12px}.main-nav{gap:9px}.main-nav a{font-size:12px}.brand-name{font-size:16px}.university-logo{width:49px;height:49px}}
+@media(max-width:900px){.top-strip{padding:7px 16px}.top-strip-left{gap:12px}.top-strip-left span,.top-strip-right{display:none}.top-header{min-height:76px;padding:10px 16px}.header-left .menu-toggle{display:inline-flex;align-items:center;justify-content:center}.main-nav{display:none}.page-header{min-height:280px;padding:55px 6%}}
+@media(max-width:768px){.top-header{padding:10px 12px}.brand-name{font-size:14px;white-space:normal}.brand-subtitle{font-size:10px}.university-logo{width:44px;height:44px}.header-left{gap:9px}.nav-actions{gap:7px}.page-header{padding:48px 22px;min-height:260px}.page-header h1{font-size:clamp(30px,8vw,42px)}.page-header p{font-size:15px}.section{padding:48px 0}.profile-card{padding:22px}.profile-img{max-width:230px;height:260px;margin-bottom:20px}.profile-text{font-size:15px}}
+
 </style>
 </head>
 
 <body>
 
-<!-- ==============================
-     HEADER
-================================ -->
+<!-- TOP UTILITY STRIP (MATCHES HOME PAGE) -->
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
+        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
+    </div>
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+</div>
 
+<!-- HEADER + VISIBLE DESKTOP NAVIGATION -->
 <header class="top-header">
-
     <div class="header-left">
-
-        <button class="menu-toggle"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu">
-
-            <i class="fas fa-bars"></i>
-
-        </button>
-
-        <img
-        src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-        alt="QUEST University Logo"
-        class="university-logo">
-
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu"><i class="fas fa-bars"></i></button>
+        <img src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg" alt="QUEST University Logo" class="university-logo">
         <div>
-
-            <div class="brand-name">
-                Cyber Security Department
-            </div>
-
-            <div class="brand-subtitle">
-                QUEST Nawabshah
-            </div>
-
+            <div class="brand-name"><i class="fas fa-shield-halved me-1" style="color:var(--primary)"></i>Cyber Security Department</div>
+            <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
-
     </div>
 
-    <button class="theme-toggle-btn"
-            onclick="toggleTheme()"
-            title="Change Theme">
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger active" aria-current="page">About <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html" class="active"><i class="fas fa-user-tie me-2"></i>Chairman &amp; Dean</a>
+                <a href="department.html"><i class="fas fa-building me-2"></i>Department</a>
+                <a href="labs.html"><i class="fas fa-microscope me-2"></i>Laboratories</a>
+            </div>
+        </div>
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger">Programs <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
 
-        <i class="fas fa-moon" id="theme-icon"></i>
-
-    </button>
-
+    <div class="nav-actions">
+        <a class="nav-search" href="index.html#news" aria-label="Go to news and announcements" title="News & announcements"><i class="fas fa-search"></i></a>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Change theme"><i class="fas fa-moon" id="theme-icon"></i></button>
+    </div>
 </header>
-
 
 <!-- ==============================
      SIDEBAR
@@ -521,7 +580,7 @@ footer p {
 
         <div class="sidebar-heading">
             <i class="fas fa-shield-halved me-2"></i>
-            Navigation
+            Cyber Security Navigation
         </div>
 
         <button class="sidebar-close"
@@ -552,7 +611,7 @@ footer p {
 
     <div class="collapse show submenu" id="aboutMenu">
 
-        <a href="chairman.html">
+        <a href="chairman.html" class="active">
             <i class="fas fa-user-tie me-2"></i>
             Chairman & Dean
         </a>
@@ -822,7 +881,10 @@ footer p {
      SCRIPTS
 ================================ -->
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSidebar();
+});
+</script>
 
 <script>
 

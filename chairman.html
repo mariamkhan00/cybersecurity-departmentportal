@@ -7,12 +7,31 @@
 
 <title>Chairman & Dean | Cyber Security Department - QUEST</title>
 
+<!-- FAVICON -->
+<link rel="icon" type="image/png" sizes="512x512"
+href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="192x192"
+href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="apple-touch-icon"
+href="Department%20of%20Cyber%20Security%20Seal.png">
+
+<!-- FONTS: MATCH HOME PAGE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 <style>
+
+/* =========================================
+   1. THEME VARIABLES
+========================================= */
+
 :root {
     --primary: #0B72B9;
+    --primary-dark: #0B4F91;
     --nav-bg: #ffffff;
     --nav-text: #333333;
     --body-bg: #f4f7fb;
@@ -21,17 +40,19 @@
     --card-border: rgba(0,0,0,0.08);
     --footer-bg: #0A1929;
     --footer-text: #ffffff;
+    --muted: #718096;
 }
 
 body.dark-mode {
     --nav-bg: #0f172a;
     --nav-text: #e2e8f0;
-    --body-bg: #0f172a;
+    --body-bg: #0b1220;
     --text-color: #e2e8f0;
-    --card-bg: #1e293b;
+    --card-bg: #172338;
     --card-border: rgba(255,255,255,0.1);
     --footer-bg: #020617;
     --footer-text: #e2e8f0;
+    --muted: #a0aec0;
 }
 
 * {
@@ -40,45 +61,105 @@ body.dark-mode {
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 100px;
 }
 
 body {
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-family: 'Outfit', sans-serif;
     background: var(--body-bg);
     color: var(--text-color);
-    transition: 0.3s;
+    transition: background .3s, color .3s;
 }
 
-/* ==============================
-   HEADER
-================================ */
+h1, h2, h3, h4, h5, .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+}
 
-.top-header {
-    background: var(--nav-bg);
-    padding: 12px 22px;
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. BLUE TOP STRIP - HOME PAGE STYLE
+========================================= */
+
+.top-strip {
+    min-height: 34px;
+    padding: 0 6.2%;
+    background: #0B4F91;
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+
+.top-strip-left,
+.top-strip-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.top-strip a {
+    color: #fff;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.top-strip a:hover {
+    color: #bfeaff;
+}
+
+.top-strip .apply-top {
+    background: #F39A12;
+    padding: 9px 18px;
+    margin-left: 4px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.top-strip .apply-top:hover {
+    background: #e48800;
+    color: #fff;
+}
+
+
+/* =========================================
+   3. MAIN HEADER & VISIBLE NAVBAR
+========================================= */
+
+.top-header {
+    min-height: 86px;
+    padding: 12px 6.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
     position: sticky;
     top: 0;
     z-index: 2000;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    transition: 0.3s;
+    background: var(--nav-bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    transition: .3s;
 }
 
 .header-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    flex: 0 0 auto;
+    gap: 12px;
 }
 
 .university-logo {
-    width: 53px;
-    height: 53px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
-    background: white;
+    background: #fff;
     border-radius: 50%;
     padding: 3px;
 }
@@ -88,32 +169,110 @@ body {
     font-size: 18px;
     font-weight: 700;
     line-height: 1.3;
+    white-space: nowrap;
 }
 
 .brand-subtitle {
-    color: #888;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
     font-weight: 500;
+    letter-spacing: .35px;
 }
 
 .menu-toggle {
-    width: 43px;
-    height: 43px;
+    display: none;
+    width: 42px;
+    height: 42px;
     border: 1px solid var(--card-border);
     border-radius: 8px;
     background: transparent;
     color: var(--nav-text);
     font-size: 19px;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-.menu-toggle:hover {
-    background: var(--primary);
-    color: white;
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.45vw, 23px);
+    margin-left: auto;
+}
+
+.main-nav a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--primary);
+}
+
+.nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-drop-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 0;
+}
+
+.nav-drop-trigger i {
+    font-size: 10px;
+    transition: transform .2s;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 215px;
+    padding: 8px;
+    background: var(--nav-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.16);
+    z-index: 2500;
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.nav-dropdown-menu a:hover {
+    background: rgba(11,114,185,.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}
+
+.nav-dropdown:hover .nav-drop-trigger i {
+    transform: rotate(180deg);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .theme-toggle-btn {
+    flex: 0 0 auto;
     background: transparent;
     border: 1px solid var(--card-border);
     color: var(--nav-text);
@@ -121,17 +280,23 @@ body {
     width: 42px;
     height: 42px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.theme-toggle-btn:hover {
+.theme-toggle-btn:hover,
+.menu-toggle:hover {
     background: var(--primary);
-    color: white;
+    color: #fff;
 }
 
-/* ==============================
-   SIDEBAR
-================================ */
+body.dark-mode .top-strip {
+    background: #071b35;
+}
+
+
+/* =========================================
+   4. SIDEBAR
+========================================= */
 
 .sidebar {
     position: fixed;
@@ -143,8 +308,8 @@ body {
     z-index: 3000;
     padding: 22px 18px;
     overflow-y: auto;
-    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
-    transition: left 0.3s ease;
+    box-shadow: 5px 0 25px rgba(0,0,0,.15);
+    transition: left .3s ease;
 }
 
 .sidebar.active {
@@ -162,7 +327,7 @@ body {
 
 .sidebar-heading {
     font-weight: 700;
-    font-size: 18px;
+    font-size: 17px;
     color: var(--primary);
 }
 
@@ -182,10 +347,9 @@ body {
     margin-bottom: 5px;
     border-radius: 8px;
     color: var(--nav-text);
-    text-decoration: none;
     font-size: 15px;
     font-weight: 600;
-    transition: 0.25s;
+    transition: .25s;
     cursor: pointer;
 }
 
@@ -197,7 +361,7 @@ body {
 
 .sidebar-link:hover,
 .sidebar-link.active {
-    background: rgba(11,114,185,0.12);
+    background: rgba(11,114,185,.12);
     color: var(--primary);
 }
 
@@ -214,20 +378,20 @@ body {
     display: block;
     padding: 10px 12px;
     color: var(--nav-text);
-    text-decoration: none;
     font-size: 14px;
     border-radius: 7px;
 }
 
-.submenu a:hover, .submenu a.active {
-    background: rgba(11,114,185,0.12);
+.submenu a:hover,
+.submenu a.active {
+    background: rgba(11,114,185,.12);
     color: var(--primary);
 }
 
 .sidebar-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.45);
+    background: rgba(0,0,0,.45);
     z-index: 2500;
     display: none;
 }
@@ -236,159 +400,298 @@ body {
     display: block;
 }
 
-/* ==============================
-   PAGE HEADER
-================================ */
+
+/* =========================================
+   5. LEADERSHIP HERO
+========================================= */
 
 .page-header {
-    background:
-        linear-gradient(rgba(10,25,41,0.75), rgba(10,25,41,0.75)),
-        url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg')
-        center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    padding: 65px 6.2%;
+    color: #fff;
 
-    color: white;
-    text-align: center;
-    padding: 75px 20px;
+    background:
+    linear-gradient(
+        90deg,
+        rgba(5,22,45,.92) 0%,
+        rgba(5,22,45,.76) 55%,
+        rgba(5,22,45,.30) 100%
+    ),
+    url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg')
+    center/cover no-repeat;
 }
 
-.page-header .header-label {
+.page-header:after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -80px;
+    bottom: -230px;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 70px rgba(255,255,255,.025);
+}
+
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+.header-label {
     display: inline-block;
-    padding: 8px 18px;
-    border: 1px solid rgba(255,255,255,0.5);
-    border-radius: 30px;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+    padding: 9px 15px;
+    background: var(--primary);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 .page-header h1 {
-    font-size: clamp(30px, 5vw, 46px);
-    font-weight: 750;
-    margin-bottom: 12px;
+    font-size: clamp(36px,5vw,58px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 22px 0 16px;
+    color: #fff;
+}
+
+.page-header h1 span {
+    color: #55c8ff;
 }
 
 .page-header p {
+    max-width: 650px;
     font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255,255,255,.9);
     margin: 0;
-    color: white;
-    opacity: 0.9;
 }
 
-/* ==============================
-   SECTION
-================================ */
+
+/* =========================================
+   6. SECTION INTRODUCTION
+========================================= */
 
 .section {
-    padding: 65px 0;
+    padding: 75px 0;
 }
 
 .section-label {
+    display: block;
+    text-align: center;
     color: var(--primary);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
-    text-align: center;
-    display: block;
     margin-bottom: 12px;
 }
 
 .section-title {
     text-align: center;
-    font-size: 31px;
-    font-weight: 750;
+    font-size: clamp(27px,3vw,36px);
+    font-weight: 800;
     color: var(--text-color);
     margin-bottom: 12px;
 }
 
 .section-subtitle {
     text-align: center;
-    color: var(--text-color);
-    opacity: 0.75;
-    margin-bottom: 42px;
+    color: var(--muted);
+    margin-bottom: 45px;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
-/* ==============================
-   PROFILE CARDS
-================================ */
+
+/* =========================================
+   7. LEADERSHIP PROFILE CARDS
+========================================= */
 
 .profile-card {
+    position: relative;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-    padding: 38px;
-    margin-bottom: 30px;
-    transition: 0.3s;
+    border-radius: 18px;
+    padding: clamp(24px,3.5vw,43px);
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(0,35,75,.08);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.profile-card:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg,#0B72B9,#38bdf8);
 }
 
 .profile-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(11,114,185,0.12);
+    box-shadow: 0 18px 42px rgba(11,114,185,.13);
+}
+
+.profile-img-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 9px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#0B72B9,#49c4ef);
+    box-shadow: 0 12px 30px rgba(11,114,185,.16);
 }
 
 .profile-img {
     width: 100%;
-    max-width: 280px;
-    height: 320px;
+    max-width: 285px;
+    height: 345px;
     object-fit: cover;
-    border-radius: 13px;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    object-position: center;
+    border-radius: 12px;
     display: block;
-    margin: 0 auto;
+    transition: transform .4s;
+}
+
+.profile-card:hover .profile-img {
+    transform: scale(1.015);
+}
+
+.profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11,114,185,.1);
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    margin-bottom: 20px;
 }
 
 .quote-icon {
-    color: rgba(11,114,185,0.18);
-    font-size: 42px;
+    display: block;
+    color: rgba(11,114,185,.23);
+    font-size: 37px;
     margin-bottom: 12px;
 }
 
 .profile-text {
-    font-size: 16px;
-    line-height: 1.9;
+    font-size: 15.5px;
+    line-height: 1.95;
     color: var(--text-color);
     text-align: justify;
+    margin-bottom: 20px;
+}
+
+.profile-divider {
+    width: 72px;
+    height: 4px;
+    background: linear-gradient(90deg,#0B72B9,#38bdf8);
+    border-radius: 5px;
+    margin: 18px 0;
 }
 
 .profile-name {
     color: var(--primary);
-    font-weight: 750;
-    margin-top: 22px;
-    margin-bottom: 7px;
+    font-weight: 800;
+    font-size: clamp(21px,2.3vw,28px);
+    margin-bottom: 8px;
 }
 
 .profile-title {
-    color: #777;
-    font-size: 15px;
-    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
 }
 
-body.dark-mode .profile-title {
-    color: #aaa;
+.profile-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.profile-divider {
-    width: 65px;
-    height: 4px;
+.profile-social a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(11,114,185,.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: .25s;
+}
+
+.profile-social a:hover {
     background: var(--primary);
-    border-radius: 5px;
-    margin: 15px 0;
+    color: #fff;
+    transform: translateY(-3px);
 }
 
-/* ==============================
-   FOOTER
-================================ */
+
+/* =========================================
+   8. LEADERSHIP MESSAGE BANNER
+========================================= */
+
+.leadership-banner {
+    padding: 45px 25px;
+    border-radius: 18px;
+    text-align: center;
+    background: linear-gradient(110deg,#073c78,#0B72B9);
+    color: #fff;
+    margin-top: 25px;
+    box-shadow: 0 12px 30px rgba(11,114,185,.15);
+}
+
+.leadership-banner i {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #a8e5ff;
+}
+
+.leadership-banner h3 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.leadership-banner p {
+    color: rgba(255,255,255,.85);
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
 
 footer {
     background: var(--footer-bg);
     color: var(--footer-text);
     text-align: center;
-    padding: 30px 15px;
+    padding: 32px 15px;
 }
 
 footer p {
     margin: 5px;
+    font-size: 14px;
 }
 
 .footer-developer {
@@ -397,27 +700,104 @@ footer p {
     margin-top: 10px;
 }
 
-/* ==============================
-   RESPONSIVE
-================================ */
+
+/* =========================================
+   10. DARK MODE
+========================================= */
+
+body.dark-mode .profile-card {
+    box-shadow: 0 12px 34px rgba(0,0,0,.22);
+}
+
+body.dark-mode .profile-card:hover {
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+body.dark-mode .submenu a:hover {
+    background: rgba(255,255,255,.1);
+}
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width:1200px) {
+    .top-header {
+        padding-left: 2.5%;
+        padding-right: 2.5%;
+        gap: 12px;
+    }
+
+    .main-nav {
+        gap: 9px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .university-logo {
+        width: 49px;
+        height: 49px;
+    }
+}
+
+@media(max-width:900px) {
+    .top-strip {
+        padding: 7px 16px;
+    }
+
+    .top-strip-left {
+        gap: 12px;
+    }
+
+    .top-strip-right {
+        display: none;
+    }
+
+    .top-header {
+        min-height: 76px;
+        padding: 10px 16px;
+    }
+
+    .header-left .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .page-header {
+        min-height: 300px;
+        padding: 55px 6%;
+    }
+}
 
 @media(max-width:768px) {
-
     .top-header {
         padding: 10px 12px;
     }
 
     .brand-name {
         font-size: 14px;
+        white-space: normal;
     }
 
     .brand-subtitle {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .university-logo {
-        width: 43px;
-        height: 43px;
+        width: 44px;
+        height: 44px;
     }
 
     .header-left {
@@ -425,7 +805,12 @@ footer p {
     }
 
     .page-header {
-        padding: 55px 15px;
+        padding: 48px 22px;
+        min-height: 265px;
+    }
+
+    .page-header h1 {
+        font-size: clamp(30px,8vw,42px);
     }
 
     .page-header p {
@@ -433,11 +818,11 @@ footer p {
     }
 
     .section {
-        padding: 45px 0;
+        padding: 48px 0;
     }
 
     .section-title {
-        font-size: 25px;
+        font-size: 26px;
     }
 
     .profile-card {
@@ -446,132 +831,219 @@ footer p {
 
     .profile-img {
         max-width: 230px;
-        height: 260px;
-        margin-bottom: 25px;
+        height: 265px;
     }
 
     .profile-text {
         font-size: 15px;
+        text-align: left;
+    }
+
+    .profile-role {
+        margin-top: 15px;
+    }
+
+    .leadership-banner h3 {
+        font-size: 21px;
     }
 }
 
+@media(max-width:480px) {
+    .top-strip {
+        font-size: 10px;
+    }
 
+    .top-strip-left {
+        gap: 9px;
+    }
 
-/* HOME-PAGE MATCHING TOP STRIP + VISIBLE DESKTOP NAVIGATION */
-.top-strip{min-height:34px;padding:0 6.2%;background:#0B4F91;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px}
-.top-strip-left,.top-strip-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.top-strip a{color:#fff;text-decoration:none;transition:.2s}
-.top-strip a:hover{color:#bfeaff}
-.top-strip .apply-top{background:#F39A12;padding:9px 18px;margin-left:4px;font-weight:700;letter-spacing:.3px}
-.top-strip .apply-top:hover{background:#e48800;color:#fff}
-.top-header{min-height:86px;padding:12px 6.2%;display:flex;align-items:center;justify-content:space-between;gap:22px;position:sticky;top:0;z-index:2000;background:var(--nav-bg);box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.header-left{flex:0 0 auto;gap:12px}
-.header-left .menu-toggle{display:none}
-.university-logo{width:55px;height:55px}
-.brand-name{font-size:18px;white-space:nowrap}
-.brand-subtitle{font-size:11px;letter-spacing:.35px}
-.main-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.45vw,23px);margin-left:auto}
-.main-nav a{color:var(--nav-text);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;transition:color .2s}
-.main-nav a:hover,.main-nav a.active{color:var(--primary)}
-.nav-dropdown{position:relative;display:flex;align-items:center}
-.nav-drop-trigger{display:flex;align-items:center;gap:6px;padding:12px 0}
-.nav-drop-trigger i{font-size:10px;transition:transform .2s}
-.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:205px;padding:8px;background:var(--nav-bg);border:1px solid var(--card-border);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.16);z-index:2500}
-.nav-dropdown-menu a{display:block;padding:10px 12px;border-radius:7px;font-size:13px}
-.nav-dropdown-menu a:hover{background:rgba(11,114,185,.12)}
-.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
-.nav-dropdown:hover .nav-drop-trigger i{transform:rotate(180deg)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.nav-search{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--card-border);border-radius:10px;color:var(--nav-text);text-decoration:none}
-.nav-search:hover{background:var(--primary);color:#fff}
-.theme-toggle-btn{flex:0 0 auto}
-body.dark-mode .top-strip{background:#071b35}
-/* Chairman page visual refinement */
-.page-header{position:relative;overflow:hidden;text-align:left;min-height:310px;display:flex;align-items:center;padding:70px 6.2%;background-image:linear-gradient(90deg,rgba(5,22,45,.90),rgba(5,22,45,.60)),url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg');background-position:center;background-size:cover}
-.page-header .container{position:relative;z-index:1}
-.page-header .header-label{border-radius:5px;background:#0B72B9;border:1px solid rgba(255,255,255,.45);padding:9px 14px;letter-spacing:1px}
-.page-header h1{font-size:clamp(34px,4.2vw,54px);font-weight:800;line-height:1.12;margin:20px 0 14px}
-.page-header p{max-width:650px;font-size:17px;line-height:1.75}
-.section{padding:75px 0}
-.profile-card{position:relative;padding:clamp(22px,3.2vw,42px);border-radius:18px;box-shadow:0 12px 34px rgba(0,35,75,.08);overflow:hidden}
-.profile-card:before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,#0B72B9,#38bdf8)}
-.profile-img{max-width:290px;height:340px;border-radius:16px;object-position:center;transition:transform .5s,box-shadow .3s}
-.profile-card:hover .profile-img{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,114,185,.18)}
-.profile-name{font-size:clamp(21px,2.3vw,27px)}
-.profile-title{font-weight:600;color:#64748b}
-.profile-text{font-size:15.5px;line-height:1.95}
-.profile-divider{height:4px;width:72px}
-.quote-icon{font-size:36px}
-body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
-@media(max-width:1200px){.top-header{padding-left:2.5%;padding-right:2.5%;gap:12px}.main-nav{gap:9px}.main-nav a{font-size:12px}.brand-name{font-size:16px}.university-logo{width:49px;height:49px}}
-@media(max-width:900px){.top-strip{padding:7px 16px}.top-strip-left{gap:12px}.top-strip-left span,.top-strip-right{display:none}.top-header{min-height:76px;padding:10px 16px}.header-left .menu-toggle{display:inline-flex;align-items:center;justify-content:center}.main-nav{display:none}.page-header{min-height:280px;padding:55px 6%}}
-@media(max-width:768px){.top-header{padding:10px 12px}.brand-name{font-size:14px;white-space:normal}.brand-subtitle{font-size:10px}.university-logo{width:44px;height:44px}.header-left{gap:9px}.nav-actions{gap:7px}.page-header{padding:48px 22px;min-height:260px}.page-header h1{font-size:clamp(30px,8vw,42px)}.page-header p{font-size:15px}.section{padding:48px 0}.profile-card{padding:22px}.profile-img{max-width:230px;height:260px;margin-bottom:20px}.profile-text{font-size:15px}}
+    .menu-toggle {
+        width: 37px;
+        height: 37px;
+    }
+
+    .theme-toggle-btn {
+        width: 37px;
+        height: 37px;
+    }
+
+    .university-logo {
+        width: 40px;
+        height: 40px;
+    }
+}
 
 </style>
 </head>
 
 <body>
 
-<!-- TOP UTILITY STRIP (MATCHES HOME PAGE) -->
+<!-- =========================================
+     BLUE TOP STRIP
+========================================= -->
+
 <div class="top-strip">
+
     <div class="top-strip-left">
-        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
-        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
+
+        <a href="mailto:info@quest.edu.pk">
+            <i class="fas fa-envelope me-1"></i>
+            info@quest.edu.pk
+        </a>
+
+        <a href="tel:+922449370367">
+            <i class="fas fa-phone me-1"></i>
+            +92 244 9370367
+        </a>
+
     </div>
+
     <div class="top-strip-right">
-        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
-        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
+
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">
+            QUEST Official Website
+            <i class="fas fa-external-link-alt ms-1"></i>
+        </a>
+
+        <a class="apply-top"
+           href="https://quest.edu.pk/apply-now/"
+           target="_blank"
+           rel="noopener">
+
+            APPLY NOW
+            <i class="fas fa-arrow-right ms-1"></i>
+
+        </a>
+
     </div>
+
 </div>
 
-<!-- HEADER + VISIBLE DESKTOP NAVIGATION -->
+
+<!-- =========================================
+     HEADER & NAVIGATION
+========================================= -->
+
 <header class="top-header">
+
     <div class="header-left">
-        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu"><i class="fas fa-bars"></i></button>
-        <img src="Department%20of%20Cyber%20Security%20Seal.png" alt="QUEST University Logo" class="university-logo">
+
+        <button class="menu-toggle"
+                onclick="toggleSidebar()"
+                aria-label="Open navigation menu">
+
+            <i class="fas fa-bars"></i>
+
+        </button>
+
+        <img src="Department%20of%20Cyber%20Security%20Seal.png"
+             alt="QUEST Cyber Security Department Logo"
+             class="university-logo">
+
         <div>
-            <div class="brand-name"><i  style="color:var(--primary)"></i>Cyber Security Department</div>
-            <div class="brand-subtitle">QUEST Nawabshah</div>
+
+            <div class="brand-name">
+                Cyber Security Department
+            </div>
+
+            <div class="brand-subtitle">
+                QUEST Nawabshah
+            </div>
+
         </div>
+
     </div>
 
+
     <nav class="main-nav" aria-label="Main navigation">
+
         <a href="index.html">Home</a>
+
         <div class="nav-dropdown">
-            <a href="department.html" class="nav-drop-trigger active" aria-current="page">About <i class="fas fa-chevron-down"></i></a>
+
+            <a href="department.html"
+               class="nav-drop-trigger active"
+               aria-current="page">
+
+                About
+                <i class="fas fa-chevron-down"></i>
+
+            </a>
+
             <div class="nav-dropdown-menu">
-                <a href="chairman.html" class="active"><i class="fas fa-user-tie me-2"></i>Chairman &amp; Dean</a>
-                <a href="department.html"><i class="fas fa-building me-2"></i>Department</a>
-                <a href="labs.html"><i class="fas fa-microscope me-2"></i>Laboratories</a>
+
+                <a href="chairman.html" class="active">
+                    <i class="fas fa-user-tie me-2"></i>
+                    Chairman & Dean
+                </a>
+
+                <a href="department.html">
+                    <i class="fas fa-building me-2"></i>
+                    Department
+                </a>
+
+                <a href="labs.html">
+                    <i class="fas fa-microscope me-2"></i>
+                    Laboratories
+                </a>
+
             </div>
+
         </div>
+
+
         <div class="nav-dropdown">
-            <a href="programs.html" class="nav-drop-trigger">Programs <i class="fas fa-chevron-down"></i></a>
+
+            <a href="programs.html" class="nav-drop-trigger">
+
+                Programs
+                <i class="fas fa-chevron-down"></i>
+
+            </a>
+
             <div class="nav-dropdown-menu">
+
                 <a href="programs.html">Undergraduate (BS)</a>
                 <a href="curriculum.html">Curriculum</a>
                 <a href="timetable.html">Timetable</a>
+
             </div>
+
         </div>
+
         <a href="people.html">People</a>
         <a href="research.html">Research</a>
         <a href="events.html">Events</a>
         <a href="index.html#contact">Contact</a>
+
     </nav>
 
+
     <div class="nav-actions">
-        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Change theme"><i class="fas fa-moon" id="theme-icon"></i></button>
+
+        <button class="theme-toggle-btn"
+                onclick="toggleTheme()"
+                title="Change Theme"
+                aria-label="Change theme">
+
+            <i class="fas fa-moon" id="theme-icon"></i>
+
+        </button>
+
     </div>
+
 </header>
 
-<!-- ==============================
-     SIDEBAR
-================================ -->
+
+<!-- =========================================
+     MOBILE SIDEBAR
+========================================= -->
 
 <div class="sidebar-overlay"
      id="sidebarOverlay"
      onclick="closeSidebar()">
 </div>
+
 
 <aside class="sidebar" id="sidebar">
 
@@ -583,7 +1055,8 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
         </div>
 
         <button class="sidebar-close"
-                onclick="closeSidebar()">
+                onclick="closeSidebar()"
+                aria-label="Close menu">
 
             <i class="fas fa-times"></i>
 
@@ -591,7 +1064,9 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     </div>
 
-    <a href="index.html" class="sidebar-link"
+
+    <a href="index.html"
+       class="sidebar-link"
        onclick="closeSidebar()">
 
         <i class="fas fa-home"></i>
@@ -599,9 +1074,11 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     </a>
 
+
     <a class="sidebar-link dropdown-toggle active"
        data-bs-toggle="collapse"
-       href="#aboutMenu">
+       href="#aboutMenu"
+       aria-expanded="true">
 
         <i class="fas fa-university"></i>
         About
@@ -610,26 +1087,35 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     <div class="collapse show submenu" id="aboutMenu">
 
-        <a href="chairman.html" class="active">
+        <a href="chairman.html" class="active"
+           onclick="closeSidebar()">
+
             <i class="fas fa-user-tie me-2"></i>
             Chairman & Dean
+
         </a>
 
-        <a href="department.html">
+        <a href="department.html" onclick="closeSidebar()">
+
             <i class="fas fa-building me-2"></i>
             Department
+
         </a>
 
-        <a href="labs.html">
+        <a href="labs.html" onclick="closeSidebar()">
+
             <i class="fas fa-microscope me-2"></i>
             Laboratories
+
         </a>
 
     </div>
 
+
     <a class="sidebar-link dropdown-toggle"
        data-bs-toggle="collapse"
-       href="#programMenu">
+       href="#programMenu"
+       aria-expanded="false">
 
         <i class="fas fa-graduation-cap"></i>
         Programs
@@ -638,22 +1124,25 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     <div class="collapse submenu" id="programMenu">
 
-        <a href="programs.html">
-            🎓 Undergraduate (BS)
+        <a href="programs.html" onclick="closeSidebar()">
+            <i class="fas fa-graduation-cap me-2"></i>
+            Undergraduate (BS)
         </a>
 
-        <a href="curriculum.html">
-            📚 Curriculum
+        <a href="curriculum.html" onclick="closeSidebar()">
+            <i class="fas fa-book me-2"></i>
+            Curriculum
         </a>
 
-        <a href="timetable.html">
-            🗓️ Timetable
+        <a href="timetable.html" onclick="closeSidebar()">
+            <i class="fas fa-calendar me-2"></i>
+            Timetable
         </a>
 
     </div>
 
-    <a href="people.html"
-       class="sidebar-link"
+
+    <a href="people.html" class="sidebar-link"
        onclick="closeSidebar()">
 
         <i class="fas fa-users"></i>
@@ -661,8 +1150,7 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     </a>
 
-    <a href="research.html"
-       class="sidebar-link"
+    <a href="research.html" class="sidebar-link"
        onclick="closeSidebar()">
 
         <i class="fas fa-flask"></i>
@@ -670,8 +1158,7 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     </a>
 
-    <a href="events.html"
-       class="sidebar-link"
+    <a href="events.html" class="sidebar-link"
        onclick="closeSidebar()">
 
         <i class="fas fa-calendar-alt"></i>
@@ -679,8 +1166,7 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
     </a>
 
-    <a href="index.html#contact"
-       class="sidebar-link"
+    <a href="index.html#contact" class="sidebar-link"
        onclick="closeSidebar()">
 
         <i class="fas fa-envelope"></i>
@@ -691,25 +1177,29 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 </aside>
 
 
-<!-- ==============================
-     PAGE HEADER
-================================ -->
+<!-- =========================================
+     LEADERSHIP HERO
+========================================= -->
 
 <section class="page-header">
 
     <div class="container">
 
         <span class="header-label">
+
+            <i class="fas fa-shield-halved me-2"></i>
             QUEST NAWABSHAH
+
         </span>
 
         <h1>
-            Leadership & Vision
+            Leadership & <span>Vision</span>
         </h1>
 
         <p>
-            Messages from the Dean and Chairman
-            of the Cyber Security Department
+            Meet the leadership behind the Department of Cyber Security.
+            Discover the vision, commitment and academic guidance
+            shaping the next generation of cybersecurity professionals.
         </p>
 
     </div>
@@ -717,9 +1207,9 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 </section>
 
 
-<!-- ==============================
-     DEAN AND CHAIRMAN
-================================ -->
+<!-- =========================================
+     LEADERSHIP PROFILES
+========================================= -->
 
 <section class="section">
 
@@ -734,34 +1224,48 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
         </h2>
 
         <p class="section-subtitle">
-            Guidance, experience and vision for
-            academic excellence and a secure digital future.
+            Guidance, experience and vision for academic excellence
+            and a secure digital future.
         </p>
 
 
         <!-- DEAN PROFILE -->
 
         <div class="row">
+
             <div class="col-lg-11 mx-auto">
 
-                <div class="profile-card">
+                <article class="profile-card">
 
                     <div class="row align-items-center g-4">
 
                         <div class="col-md-4 text-center">
 
-                            <img
-                            src="https://i.ibb.co/ynYfQ7Nv/518b1f4d14336643edb42d5e8a82ed9adb.jpg"
-                            alt="Dean Prof. Dr. Muhammad Ibrahim Channa"
-                            class="profile-img">
+                            <div class="profile-img-wrap">
+
+                                <img
+                                src="https://i.ibb.co/ynYfQ7Nv/518b1f4d14336643edb42d5e8a82ed9adb.jpg"
+                                alt="Dean Prof. Dr. Muhammad Ibrahim Channa"
+                                class="profile-img">
+
+                            </div>
 
                         </div>
 
+
                         <div class="col-md-8">
+
+                            <span class="profile-role">
+
+                                <i class="fas fa-university"></i>
+                                DEAN'S MESSAGE
+
+                            </span>
 
                             <i class="fas fa-quote-left quote-icon"></i>
 
                             <p class="profile-text">
+
                                 The Department of Cyber Security at QUEST
                                 is committed to providing quality education
                                 and research opportunities in modern digital
@@ -772,13 +1276,14 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
                                 our students to pursue innovation and critical
                                 thinking as they contribute to the advancement
                                 of cybersecurity and society.
+
                             </p>
 
                             <div class="profile-divider"></div>
 
-                            <h4 class="profile-name">
+                            <h3 class="profile-name">
                                 Prof. Dr. Muhammad Ibrahim Channa
-                            </h4>
+                            </h3>
 
                             <p class="profile-title">
                                 Dean, Faculty of Science
@@ -788,9 +1293,10 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
                     </div>
 
-                </div>
+                </article>
 
             </div>
+
         </div>
 
 
@@ -800,24 +1306,37 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 
             <div class="col-lg-11 mx-auto">
 
-                <div class="profile-card">
+                <article class="profile-card">
 
                     <div class="row align-items-center g-4">
 
                         <div class="col-md-4 text-center">
 
-                            <img
-                            src="https://i.ibb.co/0ypSvtRv/2298f54a1aaca2040c79c6c6c23a3cd59a1.jpg"
-                            alt="Chairman Dr. Adnan Ahmed"
-                            class="profile-img">
+                            <div class="profile-img-wrap">
+
+                                <img
+                                src="https://i.ibb.co/0ypSvtRv/2298f54a1aaca2040c79c6c6c23a3cd59a1.jpg"
+                                alt="Chairman Dr. Adnan Ahmed"
+                                class="profile-img">
+
+                            </div>
 
                         </div>
 
+
                         <div class="col-md-8">
+
+                            <span class="profile-role">
+
+                                <i class="fas fa-user-tie"></i>
+                                CHAIRMAN'S MESSAGE
+
+                            </span>
 
                             <i class="fas fa-quote-left quote-icon"></i>
 
                             <p class="profile-text">
+
                                 Welcome to the Cyber Security Department.
                                 In today's digital age, cybersecurity is not
                                 just a necessity but a foundation for national
@@ -831,25 +1350,56 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
                                 industry-ready. I invite young minds to join
                                 us in this noble mission of building a safer
                                 digital future.
+
                             </p>
 
                             <div class="profile-divider"></div>
 
-                            <h4 class="profile-name">
+                            <h3 class="profile-name">
                                 Dr. Adnan Ahmed
-                            </h4>
+                            </h3>
 
                             <p class="profile-title">
                                 Chairman, Cyber Security Department
                             </p>
 
+                            <div class="profile-social">
+
+                                <a href="mailto:adnan.ahmed03@quest.edu.pk"
+                                   aria-label="Email Chairman">
+
+                                    <i class="fas fa-envelope"></i>
+
+                                </a>
+
+                            </div>
+
                         </div>
 
                     </div>
 
-                </div>
+                </article>
 
             </div>
+
+        </div>
+
+
+        <!-- LEADERSHIP BANNER -->
+
+        <div class="leadership-banner">
+
+            <i class="fas fa-shield-halved"></i>
+
+            <h3>
+                Building a Safer Digital Future
+            </h3>
+
+            <p>
+                Through academic excellence, innovation and practical
+                cybersecurity education, we aim to prepare students
+                to meet the challenges of an evolving digital world.
+            </p>
 
         </div>
 
@@ -858,9 +1408,9 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 </section>
 
 
-<!-- ==============================
+<!-- =========================================
      FOOTER
-================================ -->
+========================================= -->
 
 <footer>
 
@@ -876,36 +1426,28 @@ body.dark-mode .profile-card{box-shadow:0 12px 34px rgba(0,0,0,.22)}
 </footer>
 
 
-<!-- ==============================
+<!-- =========================================
      SCRIPTS
-================================ -->
+========================================= -->
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeSidebar();
-});
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 
-// THEME TOGGLE
+/* THEME TOGGLE */
 
-function toggleTheme() {
+function updateThemeIcon() {
 
-    const body = document.body;
     const icon = document.getElementById('theme-icon');
 
-    body.classList.toggle('dark-mode');
+    if (!icon) return;
 
-    if (body.classList.contains('dark-mode')) {
-
-        localStorage.setItem('theme', 'dark');
+    if (document.body.classList.contains('dark-mode')) {
 
         icon.classList.remove('fa-moon');
         icon.classList.add('fa-sun');
 
     } else {
-
-        localStorage.setItem('theme', 'light');
 
         icon.classList.remove('fa-sun');
         icon.classList.add('fa-moon');
@@ -914,29 +1456,37 @@ function toggleTheme() {
 
 }
 
+function toggleTheme() {
 
-// LOAD SAVED THEME
+    document.body.classList.toggle('dark-mode');
 
-document.addEventListener("DOMContentLoaded", () => {
+    const theme = document.body.classList.contains('dark-mode')
+        ? 'dark'
+        : 'light';
+
+    localStorage.setItem('theme', theme);
+
+    updateThemeIcon();
+
+}
+
+
+/* LOAD SAVED THEME */
+
+document.addEventListener('DOMContentLoaded', function() {
 
     const savedTheme = localStorage.getItem('theme');
-    const icon = document.getElementById('theme-icon');
 
     if (savedTheme === 'dark') {
-
         document.body.classList.add('dark-mode');
-
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-
     }
+
+    updateThemeIcon();
 
 });
 
 
-// SIDEBAR OPEN
+/* SIDEBAR OPEN */
 
 function toggleSidebar() {
 
@@ -944,10 +1494,12 @@ function toggleSidebar() {
 
     document.getElementById('sidebarOverlay').classList.add('active');
 
+    document.body.style.overflow = 'hidden';
+
 }
 
 
-// SIDEBAR CLOSE
+/* SIDEBAR CLOSE */
 
 function closeSidebar() {
 
@@ -955,7 +1507,20 @@ function closeSidebar() {
 
     document.getElementById('sidebarOverlay').classList.remove('active');
 
+    document.body.style.overflow = '';
+
 }
+
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+        closeSidebar();
+    }
+
+});
 
 </script>
 

@@ -834,6 +834,23 @@ body.dark-mode .submenu a:hover {
 .theme-toggle-btn { flex:0 0 auto; }
 body.dark-mode .top-strip { background:#071b35; }
 
+
+/* Desktop navigation dropdowns and revised top utility strip */
+.top-strip-left { gap: 18px; }
+.top-strip-right { gap: 22px; }
+.top-strip .apply-top { background:#F39A12; padding:9px 18px; margin-left:4px; font-weight:700; letter-spacing:.3px; }
+.top-strip .apply-top:hover { background:#e48800; color:#fff; }
+.nav-dropdown { position:relative; display:flex; align-items:center; }
+.nav-drop-trigger { display:flex; align-items:center; gap:6px; padding:12px 0; }
+.nav-drop-trigger i { font-size:10px; transition:transform .2s; }
+.nav-dropdown-menu { display:none; position:absolute; top:100%; left:0; min-width:205px; padding:8px; background:var(--nav-bg); border:1px solid var(--card-border); border-radius:10px; box-shadow:0 12px 28px rgba(0,0,0,.16); z-index:2500; }
+.nav-dropdown-menu a { display:block; padding:10px 12px; border-radius:7px; font-size:13px; }
+.nav-dropdown-menu a:hover { background:rgba(11,114,185,.12); }
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { display:block; }
+.nav-dropdown:hover .nav-drop-trigger i { transform:rotate(180deg); }
+@media(max-width:1200px) { .main-nav { gap:10px; } .main-nav a { font-size:12px; } .nav-dropdown-menu a { font-size:12px; } }
+@media(max-width:900px) { .top-strip-left { gap:12px; } .top-strip-left span { display:none; } .top-strip-right { display:none; } }
+
 /* Full-width campus hero with left-aligned overlay text */
 .hero {
     min-height: 540px;
@@ -929,14 +946,12 @@ body.dark-mode .top-strip { background:#071b35; }
 
 <div class="top-strip">
     <div class="top-strip-left">
-        <a href="#contact"><i class="fab fa-facebook-f me-1"></i> QUEST Cyber Security</a>
-        <a href="#contact"><i class="fas fa-envelope me-1"></i> Message us</a>
-        <span>Department of Cyber Security · QUEST Nawabshah</span>
+        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
+        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
     </div>
     <div class="top-strip-right">
-        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website</a>
-        <a href="news.html">Department News</a>
-        <a href="#contact">Contact</a>
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
+        <a class="apply-top" href="https://quest.edu.pk/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
 </div>
 
@@ -955,12 +970,25 @@ body.dark-mode .top-strip { background:#071b35; }
 
     <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
-        <a href="department.html">About <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
-        <a href="programs.html">Academics <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
-        <a href="curriculum.html">Learning <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
-        <a href="events.html">CTF &amp; Hackathons</a>
-        <a href="javascript:void(0)" class="assistant-nav" onclick="toggleChat()"><i class="fas fa-robot me-1"></i> AI Assistant</a>
-        <a href="people.html">Community <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i></a>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger">About <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
+                <a href="department.html">Department</a>
+                <a href="labs.html">Laboratories</a>
+            </div>
+        </div>
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger">Programs <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
         <a href="#contact">Contact</a>
     </nav>
 

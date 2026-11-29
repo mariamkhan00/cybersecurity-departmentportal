@@ -5,795 +5,1159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>About Department | QUEST Cyber Security</title>
+<title>Department of Cyber Security | QUEST Nawabshah</title>
 
+<meta name="description" content="Explore the Department of Cyber Security at Quaid-e-Awam University, including its vision, mission, educational objectives and learning outcomes.">
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" sizes="512x512"
+href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="192x192"
+href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="apple-touch-icon"
+href="Department%20of%20Cyber%20Security%20Seal.png">
+
+<!-- LIBRARIES -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 <style>
-
-/* ==============================
-   1. THEME COLORS
-================================ */
-
 :root {
-    --primary: #0B72B9;
-    --nav-bg: #ffffff;
-    --nav-text: #333333;
-    --body-bg: #f4f7fb;
-    --text-color: #333333;
-    --card-bg: #ffffff;
-    --card-border: rgba(0,0,0,0.08);
-    --dark: #0A1929;
-    --footer-bg: #0A1929;
+    --primary:#0B72B9;
+    --primary-dark:#084e80;
+    --nav-bg:#ffffff;
+    --nav-text:#333333;
+    --body-bg:#f4f7fb;
+    --text-color:#333333;
+    --card-bg:#ffffff;
+    --card-border:rgba(0,0,0,.08);
+    --footer-bg:#0A1929;
+    --muted:#778394;
 }
 
 body.dark-mode {
-    --nav-bg: #0f172a;
-    --nav-text: #e2e8f0;
-    --body-bg: #0f172a;
-    --text-color: #e2e8f0;
-    --card-bg: #1e293b;
-    --card-border: rgba(255,255,255,0.1);
-    --dark: #020617;
-    --footer-bg: #020617;
+    --nav-bg:#0f172a;
+    --nav-text:#e2e8f0;
+    --body-bg:#0b1220;
+    --text-color:#e2e8f0;
+    --card-bg:#172338;
+    --card-border:rgba(255,255,255,.1);
+    --footer-bg:#020617;
+    --muted:#a6b4c7;
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-behavior:smooth;
+    scroll-padding-top:100px;
 }
 
 body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    background: var(--body-bg);
-    color: var(--text-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    background:var(--body-bg);
+    color:var(--text-color);
+    transition:background .3s,color .3s;
 }
 
+a {
+    transition:.25s;
+}
 
-/* ==============================
-   2. TOP HEADER
-================================ */
+/* TOP BLUE STRIP */
+
+.top-strip {
+    min-height:34px;
+    padding:0 6.2%;
+    background:#0B4F91;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    font-size:12px;
+}
+
+.top-strip-left,
+.top-strip-right {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.top-strip a {
+    color:white;
+    text-decoration:none;
+}
+
+.top-strip a:hover {
+    color:#bfeaff;
+}
+
+.apply-top {
+    background:#F39A12;
+    padding:9px 18px;
+    font-weight:700;
+}
+
+/* MAIN NAVIGATION */
 
 .top-header {
-    background: var(--nav-bg);
-    padding: 12px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 2000;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    transition: 0.3s;
+    min-height:86px;
+    padding:12px 6.2%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:22px;
+    position:sticky;
+    top:0;
+    z-index:2000;
+    background:var(--nav-bg);
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
 }
 
 .header-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
 }
 
 .university-logo {
-    width: 53px;
-    height: 53px;
-    object-fit: contain;
-    background: white;
-    border-radius: 50%;
-    padding: 3px;
+    width:57px;
+    height:57px;
+    object-fit:contain;
+    background:#fff;
+    border-radius:50%;
+    padding:3px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 
 .brand-name {
-    color: var(--nav-text);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
+    color:var(--nav-text);
+    font-size:19px;
+    font-weight:700;
+    line-height:1.3;
+    white-space:nowrap;
 }
 
 .brand-subtitle {
-    color: #888;
-    font-size: 12px;
-    font-weight: 500;
+    color:#888;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.35px;
+}
+
+.main-nav {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:clamp(12px,1.45vw,23px);
+    margin-left:auto;
+}
+
+.main-nav a {
+    color:var(--nav-text);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color:var(--primary);
+}
+
+.nav-dropdown {
+    position:relative;
+}
+
+.nav-drop-trigger {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:12px 0;
+}
+
+.nav-drop-trigger i {
+    font-size:10px;
+}
+
+.nav-dropdown-menu {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:205px;
+    padding:8px;
+    background:var(--nav-bg);
+    border:1px solid var(--card-border);
+    border-radius:10px;
+    box-shadow:0 12px 28px rgba(0,0,0,.16);
+    z-index:2500;
+}
+
+.nav-dropdown-menu a {
+    display:block;
+    padding:10px 12px;
+    border-radius:7px;
+}
+
+.nav-dropdown-menu a:hover {
+    background:rgba(11,114,185,.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display:block;
+}
+
+.nav-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.theme-toggle-btn,
+.menu-toggle {
+    width:42px;
+    height:42px;
+    border:1px solid var(--card-border);
+    border-radius:10px;
+    background:transparent;
+    color:var(--nav-text);
+    cursor:pointer;
+    font-size:17px;
+    transition:.25s;
+}
+
+.theme-toggle-btn:hover,
+.menu-toggle:hover {
+    background:var(--primary);
+    color:white;
 }
 
 .menu-toggle {
-    width: 43px;
-    height: 43px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 19px;
-    cursor: pointer;
-    transition: 0.3s;
+    display:none;
 }
 
-.menu-toggle:hover {
-    background: var(--primary);
-    color: white;
-}
-
-.theme-toggle-btn {
-    background: transparent;
-    border: 1px solid var(--card-border);
-    color: var(--nav-text);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.theme-toggle-btn:hover {
-    background: var(--primary);
-    color: white;
-}
-
-
-/* ==============================
-   3. SIDEBAR NAVIGATION
-================================ */
+/* SIDEBAR */
 
 .sidebar {
-    position: fixed;
-    top: 0;
-    left: -290px;
-    width: 280px;
-    height: 100vh;
-    background: var(--nav-bg);
-    z-index: 3000;
-    padding: 22px 18px;
-    overflow-y: auto;
-    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
-    transition: left 0.3s ease;
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:280px;
+    height:100vh;
+    background:var(--nav-bg);
+    z-index:3000;
+    padding:22px 18px;
+    overflow-y:auto;
+    box-shadow:5px 0 25px rgba(0,0,0,.15);
+    transition:left .3s ease;
 }
 
 .sidebar.active {
-    left: 0;
+    left:0;
 }
 
 .sidebar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--card-border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:28px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--card-border);
 }
 
 .sidebar-heading {
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--primary);
+    font-weight:700;
+    font-size:18px;
+    color:var(--primary);
 }
 
 .sidebar-close {
-    border: none;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 22px;
-    cursor: pointer;
+    border:none;
+    background:transparent;
+    color:var(--nav-text);
+    font-size:22px;
+    cursor:pointer;
 }
 
 .sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    color: var(--nav-text);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.25s;
-    cursor: pointer;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:13px 14px;
+    margin-bottom:5px;
+    border-radius:8px;
+    color:var(--nav-text);
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
 }
 
 .sidebar-link i {
-    width: 22px;
-    text-align: center;
-    color: var(--primary);
+    width:22px;
+    text-align:center;
+    color:var(--primary);
 }
 
 .sidebar-link:hover,
 .sidebar-link.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-}
-
-.sidebar-link.dropdown-toggle::after {
-    margin-left: auto;
+    background:rgba(11,114,185,.12);
+    color:var(--primary);
 }
 
 .submenu {
-    padding-left: 30px;
-    margin-bottom: 8px;
+    padding-left:30px;
+    margin-bottom:8px;
 }
 
 .submenu a {
-    display: block;
-    padding: 10px 12px;
-    color: var(--nav-text);
-    text-decoration: none;
-    font-size: 14px;
-    border-radius: 7px;
+    display:block;
+    padding:10px 12px;
+    color:var(--nav-text);
+    text-decoration:none;
+    font-size:14px;
+    border-radius:7px;
 }
 
 .submenu a:hover,
 .submenu a.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
+    background:rgba(11,114,185,.12);
+    color:var(--primary);
 }
 
 .sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    z-index: 2500;
-    display: none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:2500;
+    display:none;
 }
 
 .sidebar-overlay.active {
-    display: block;
+    display:block;
 }
 
+/* HERO SECTION */
 
-/* ==============================
-   4. PAGE HEADER
-================================ */
-
-.page-header {
-    background: var(--primary);
-    color: white;
-    padding: 55px 20px;
-    text-align: center;
+.page-hero {
+    position:relative;
+    overflow:hidden;
+    min-height:390px;
+    display:flex;
+    align-items:center;
+    padding:65px 6.2%;
+    background:
+    linear-gradient(110deg,rgba(4,23,48,.95),rgba(7,70,125,.82)),
+    url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg')
+    center/cover no-repeat;
 }
 
-.page-header h1 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 750;
-    margin-bottom: 12px;
+.page-hero:before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    right:5%;
+    top:-100px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    box-shadow:0 0 0 40px rgba(255,255,255,.025),
+               0 0 0 80px rgba(255,255,255,.02);
 }
 
-.page-header p {
-    font-size: 16px;
-    margin: 0;
-    opacity: 0.95;
+.page-hero-content {
+    position:relative;
+    z-index:2;
+    max-width:780px;
+    color:white;
 }
 
+.breadcrumb-custom {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:13px;
+    margin-bottom:25px;
+    color:rgba(255,255,255,.75);
+}
 
-/* ==============================
-   5. GENERAL SECTIONS
-================================ */
+.breadcrumb-custom a {
+    color:white;
+    text-decoration:none;
+}
+
+.breadcrumb-custom a:hover {
+    color:#5ddcff;
+}
+
+.hero-label {
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.page-hero h1 {
+    font-size:clamp(34px,5vw,55px);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:18px;
+    color:white;
+}
+
+.page-hero p {
+    font-size:17px;
+    line-height:1.8;
+    color:rgba(255,255,255,.86);
+    max-width:670px;
+    margin:0;
+}
+
+.hero-divider {
+    width:75px;
+    height:4px;
+    border-radius:5px;
+    background:#36b9ed;
+    margin-top:24px;
+}
+
+/* COMMON SECTIONS */
 
 .section {
-    padding: 55px 0;
+    padding:75px 0;
 }
 
 .section-label {
-    color: var(--primary);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
-    display: block;
-    margin-bottom: 12px;
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-align:center;
+    display:block;
+    margin-bottom:12px;
 }
 
 .section-title {
-    color: var(--text-color);
-    font-size: 30px;
-    font-weight: 750;
-    text-align: center;
-    margin-bottom: 15px;
+    color:var(--text-color);
+    font-size:clamp(25px,3vw,34px);
+    font-weight:800;
+    text-align:center;
+    margin-bottom:14px;
 }
 
 .section-subtitle {
-    text-align: center;
-    color: var(--text-color);
-    opacity: 0.75;
-    margin-bottom: 35px;
+    text-align:center;
+    color:var(--muted);
+    margin:0 auto 42px;
+    max-width:680px;
+    line-height:1.8;
 }
 
+/* INTRODUCTION */
 
-/* ==============================
-   6. MISSION & VISION CARDS
-================================ */
+.department-intro {
+    background:var(--card-bg);
+    border-bottom:1px solid var(--card-border);
+}
+
+.intro-panel {
+    display:flex;
+    align-items:center;
+    gap:30px;
+    max-width:900px;
+    margin:auto;
+    padding:30px;
+    border-radius:18px;
+    background:var(--body-bg);
+    border:1px solid var(--card-border);
+}
+
+.intro-icon {
+    width:85px;
+    height:85px;
+    flex-shrink:0;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#0B72B9,#19b9e8);
+    color:white;
+    font-size:37px;
+    box-shadow:0 10px 25px rgba(11,114,185,.2);
+}
+
+.intro-panel h3 {
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.intro-panel p {
+    color:var(--muted);
+    line-height:1.8;
+    margin:0;
+}
+
+/* MISSION AND VISION */
+
+.mission-section {
+    position:relative;
+    overflow:hidden;
+}
 
 .card-custom {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 11px;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
-    padding: 30px;
-    margin-bottom: 25px;
-    border-top: 4px solid var(--primary);
-    height: 100%;
-    transition: 0.3s;
+    position:relative;
+    height:100%;
+    padding:35px;
+    border-radius:17px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    box-shadow:0 8px 25px rgba(0,0,0,.045);
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card-custom:before {
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,#0B72B9,#36c6ec);
 }
 
 .card-custom:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(11,114,185,0.12);
+    transform:translateY(-7px);
+    box-shadow:0 15px 35px rgba(11,114,185,.12);
+}
+
+.card-icon {
+    width:62px;
+    height:62px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(11,114,185,.12);
+    color:var(--primary);
+    font-size:27px;
+    margin-bottom:22px;
 }
 
 .card-custom h4 {
-    color: var(--primary);
-    font-weight: 700;
-    margin-bottom: 18px;
+    color:var(--primary);
+    font-weight:800;
+    font-size:21px;
+    margin-bottom:17px;
 }
 
 .card-custom p {
-    font-size: 1.02rem;
-    line-height: 1.85;
-    color: var(--text-color);
-    opacity: 0.9;
-    margin-bottom: 0;
+    font-size:15px;
+    line-height:1.9;
+    color:var(--text-color);
+    opacity:.88;
+    margin:0;
 }
 
 .program-mission {
-    border-top-color: #00D4FF;
+    background:linear-gradient(120deg,#092b4e,#0B72B9);
+    border:none;
+    color:white;
 }
 
+.program-mission .card-icon {
+    background:rgba(255,255,255,.14);
+    color:white;
+    margin:0 auto 20px;
+}
 
-/* ==============================
-   7. PEO CARDS
-================================ */
+.program-mission h4,
+.program-mission p {
+    color:white;
+    opacity:1;
+}
+
+/* PEO */
+
+.peo-section {
+    background:var(--card-bg);
+}
 
 .peo-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 11px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    padding: 28px 23px;
-    height: 100%;
-    text-align: center;
-    border-bottom: 4px solid var(--primary);
-    transition: 0.3s;
+    height:100%;
+    text-align:center;
+    padding:32px 25px;
+    background:var(--body-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    transition:.3s;
 }
 
 .peo-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(11,114,185,0.12);
+    transform:translateY(-8px);
+    border-color:rgba(11,114,185,.4);
+    box-shadow:0 15px 32px rgba(11,114,185,.12);
 }
 
 .peo-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 12px;
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    margin: 0 auto 18px;
+    width:72px;
+    height:72px;
+    border-radius:20px;
+    background:rgba(11,114,185,.12);
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+    margin:0 auto 22px;
+    transition:.3s;
+}
+
+.peo-card:hover .peo-icon {
+    background:var(--primary);
+    color:white;
+    transform:rotate(-5deg);
+}
+
+.peo-number {
+    font-size:11px;
+    font-weight:800;
+    color:var(--primary);
+    letter-spacing:2px;
+    margin-bottom:9px;
 }
 
 .peo-card h5 {
-    color: var(--primary);
-    font-weight: 700;
-    margin-bottom: 15px;
+    color:var(--text-color);
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:15px;
 }
 
 .peo-card p {
-    color: var(--text-color);
-    opacity: 0.85;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.85;
+    margin:0;
 }
 
+/* PLO */
 
-/* ==============================
-   8. PLO CARDS
-================================ */
+.plo-section {
+    position:relative;
+}
 
 .plo-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-    padding: 23px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    height: calc(100% - 20px);
-    transition: 0.3s;
+    height:calc(100% - 20px);
+    min-height:145px;
+    display:flex;
+    align-items:flex-start;
+    gap:20px;
+    padding:25px;
+    margin-bottom:20px;
+    border-radius:15px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    box-shadow:0 5px 17px rgba(0,0,0,.035);
+    transition:.3s;
 }
 
 .plo-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(11,114,185,0.12);
+    transform:translateY(-5px);
+    border-color:rgba(11,114,185,.4);
+    box-shadow:0 12px 25px rgba(11,114,185,.1);
 }
 
 .plo-number {
-    background: var(--primary);
-    color: white;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 700;
-    flex-shrink: 0;
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    background:linear-gradient(135deg,#0B72B9,#19b9e8);
+    font-size:19px;
+    font-weight:800;
 }
 
 .plo-text h5 {
-    color: var(--primary);
-    font-weight: 700;
-    margin-bottom: 8px;
-    font-size: 16px;
+    color:var(--primary);
+    font-size:16px;
+    font-weight:800;
+    margin-bottom:9px;
 }
 
 .plo-text p {
-    color: var(--text-color);
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 0;
-    opacity: 0.9;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+    margin:0;
 }
 
-
-/* ==============================
-   9. DARK MODE FIXES
-================================ */
-
-body.dark-mode .section-subtitle {
-    color: #cbd5e1;
-}
-
-body.dark-mode .peo-card p {
-    color: #cbd5e1;
-}
-
-body.dark-mode .card-custom p,
-body.dark-mode .plo-text p {
-    color: #e2e8f0;
-}
-
-
-/* ==============================
-   10. FOOTER
-================================ */
+/* FOOTER */
 
 footer {
-    background: var(--footer-bg);
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 50px;
-    transition: 0.3s;
+    background:var(--footer-bg);
+    color:white;
+    text-align:center;
+    padding:35px 15px;
 }
 
-footer p {
-    margin: 5px;
+.footer-brand {
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:10px;
 }
 
 .footer-credit {
-    font-size: 13px;
-    color: #aaa;
-    margin-top: 10px;
+    font-size:13px;
+    color:#aab5c5;
+    margin-top:12px;
 }
 
+/* ANIMATIONS */
 
-/* ==============================
-   11. MOBILE RESPONSIVE
-================================ */
+@keyframes fadeUp {
+    from {
+        opacity:0;
+        transform:translateY(22px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
 
-@media(max-width:768px) {
+.page-hero-content {
+    animation:fadeUp .8s ease both;
+}
 
+/* RESPONSIVE */
+
+@media(max-width:1200px) {
     .top-header {
-        padding: 10px 12px;
+        padding-left:2.5%;
+        padding-right:2.5%;
+        gap:12px;
+    }
+
+    .main-nav {
+        gap:9px;
+    }
+
+    .main-nav a {
+        font-size:12px;
     }
 
     .brand-name {
-        font-size: 14px;
-    }
-
-    .brand-subtitle {
-        font-size: 11px;
-    }
-
-    .university-logo {
-        width: 43px;
-        height: 43px;
-    }
-
-    .header-left {
-        gap: 9px;
-    }
-
-    .page-header {
-        padding: 42px 15px;
-    }
-
-    .page-header p {
-        font-size: 14px;
-    }
-
-    .section {
-        padding: 40px 0;
-    }
-
-    .section-title {
-        font-size: 25px;
-    }
-
-    .card-custom {
-        padding: 23px;
-    }
-
-    .plo-card {
-        padding: 18px;
+        font-size:16px;
     }
 }
 
+@media(max-width:900px) {
+    .top-strip {
+        padding:7px 16px;
+    }
+
+    .top-strip-left span,
+    .top-strip-right {
+        display:none;
+    }
+
+    .top-header {
+        min-height:76px;
+        padding:10px 16px;
+    }
+
+    .menu-toggle {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .main-nav {
+        display:none;
+    }
+
+    .page-hero {
+        min-height:340px;
+        padding:50px 6%;
+    }
+}
+
+@media(max-width:768px) {
+    .top-strip {
+        font-size:11px;
+    }
+
+    .top-strip-left {
+        gap:12px;
+    }
+
+    .brand-name {
+        font-size:14px;
+        white-space:normal;
+    }
+
+    .brand-subtitle {
+        font-size:10px;
+    }
+
+    .university-logo {
+        width:45px;
+        height:45px;
+    }
+
+    .header-left {
+        gap:9px;
+    }
+
+    .nav-actions {
+        gap:7px;
+    }
+
+    .theme-toggle-btn,
+    .menu-toggle {
+        width:38px;
+        height:38px;
+    }
+
+    .page-hero {
+        min-height:350px;
+        padding:45px 22px;
+    }
+
+    .page-hero h1 {
+        font-size:34px;
+    }
+
+    .page-hero p {
+        font-size:14px;
+    }
+
+    .section {
+        padding:48px 0;
+    }
+
+    .section-title {
+        font-size:26px;
+    }
+
+    .intro-panel {
+        flex-direction:column;
+        align-items:flex-start;
+        padding:24px;
+    }
+
+    .card-custom {
+        padding:26px;
+    }
+
+    .peo-card {
+        padding:26px 20px;
+    }
+
+    .plo-card {
+        padding:20px;
+        gap:14px;
+    }
+}
+
+@media(max-width:480px) {
+    .top-strip-left {
+        gap:9px;
+    }
+
+    .top-strip-left a {
+        font-size:10px;
+    }
+
+    .page-hero h1 {
+        font-size:29px;
+    }
+
+    .plo-number {
+        width:42px;
+        height:42px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- TOP STRIP -->
 
-<!-- ==============================
-     TOP HEADER
-================================ -->
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk">
+            <i class="fas fa-envelope me-1"></i> info@quest.edu.pk
+        </a>
+        <a href="tel:+922449370367">
+            <i class="fas fa-phone me-1"></i> +92 244 9370367
+        </a>
+    </div>
+
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">
+            QUEST Official Website
+            <i class="fas fa-external-link-alt ms-1"></i>
+        </a>
+
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">
+            APPLY NOW <i class="fas fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+</div>
+
+<!-- HEADER -->
 
 <header class="top-header">
 
     <div class="header-left">
 
-        <button class="menu-toggle"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu">
-
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation">
             <i class="fas fa-bars"></i>
-
         </button>
 
         <img
-        src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-        alt="QUEST University Logo"
-        class="university-logo">
+            src="Department%20of%20Cyber%20Security%20Seal.png"
+            alt="Department of Cyber Security Logo"
+            class="university-logo">
 
         <div>
-
-            <div class="brand-name">
-                Cyber Security Department
-            </div>
-
-            <div class="brand-subtitle">
-                QUEST Nawabshah
-            </div>
-
+            <div class="brand-name">Cyber Security Department</div>
+            <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
 
     </div>
 
-    <button class="theme-toggle-btn"
-            onclick="toggleTheme()"
-            title="Change Theme"
-            aria-label="Toggle dark and light mode">
+    <nav class="main-nav" aria-label="Main navigation">
 
-        <i class="fas fa-moon" id="theme-icon"></i>
+        <a href="index.html">Home</a>
 
-    </button>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger active">
+                About <i class="fas fa-chevron-down"></i>
+            </a>
+
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
+                <a href="department.html" class="active">Department</a>
+                <a href="labs.html">Laboratories</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger">
+                Programs <i class="fas fa-chevron-down"></i>
+            </a>
+
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
 
 </header>
 
+<!-- MOBILE SIDEBAR -->
 
-<!-- ==============================
-     SIDEBAR NAVIGATION
-================================ -->
-
-<div class="sidebar-overlay"
-     id="sidebarOverlay"
-     onclick="closeSidebar()">
-</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 <aside class="sidebar" id="sidebar">
 
     <div class="sidebar-header">
-
         <div class="sidebar-heading">
-            <i class="fas fa-shield-halved me-2"></i>
-            Navigation
+            <i class="fas fa-shield-halved me-2"></i> Navigation
         </div>
 
-        <button class="sidebar-close"
-                onclick="closeSidebar()"
-                aria-label="Close navigation">
-
+        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
             <i class="fas fa-times"></i>
-
         </button>
-
     </div>
 
-
-    <a href="index.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-home"></i>
-        Home
-
+    <a href="index.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-home"></i> Home
     </a>
 
-
-    <!-- ABOUT -->
-
-    <a class="sidebar-link dropdown-toggle active"
-       data-bs-toggle="collapse"
-       href="#aboutMenu"
-       role="button"
-       aria-expanded="true">
-
-        <i class="fas fa-university"></i>
-        About
-
+    <a class="sidebar-link active" data-bs-toggle="collapse" href="#aboutMenu" role="button">
+        <i class="fas fa-university"></i> About
     </a>
 
     <div class="collapse show submenu" id="aboutMenu">
-
-        <a href="chairman.html">
-            <i class="fas fa-user-tie me-2"></i>
-            Chairman & Dean
-        </a>
-
-        <a href="department.html" class="active">
-            <i class="fas fa-building me-2"></i>
-            Department
-        </a>
-
-        <a href="labs.html">
-            <i class="fas fa-microscope me-2"></i>
-            Laboratories
-        </a>
-
+        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman &amp; Dean</a>
+        <a href="department.html" class="active"><i class="fas fa-shield-halved me-2"></i> Department</a>
+        <a href="labs.html"><i class="fas fa-microscope me-2"></i> Laboratories</a>
     </div>
 
-
-    <!-- PROGRAMS -->
-
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse"
-       href="#programMenu"
-       role="button"
-       aria-expanded="false">
-
-        <i class="fas fa-graduation-cap"></i>
-        Programs
-
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#programMenu" role="button">
+        <i class="fas fa-graduation-cap"></i> Programs
     </a>
 
     <div class="collapse submenu" id="programMenu">
-
-        <a href="programs.html">
-            <i class="fas fa-book me-2"></i>
-            Undergraduate (BS)
-        </a>
-
-        <a href="curriculum.html">
-            <i class="fas fa-list me-2"></i>
-            Curriculum
-        </a>
-
-        <a href="timetable.html">
-            <i class="fas fa-calendar me-2"></i>
-            Timetable
-        </a>
-
+        <a href="programs.html"><i class="fas fa-book me-2"></i> Undergraduate (BS)</a>
+        <a href="curriculum.html"><i class="fas fa-list me-2"></i> Curriculum</a>
+        <a href="timetable.html"><i class="fas fa-calendar me-2"></i> Timetable</a>
     </div>
 
-
-    <a href="people.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-users"></i>
-        People
-
+    <a href="people.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-users"></i> People
     </a>
 
-
-    <a href="research.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-flask"></i>
-        Research
-
+    <a href="research.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-flask"></i> Research
     </a>
 
-
-    <a href="events.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-calendar-alt"></i>
-        Events
-
+    <a href="events.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-calendar-alt"></i> Events
     </a>
 
-
-    <a href="index.html#contact"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-
-        <i class="fas fa-envelope"></i>
-        Contact
-
+    <a href="index.html#contact" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-envelope"></i> Contact
     </a>
 
 </aside>
 
+<!-- HERO -->
 
-<!-- ==============================
-     PAGE HEADER
-================================ -->
+<section class="page-hero">
 
-<section class="page-header">
+    <div class="page-hero-content">
 
-    <div class="container">
+        <div class="breadcrumb-custom">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>About</span>
+            <i class="fas fa-chevron-right"></i>
+            <span>Department</span>
+        </div>
 
-        <h1>
-            About Cyber Security Department
-        </h1>
+        <span class="hero-label">
+            <i class="fas fa-shield-alt me-2"></i>
+            QUEST NAWABSHAH
+        </span>
+
+        <h1>Department of<br>Cyber Security</h1>
 
         <p>
-            Quaid-e-Awam University of Engineering,
-            Science & Technology, Nawabshah
+            Building knowledge, strengthening digital defense
+            and preparing the next generation of cybersecurity
+            professionals through quality education and innovation.
         </p>
+
+        <div class="hero-divider"></div>
 
     </div>
 
 </section>
 
+<!-- DEPARTMENT INTRODUCTION -->
 
-<!-- ==============================
-     UNIVERSITY VISION & MISSION
-================================ -->
-
-<section class="section">
+<section class="section department-intro">
 
     <div class="container">
 
-        <span class="section-label">
-            Who We Are
-        </span>
+        <span class="section-label">Who We Are</span>
 
-        <h2 class="section-title">
-            Our Vision & Mission
-        </h2>
+        <h2 class="section-title">Welcome to Our Department</h2>
 
         <p class="section-subtitle">
-            Our commitment to quality education,
-            research and technological development.
+            Discover our commitment to cybersecurity education,
+            technical excellence and a safer digital future.
         </p>
 
+        <div class="intro-panel">
+
+            <div class="intro-icon">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <h3>Empowering the Digital Generation</h3>
+
+                <p>
+                    The Department of Cyber Security at Quaid-e-Awam
+                    University of Engineering, Science &amp; Technology,
+                    Nawabshah, is committed to developing knowledge,
+                    technical expertise and research capabilities in
+                    the evolving field of cybersecurity.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VISION & MISSION -->
+
+<section class="section mission-section">
+
+    <div class="container">
+
+        <span class="section-label">Our Foundation</span>
+
+        <h2 class="section-title">Our Vision &amp; Mission</h2>
+
+        <p class="section-subtitle">
+            Our commitment to quality education, research
+            and technological development.
+        </p>
 
         <div class="row g-4">
 
             <div class="col-md-6">
-
                 <div class="card-custom">
 
-                    <h4>
-                        <i class="fas fa-eye me-2"></i>
-                        University Vision
-                    </h4>
+                    <div class="card-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+
+                    <h4>University Vision</h4>
 
                     <p>
                         To become a leading educational and research
@@ -804,18 +1168,16 @@ footer p {
                     </p>
 
                 </div>
-
             </div>
 
-
             <div class="col-md-6">
-
                 <div class="card-custom">
 
-                    <h4>
-                        <i class="fas fa-bullseye me-2"></i>
-                        University Mission
-                    </h4>
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <h4>University Mission</h4>
 
                     <p>
                         To equip our undergraduate and postgraduate
@@ -826,11 +1188,9 @@ footer p {
                     </p>
 
                 </div>
-
             </div>
 
         </div>
-
 
         <div class="row mt-3">
 
@@ -838,10 +1198,11 @@ footer p {
 
                 <div class="card-custom program-mission text-center">
 
-                    <h4>
-                        <i class="fas fa-shield-alt me-2"></i>
-                        Program Mission
-                    </h4>
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <h4>Program Mission</h4>
 
                     <p>
                         Our mission is to educate and prepare cybersecurity
@@ -863,44 +1224,32 @@ footer p {
 
 </section>
 
+<!-- PEO SECTION -->
 
-<!-- ==============================
-     PROGRAM EDUCATIONAL OBJECTIVES
-================================ -->
-
-<section class="section">
+<section class="section peo-section">
 
     <div class="container">
 
-        <span class="section-label">
-            Our Educational Goals
-        </span>
+        <span class="section-label">Our Educational Goals</span>
 
-        <h2 class="section-title">
-            Program Educational Objectives (PEOs)
-        </h2>
+        <h2 class="section-title">Program Educational Objectives (PEOs)</h2>
 
         <p class="section-subtitle">
             The objectives of the BS Cyber Security degree program are:
         </p>
 
-
         <div class="row g-4">
 
-
-            <!-- PEO 1 -->
-
             <div class="col-md-4">
-
                 <div class="peo-card">
 
                     <div class="peo-icon">
                         <i class="fas fa-microscope"></i>
                     </div>
 
-                    <h5>
-                        Research & Academia
-                    </h5>
+                    <div class="peo-number">OBJECTIVE 01</div>
+
+                    <h5>Research &amp; Academia</h5>
 
                     <p>
                         To train students with the technical knowledge
@@ -910,23 +1259,18 @@ footer p {
                     </p>
 
                 </div>
-
             </div>
 
-
-            <!-- PEO 2 -->
-
             <div class="col-md-4">
-
                 <div class="peo-card">
 
                     <div class="peo-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
 
-                    <h5>
-                        Engineering Skills
-                    </h5>
+                    <div class="peo-number">OBJECTIVE 02</div>
+
+                    <h5>Engineering Skills</h5>
 
                     <p>
                         To produce graduates who can design, plan,
@@ -936,23 +1280,18 @@ footer p {
                     </p>
 
                 </div>
-
             </div>
 
-
-            <!-- PEO 3 -->
-
             <div class="col-md-4">
-
                 <div class="peo-card">
 
                     <div class="peo-icon">
                         <i class="fas fa-scale-balanced"></i>
                     </div>
 
-                    <h5>
-                        Ethics & Society
-                    </h5>
+                    <div class="peo-number">OBJECTIVE 03</div>
+
+                    <h5>Ethics &amp; Society</h5>
 
                     <p>
                         To prepare students capable of monitoring,
@@ -962,7 +1301,6 @@ footer p {
                     </p>
 
                 </div>
-
             </div>
 
         </div>
@@ -971,274 +1309,121 @@ footer p {
 
 </section>
 
+<!-- PLO SECTION -->
 
-<!-- ==============================
-     PROGRAM LEARNING OUTCOMES
-================================ -->
-
-<section class="section">
+<section class="section plo-section">
 
     <div class="container">
 
-        <span class="section-label">
-            Graduate Attributes
-        </span>
+        <span class="section-label">Graduate Attributes</span>
 
-        <h2 class="section-title">
-            Program Learning Outcomes (PLOs)
-        </h2>
+        <h2 class="section-title">Program Learning Outcomes (PLOs)</h2>
 
         <p class="section-subtitle">
             Following are the Graduate Attributes defined
-            for the BS Cyber Security Program:
+            for the BS Cyber Security Program.
         </p>
-
 
         <div class="row">
 
-
-            <!-- PLO 1 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">1</div>
-
                     <div class="plo-text">
-
                         <h5>Academic Education</h5>
-
-                        <p>
-                            To prepare graduates as computing professionals.
-                        </p>
-
+                        <p>To prepare graduates as computing professionals.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 2 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">2</div>
-
                     <div class="plo-text">
-
                         <h5>Knowledge for Solving Problems</h5>
-
-                        <p>
-                            Apply knowledge of computing fundamentals
-                            and domain knowledge to conceptualize
-                            computing models.
-                        </p>
-
+                        <p>Apply knowledge of computing fundamentals and domain knowledge to conceptualize computing models.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 3 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">3</div>
-
                     <div class="plo-text">
-
                         <h5>Problem Analysis</h5>
-
-                        <p>
-                            Identify, formulate, and solve complex
-                            computing problems using fundamental principles.
-                        </p>
-
+                        <p>Identify, formulate, and solve complex computing problems using fundamental principles.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 4 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">4</div>
-
                     <div class="plo-text">
-
                         <h5>Design / Development of Solutions</h5>
-
-                        <p>
-                            Design and evaluate solutions for complex
-                            computing problems with consideration
-                            for public health and safety.
-                        </p>
-
+                        <p>Design and evaluate solutions for complex computing problems with consideration for public health and safety.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 5 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">5</div>
-
                     <div class="plo-text">
-
                         <h5>Modern Tool Usage</h5>
-
-                        <p>
-                            Create, select, and apply appropriate
-                            techniques and modern computing tools
-                            to complex activities.
-                        </p>
-
+                        <p>Create, select, and apply appropriate techniques and modern computing tools to complex activities.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 6 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">6</div>
-
                     <div class="plo-text">
-
                         <h5>Individual and Team Work</h5>
-
-                        <p>
-                            Function effectively as an individual,
-                            and as a member or leader in diverse teams.
-                        </p>
-
+                        <p>Function effectively as an individual, and as a member or leader in diverse teams.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 7 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">7</div>
-
                     <div class="plo-text">
-
                         <h5>Communication</h5>
-
-                        <p>
-                            Communicate effectively with the computing
-                            community and society at large.
-                        </p>
-
+                        <p>Communicate effectively with the computing community and society at large.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 8 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">8</div>
-
                     <div class="plo-text">
-
                         <h5>Computing Professionalism</h5>
-
-                        <p>
-                            Understand and assess societal, legal,
-                            and cultural issues within local and
-                            global contexts.
-                        </p>
-
+                        <p>Understand and assess societal, legal, and cultural issues within local and global contexts.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 9 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">9</div>
-
                     <div class="plo-text">
-
                         <h5>Ethics</h5>
-
-                        <p>
-                            Understand and commit to professional
-                            ethics, responsibilities, and norms
-                            of computing practice.
-                        </p>
-
+                        <p>Understand and commit to professional ethics, responsibilities, and norms of computing practice.</p>
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- PLO 10 -->
-
             <div class="col-md-6">
-
                 <div class="plo-card">
-
                     <div class="plo-number">10</div>
-
                     <div class="plo-text">
-
                         <h5>Life-long Learning</h5>
-
-                        <p>
-                            Recognize the need, and have the ability,
-                            to engage in independent learning
-                            for continual development.
-                        </p>
-
+                        <p>Recognize the need, and have the ability, to engage in independent learning for continual development.</p>
                     </div>
-
                 </div>
-
             </div>
 
         </div>
@@ -1247,12 +1432,19 @@ footer p {
 
 </section>
 
-
-<!-- ==============================
-     FOOTER
-================================ -->
+<!-- FOOTER -->
 
 <footer>
+
+    <div class="footer-brand">
+        <i class="fas fa-shield-halved me-2"></i>
+        Department of Cyber Security
+    </div>
+
+    <p>
+        Quaid-e-Awam University of Engineering,
+        Science &amp; Technology, Nawabshah
+    </p>
 
     <p>
         © 2026 Cyber Security Department, QUEST.
@@ -1265,106 +1457,78 @@ footer p {
 
 </footer>
 
-
-<!-- ==============================
-     JAVASCRIPT
-================================ -->
+<!-- SCRIPTS -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 
+// THEME: SYNCHRONIZED WITH HOME PAGE
 
-// ==============================
-// DARK / LIGHT MODE
-// ==============================
+function applyTheme(theme) {
 
-function toggleTheme() {
+    document.body.classList.toggle('dark-mode', theme === 'dark');
 
-    const body = document.body;
     const icon = document.getElementById('theme-icon');
 
-    body.classList.toggle('dark-mode');
-
-    if (body.classList.contains('dark-mode')) {
-
-        localStorage.setItem('theme', 'dark');
-
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
-
-    } else {
-
-        localStorage.setItem('theme', 'light');
-
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-
+    if(icon) {
+        icon.className = theme === 'dark'
+            ? 'fas fa-sun'
+            : 'fas fa-moon';
     }
 
 }
 
+function toggleTheme() {
 
-// ==============================
-// LOAD SAVED THEME
-// ==============================
+    const newTheme = document.body.classList.contains('dark-mode')
+        ? 'light'
+        : 'dark';
 
-document.addEventListener("DOMContentLoaded", () => {
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
 
-    const savedTheme = localStorage.getItem('theme');
-    const icon = document.getElementById('theme-icon');
+}
 
-    if (savedTheme === 'dark') {
+// Load saved theme
 
-        document.body.classList.add('dark-mode');
+document.addEventListener('DOMContentLoaded', function() {
 
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
+    applyTheme(localStorage.getItem('theme') || 'light');
 
+});
+
+// Sync theme if another page changes it
+
+window.addEventListener('storage', function(event) {
+
+    if(event.key === 'theme') {
+        applyTheme(event.newValue || 'light');
     }
 
 });
 
-
-// ==============================
-// SIDEBAR OPEN
-// ==============================
+// SIDEBAR
 
 function toggleSidebar() {
 
-    document.getElementById('sidebar')
-        .classList.add('active');
-
-    document.getElementById('sidebarOverlay')
-        .classList.add('active');
+    document.getElementById('sidebar').classList.add('active');
+    document.getElementById('sidebarOverlay').classList.add('active');
 
 }
-
-
-// ==============================
-// SIDEBAR CLOSE
-// ==============================
 
 function closeSidebar() {
 
-    document.getElementById('sidebar')
-        .classList.remove('active');
-
-    document.getElementById('sidebarOverlay')
-        .classList.remove('active');
+    document.getElementById('sidebar').classList.remove('active');
+    document.getElementById('sidebarOverlay').classList.remove('active');
 
 }
 
-
-// ==============================
-// CLOSE SIDEBAR WITH ESCAPE KEY
-// ==============================
+// ESCAPE KEY
 
 document.addEventListener('keydown', function(event) {
 
-    if (event.key === 'Escape') {
+    if(event.key === 'Escape') {
         closeSidebar();
     }
 

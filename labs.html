@@ -70,6 +70,7 @@ body.dark-mode {
     --border: #263d51;
     --navy: #050e18;
     --shadow: 0 12px 35px rgba(0,0,0,.22);
+
     --nav-bg: #0f172a;
     --nav-text: #e2e8f0;
     --card-border: rgba(255,255,255,0.1);
@@ -286,9 +287,32 @@ body.dark-mode {
     transition: .25s;
 }
 
+.theme-toggle-btn i {
+    color: var(--nav-text);
+    font-size: 16px;
+}
+
 .theme-toggle-btn:hover {
     background: var(--primary);
     color: white;
+}
+
+.theme-toggle-btn:hover i {
+    color: white;
+}
+
+/* Dark mode header tweaks */
+body.dark-mode .top-strip {
+    background: #071b35;
+}
+
+body.dark-mode .brand-subtitle {
+    color: #9fb3c8;
+}
+
+body.dark-mode .mobile-sidebar,
+body.dark-mode .top-header {
+    background: var(--nav-bg);
 }
 
 /* MOBILE SIDEBAR (labs page original) */
@@ -1710,31 +1734,33 @@ body.dark-mode {
 
 <script>
 /* THEME MANAGEMENT */
-const themeToggle = document.getElementById("themeToggle");
+function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById('theme-icon');
 
-function applyTheme(theme) {
-    document.body.classList.toggle("dark-mode", theme === "dark");
+    body.classList.toggle('dark-mode');
 
-    themeToggle.innerHTML = theme === "dark"
-        ? '<i class="fa-solid fa-sun"></i>'
-        : '<i class="fa-solid fa-moon"></i>';
+    if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+    } else {
+        localStorage.setItem('theme', 'light');
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+    }
 }
 
-const savedTheme = localStorage.getItem("theme") || "light";
-applyTheme(savedTheme);
+document.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem('theme');
+    const icon = document.getElementById('theme-icon');
 
-themeToggle.addEventListener("click", () => {
-    const newTheme = document.body.classList.contains("dark-mode")
-        ? "light"
-        : "dark";
-
-    localStorage.setItem("theme", newTheme);
-    applyTheme(newTheme);
-});
-
-window.addEventListener("storage", (event) => {
-    if (event.key === "theme") {
-        applyTheme(event.newValue || "light");
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (icon) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
     }
 });
 

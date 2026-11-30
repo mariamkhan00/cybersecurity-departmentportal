@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Research & Innovation | Cyber Security Department - QUEST</title>
+<title>Academic Timetables | Cyber Security Department - QUEST</title>
 
-<meta name="description" content="Explore research areas, innovation and academic opportunities in the Department of Cyber Security at QUEST Nawabshah.">
+<meta name="description" content="View the latest and previous semester timetables for each undergraduate batch of the Department of Cyber Security at QUEST Nawabshah.">
 
 <!-- ============ FAVICON (LARGE SIZE) ============ -->
 <link rel="icon" type="image/png" sizes="512x512"
       href="Department%20of%20Cyber%20Security%20Seal.png">
 <link rel="icon" type="image/png" sizes="192x192"
+      href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="96x96"
+      href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="32x32"
+      href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="16x16"
       href="Department%20of%20Cyber%20Security%20Seal.png">
 <link rel="apple-touch-icon" sizes="180x180"
       href="Department%20of%20Cyber%20Security%20Seal.png">
@@ -24,7 +30,7 @@
 
 <style>
 /* ==============================
-   THEME VARIABLES (same as department)
+   THEME VARIABLES (identical to department page)
 ================================ */
 :root {
     --primary:#0B72B9;
@@ -50,7 +56,9 @@ body.dark-mode {
     --muted:#a6b4c7;
 }
 
-* { box-sizing:border-box; }
+* {
+    box-sizing:border-box;
+}
 
 html {
     scroll-behavior:smooth;
@@ -65,11 +73,11 @@ body {
     transition:background .3s,color .3s;
 }
 
-a { transition:.25s; }
+a {
+    transition:.25s;
+}
 
-/* ==============================
-   TOP BLUE STRIP (from department)
-================================ */
+/* TOP BLUE STRIP (same as department) */
 .top-strip {
     min-height:34px;
     padding:0 6.2%;
@@ -95,7 +103,9 @@ a { transition:.25s; }
     text-decoration:none;
 }
 
-.top-strip a:hover { color:#bfeaff; }
+.top-strip a:hover {
+    color:#bfeaff;
+}
 
 .apply-top {
     background:#F39A12;
@@ -103,9 +113,7 @@ a { transition:.25s; }
     font-weight:700;
 }
 
-/* ==============================
-   MAIN NAVIGATION (from department)
-================================ */
+/* MAIN NAVIGATION (same as department) */
 .top-header {
     min-height:86px;
     padding:12px 6.2%;
@@ -169,9 +177,13 @@ a { transition:.25s; }
 }
 
 .main-nav a:hover,
-.main-nav a.active { color:var(--primary); }
+.main-nav a.active {
+    color:var(--primary);
+}
 
-.nav-dropdown { position:relative; }
+.nav-dropdown {
+    position:relative;
+}
 
 .nav-drop-trigger {
     display:flex;
@@ -180,7 +192,9 @@ a { transition:.25s; }
     padding:12px 0;
 }
 
-.nav-drop-trigger i { font-size:10px; }
+.nav-drop-trigger i {
+    font-size:10px;
+}
 
 .nav-dropdown-menu {
     display:none;
@@ -207,7 +221,9 @@ a { transition:.25s; }
 }
 
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu { display:block; }
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display:block;
+}
 
 .nav-actions {
     display:flex;
@@ -234,11 +250,11 @@ a { transition:.25s; }
     color:white;
 }
 
-.menu-toggle { display:none; }
+.menu-toggle {
+    display:none;
+}
 
-/* ==============================
-   SIDEBAR (from department)
-================================ */
+/* SIDEBAR (same as department) */
 .sidebar {
     position:fixed;
     top:0;
@@ -253,10 +269,12 @@ a { transition:.25s; }
     transition:left .3s ease;
 }
 
-.sidebar.active { left:0; }
+.sidebar.active {
+    left:0;
+}
 
 .sidebar-header {
- display:flex;
+    display:flex;
     align-items:center;
     justify-content:space-between;
     margin-bottom:28px;
@@ -332,896 +350,1425 @@ a { transition:.25s; }
     display:none;
 }
 
-.sidebar-overlay.active { display:block; }
+.sidebar-overlay.active {
+    display:block;
+}
 
-/* === HERO SECTION === */
-.hero-timetable { background: var(--header-bg); color: var(--header-text); padding: 60px 20px; }
-.hero-timetable h1 { font-weight: 700; font-size: 3rem; margin-bottom: 10px; }
-.hero-timetable p { font-size: 1.1rem; opacity: 0.9; }
+/* ==============================
+   HERO (department-style look)
+================================ */
+.page-hero {
+    position:relative;
+    overflow:hidden;
+    min-height:360px;
+    display:flex;
+    align-items:center;
+    padding:65px 6.2%;
+    background:
+    linear-gradient(110deg,rgba(4,23,48,.95),rgba(7,70,125,.82)),
+    url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg')
+    center/cover no-repeat;
+}
 
-/* === SMARTDAY CARD === */
-.smartday-card { background: var(--card-bg); border-radius: 15px; margin-top: -30px; position: relative; z-index: 10; border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 40px; transition: 0.3s; }
-.smartday-header { background: var(--header-bg); color: var(--header-text); padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-.smartday-header h4 { margin: 0; font-weight: 700; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
-.smartday-header p { margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.9; }
-.badge-updated { background: #ffc107; color: #000; padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
-.smartday-body { padding: 30px; }
-.smartday-body p { color: var(--text-color); margin-bottom: 20px; }
-.features-list { list-style: none; padding: 0; margin-bottom: 25px; }
-.features-list li { margin-bottom: 12px; font-size: 0.95rem; color: var(--text-color); display: flex; align-items: center; gap: 10px; }
-.features-list li i { font-size: 1.1rem; width: 20px; text-align: center; }
-.btn-open { background: #0d6efd; color: white; border-radius: 5px; font-weight: 600; padding: 10px 20px; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.btn-open:hover { background: #0b5ed7; color: white; }
-.btn-outline { background: var(--card-bg); color: var(--text-color); border-radius: 5px; font-weight: 600; padding: 10px 20px; border: 1px solid var(--card-border); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; margin-left: 5px;}
-.btn-outline:hover { background: var(--body-bg); }
-.qr-code { width: 180px; height: 180px; }
+.page-hero:before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    right:5%;
+    top:-100px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    box-shadow:0 0 0 40px rgba(255,255,255,.025),
+               0 0 0 80px rgba(255,255,255,.02);
+}
 
-/* === BATCH CARDS === */
-.shift-divider { display: flex; align-items: center; text-align: center; margin: 50px 0 40px; color: var(--primary); font-weight: 700; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px;}
-.shift-divider::before, .shift-divider::after { content: ''; flex: 1; border-bottom: 3px solid var(--primary); opacity: 0.3;}
-.shift-divider:not(:empty)::before { margin-right: 20px; }
-.shift-divider:not(:empty)::after { margin-left: 20px; }
+.page-hero-content {
+    position:relative;
+    z-index:2;
+    max-width:780px;
+    color:white;
+}
 
-.batch-card { border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--card-border); transition: 0.3s; }
-.batch-header { background: linear-gradient(90deg, #3b82f6, #6366f1); padding: 20px; display: flex; justify-content: space-between; align-items: center; color: white; }
-.batch-header.evening-header { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
-.batch-header h4 { margin: 0; font-weight: 700; font-size: 1.5rem; color: white; }
-.batch-header span.sub { font-size: 0.9rem; opacity: 0.8; display: block; margin-top: 5px; color: white; }
-.batch-header .badge-current { background: #22c55e; color: white; padding: 6px 15px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
-.batch-header.evening-header .badge-current { background: #3b82f6; }
-.batch-body { padding: 25px; }
-.batch-stats { display: flex; justify-content: space-between; text-align: left; border-bottom: 1px solid var(--card-border); padding-bottom: 20px; margin-bottom: 20px; }
-.batch-stats div small { color: var(--text-color); opacity: 0.7; font-size: 0.85rem; display: block; margin-bottom: 5px; }
-.batch-stats div h6 { color: var(--text-color); font-weight: 600; margin: 0; font-size: 1.05rem; }
+.breadcrumb-custom {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:13px;
+    margin-bottom:25px;
+    color:rgba(255,255,255,.75);
+}
+
+.breadcrumb-custom a {
+    color:white;
+    text-decoration:none;
+}
+
+.breadcrumb-custom a:hover {
+    color:#5ddcff;
+}
+
+.hero-label {
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.page-hero h1 {
+    font-size:clamp(34px,5vw,55px);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:18px;
+    color:white;
+}
+
+.page-hero p {
+    font-size:17px;
+    line-height:1.8;
+    color:rgba(255,255,255,.86);
+    max-width:670px;
+    margin:0;
+}
+
+.hero-divider {
+    width:75px;
+    height:4px;
+    border-radius:5px;
+    background:#36b9ed;
+    margin-top:24px;
+}
+
+/* ==============================
+   SECTIONS
+================================ */
+.section {
+    padding:60px 0;
+}
+
+.section-label {
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-align:center;
+    display:block;
+    margin-bottom:12px;
+}
+
+.section-title {
+    color:var(--text-color);
+    font-size:clamp(25px,3vw,34px);
+    font-weight:800;
+    text-align:center;
+    margin-bottom:14px;
+}
+
+.section-subtitle {
+    text-align:center;
+    color:var(--muted);
+    margin:0 auto 42px;
+    max-width:680px;
+    line-height:1.8;
+}
+
+/* ==============================
+   QUICK TOOLS
+================================ */
+.quick-tools {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:18px;
+    margin:26px 0 34px;
+    box-shadow:0 8px 25px rgba(0,0,0,.055);
+}
+
+.quick-tools-heading {
+    font-weight:750;
+    color:var(--text-color);
+    margin:0 0 13px;
+}
+
+.quick-tool-link,
+.quick-tool-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1px solid var(--card-border);
+    background:var(--body-bg);
+    color:var(--text-color);
+    border-radius:9px;
+    padding:10px 14px;
+    margin:4px 5px 4px 0;
+    text-decoration:none;
+    font-size:.9rem;
+    font-weight:650;
+    transition:.25s ease;
+    cursor:pointer;
+}
+
+.quick-tool-link:hover,
+.quick-tool-button:hover {
+    color:#fff;
+    background:var(--primary);
+    border-color:var(--primary);
+    transform:translateY(-2px);
+}
+
+/* ==============================
+   OVERVIEW STRIP
+================================ */
+.overview-strip {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:28px;
+}
+
+.overview-item {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.overview-icon {
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    color:var(--primary);
+    background:rgba(11,114,185,.12);
+    font-size:18px;
+}
+
+.overview-item strong {
+    display:block;
+    color:var(--text-color);
+    font-size:1.15rem;
+    line-height:1.2;
+}
+
+.overview-item small {
+    color:var(--text-color);
+    opacity:.7;
+}
+
+/* ==============================
+   SMARTDAY CARD
+================================ */
+.smartday-card {
+    background:var(--card-bg);
+    border-radius:15px;
+    margin-top:-30px;
+    position:relative;
+    z-index:10;
+    border:1px solid var(--card-border);
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    overflow:hidden;
+    margin-bottom:40px;
+    transition:.3s;
+}
+
+.smartday-header {
+    background:linear-gradient(120deg,#092b4e,#0B72B9);
+    color:white;
+    padding:20px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.smartday-header h4 {
+    margin:0;
+    font-weight:700;
+    font-size:1.5rem;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:white;
+}
+
+.smartday-header p {
+    margin:5px 0 0 0;
+    font-size:.9rem;
+    opacity:.9;
+    color:white;
+}
+
+.badge-updated {
+    background:#ffc107;
+    color:#000;
+    padding:5px 15px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:.85rem;
+}
+
+.smartday-body {
+    padding:30px;
+}
+
+.smartday-body p {
+    color:var(--text-color);
+    margin-bottom:20px;
+}
+
+.features-list {
+    list-style:none;
+    padding:0;
+    margin-bottom:25px;
+}
+
+.features-list li {
+    margin-bottom:12px;
+    font-size:.95rem;
+    color:var(--text-color);
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.features-list li i {
+    font-size:1.1rem;
+    width:20px;
+    text-align:center;
+}
+
+.btn-open {
+    background:#0d6efd;
+    color:white;
+    border-radius:5px;
+    font-weight:600;
+    padding:10px 20px;
+    border:none;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.btn-open:hover {
+    background:#0b5ed7;
+    color:white;
+}
+
+.btn-outline {
+    background:var(--card-bg);
+    color:var(--text-color);
+    border-radius:5px;
+    font-weight:600;
+    padding:10px 20px;
+    border:1px solid var(--card-border);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-left:5px;
+}
+
+.btn-outline:hover {
+    background:var(--body-bg);
+}
+
+.qr-code {
+    width:180px;
+    height:180px;
+}
+
+/* ==============================
+   SHIFT DIVIDER
+================================ */
+.shift-divider {
+    display:flex;
+    align-items:center;
+    text-align:center;
+    margin:50px 0 40px;
+    color:var(--primary);
+    font-weight:700;
+    font-size:1.8rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    scroll-margin-top:100px;
+}
+
+.shift-divider::before,
+.shift-divider::after {
+    content:'';
+    flex:1;
+    border-bottom:3px solid var(--primary);
+    opacity:.3;
+}
+
+.shift-divider:not(:empty)::before {
+    margin-right:20px;
+}
+
+.shift-divider:not(:empty)::after {
+    margin-left:20px;
+}
+
+/* ==============================
+   BATCH CARDS
+================================ */
+.batch-card {
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+    margin-bottom:30px;
+    background:var(--card-bg);
+    color:var(--text-color);
+    border:1px solid var(--card-border);
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.batch-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(11,114,185,.13);
+    border-color:rgba(11,114,185,.3);
+}
+
+.batch-header {
+    background:linear-gradient(90deg,#3b82f6,#6366f1);
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.batch-header.evening-header {
+    background:linear-gradient(90deg,#1e3a8a,#3b82f6);
+}
+
+.batch-header h4 {
+    margin:0;
+    font-weight:700;
+    font-size:1.5rem;
+    color:white;
+}
+
+.batch-header span.sub {
+    font-size:.9rem;
+    opacity:.8;
+    display:block;
+    margin-top:5px;
+    color:white;
+}
+
+.batch-header .badge-current {
+    background:#22c55e;
+    color:white;
+    padding:6px 15px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:.85rem;
+}
+
+.batch-header.evening-header .badge-current {
+    background:#3b82f6;
+}
+
+.batch-body {
+    padding:25px;
+}
+
+.batch-stats {
+    display:flex;
+    justify-content:space-between;
+    text-align:left;
+    border-bottom:1px solid var(--card-border);
+    padding-bottom:20px;
+    margin-bottom:20px;
+}
+
+.batch-stats div small {
+    color:var(--text-color);
+    opacity:.7;
+    font-size:.85rem;
+    display:block;
+    margin-bottom:5px;
+}
+
+.batch-stats div h6 {
+    color:var(--text-color);
+    font-weight:600;
+    margin:0;
+    font-size:1.05rem;
+}
 
 /* Latest Box */
-.latest-box { border: 2px solid #3b82f6; border-radius: 10px; padding: 20px; background: var(--body-bg); margin-bottom: 20px; transition: 0.3s; }
-.badge-latest { background: #facc15; color: #000; padding: 5px 12px; border-radius: 5px; font-weight: 700; font-size: 0.8rem; display: inline-block; margin-bottom: 15px; }
-.latest-box h5 { font-weight: 700; margin-bottom: 5px; color: var(--text-color); }
-.latest-box p { color: var(--text-color); opacity: 0.8; font-size: 0.9rem; margin-bottom: 15px; }
-.btn-view { background: #3b82f6; color: white; border: none; padding: 8px 20px; border-radius: 5px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; text-decoration: none; display: inline-block;}
-.btn-view:hover { background: #2563eb; color: white; }
-.btn-download { background: transparent; color: var(--text-color); border: 1px solid var(--card-border); padding: 8px 20px; border-radius: 5px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; margin-left: 10px; text-decoration: none; display: inline-block;}
-.btn-download:hover { background: var(--body-bg); }
+.latest-box {
+    border:2px solid #3b82f6;
+    border-radius:10px;
+    padding:20px;
+    background:var(--body-bg);
+    margin-bottom:20px;
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.latest-box:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(59,130,246,.10);
+}
+
+.badge-latest {
+    background:#facc15;
+    color:#000;
+    padding:5px 12px;
+    border-radius:5px;
+    font-weight:700;
+    font-size:.8rem;
+    display:inline-block;
+    margin-bottom:15px;
+}
+
+.latest-box h5 {
+    font-weight:700;
+    margin-bottom:5px;
+    color:var(--text-color);
+}
+
+.latest-box p {
+    color:var(--text-color);
+    opacity:.8;
+    font-size:.9rem;
+    margin-bottom:15px;
+}
+
+.btn-view {
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:8px 20px;
+    border-radius:5px;
+    font-weight:600;
+    font-size:.9rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.btn-view:hover {
+    background:#2563eb;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.btn-download {
+    background:transparent;
+    color:var(--text-color);
+    border:1px solid var(--card-border);
+    padding:8px 20px;
+    border-radius:5px;
+    font-weight:600;
+    font-size:.9rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    margin-left:10px;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.btn-download:hover {
+    background:var(--body-bg);
+    transform:translateY(-2px);
+}
 
 /* Accordion */
-.accordion-button { background: var(--card-bg); color: var(--primary); border: 1px solid var(--card-border); font-weight: 600; box-shadow: none !important; }
-.accordion-button:not(.collapsed) { background: var(--body-bg); color: var(--primary); }
-.accordion-item { background: var(--card-bg); border: 1px solid var(--card-border); margin-bottom: 10px; border-radius: 8px !important; overflow: hidden; }
-.accordion-body { background: var(--card-bg); color: var(--text-color); padding: 0; }
+.accordion-button {
+    background:var(--card-bg);
+    color:var(--primary);
+    border:1px solid var(--card-border);
+    font-weight:600;
+    box-shadow:none !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background:var(--body-bg);
+    color:var(--primary);
+}
+
+.accordion-item {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    margin-bottom:10px;
+    border-radius:8px !important;
+    overflow:hidden;
+}
+
+.accordion-body {
+    background:var(--card-bg);
+    color:var(--text-color);
+    padding:0;
+}
 
 /* Upcoming */
-.upcoming-title { color: var(--text-color); font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-.upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.upcoming-box { border: 1px dashed #eab308; border-radius: 10px; padding: 15px; text-align: center; background: var(--body-bg); transition: 0.3s; }
-.upcoming-box h6 { color: var(--text-color); font-weight: 600; margin: 0; }
-.upcoming-box small { color: #eab308; font-size: 0.8rem; }
+.upcoming-title {
+    color:var(--text-color);
+    font-weight:600;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.upcoming-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.upcoming-box {
+    border:1px dashed #eab308;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    background:var(--body-bg);
+    transition:.3s;
+}
+
+.upcoming-box h6 {
+    color:var(--text-color);
+    font-weight:600;
+    margin:0;
+}
+
+.upcoming-box small {
+    color:#eab308;
+    font-size:.8rem;
+}
 
 /* Search Bar */
-.search-section { background: var(--card-bg); padding: 30px; border-radius: 15px; margin-top: 40px; border: 1px solid var(--card-border); transition: 0.3s; }
-.search-input { background: var(--body-bg); border: 1px solid var(--card-border); color: var(--text-color); border-radius: 8px; padding: 12px 20px; }
-.search-input::placeholder { color: #888; }
-.filter-select { background: var(--body-bg); border: 1px solid var(--card-border); color: var(--text-color); border-radius: 8px; padding: 12px 20px; }
-.note-text { color: var(--text-color); opacity: 0.7; font-size: 0.9rem; text-align: center; margin-top: 20px; }
+.search-section {
+    background:var(--card-bg);
+    padding:30px;
+    border-radius:15px;
+    margin-top:40px;
+    border:1px solid var(--card-border);
+    transition:.3s;
+}
 
-/* === HOME PAGE FOOTER — MATCHED EXACTLY === */
+.search-input {
+    background:var(--body-bg);
+    border:1px solid var(--card-border);
+    color:var(--text-color);
+    border-radius:8px;
+    padding:12px 20px;
+}
+
+.search-input::placeholder {
+    color:#888;
+}
+
+.filter-select {
+    background:var(--body-bg);
+    border:1px solid var(--card-border);
+    color:var(--text-color);
+    border-radius:8px;
+    padding:12px 20px;
+}
+
+.note-text {
+    color:var(--text-color);
+    opacity:.7;
+    font-size:.9rem;
+    text-align:center;
+    margin-top:20px;
+}
+
+/* FOOTER (same as department) */
 footer {
-    background: var(--footer-bg);
-    color: var(--footer-text);
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 50px;
+    background:var(--footer-bg);
+    color:white;
+    text-align:center;
+    padding:35px 15px;
 }
-footer p { margin: 5px; }
 
-/* === TIMETABLE PAGE ENHANCEMENTS === */
-.hero-timetable {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(115deg, #0A1929 0%, #123f70 52%, #2b32c2 100%);
+.footer-brand {
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:10px;
 }
-.hero-timetable::after {
-    content: "";
-    position: absolute;
-    width: 330px;
-    height: 330px;
-    right: -90px;
-    top: -145px;
-    border: 1px solid rgba(255,255,255,.18);
-    border-radius: 50%;
-    box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
-    pointer-events: none;
+
+.footer-credit {
+    font-size:13px;
+    color:#aab5c5;
+    margin-top:12px;
 }
-.hero-timetable .container { position: relative; z-index: 1; }
-.hero-timetable h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); }
-.hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 30px;
-    padding: 7px 14px;
-    margin-bottom: 17px;
-    color: #fff;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-.quick-tools {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 18px;
-    margin: 26px 0 34px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.055);
-}
-.quick-tools-heading { font-weight: 750; color: var(--text-color); margin: 0 0 13px; }
-.quick-tool-link, .quick-tool-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 1px solid var(--card-border);
-    background: var(--body-bg);
-    color: var(--text-color);
-    border-radius: 9px;
-    padding: 10px 14px;
-    margin: 4px 5px 4px 0;
-    text-decoration: none;
-    font-size: .9rem;
-    font-weight: 650;
-    transition: .25s ease;
-    cursor: pointer;
-}
-.quick-tool-link:hover, .quick-tool-button:hover {
-    color: #fff;
-    background: var(--primary);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-}
-.overview-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
-.overview-item {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.overview-icon {
-    width: 42px; height: 42px; flex: 0 0 42px;
-    display: grid; place-items: center;
-    border-radius: 11px;
-    color: var(--primary);
-    background: rgba(11,114,185,.12);
-    font-size: 18px;
-}
-.overview-item strong { display: block; color: var(--text-color); font-size: 1.15rem; line-height: 1.2; }
-.overview-item small { color: var(--text-color); opacity: .7; }
-.batch-card { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
-.batch-card:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(11,114,185,.13); border-color: rgba(11,114,185,.3); }
-.latest-box { transition: transform .25s ease, box-shadow .25s ease; }
-.latest-box:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59,130,246,.10); }
-.btn-view, .btn-download, .btn-open, .btn-outline { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.btn-view:hover, .btn-download:hover, .btn-open:hover, .btn-outline:hover { transform: translateY(-2px); }
-.shift-divider { scroll-margin-top: 100px; }
-#batch-container { scroll-margin-top: 95px; }
+
+/* Back to top */
 .back-to-top {
-    position: fixed; right: 22px; bottom: 22px; z-index: 1800;
-    width: 48px; height: 48px; border: 0; border-radius: 50%;
-    display: grid; place-items: center;
-    color: #fff; background: var(--primary);
-    box-shadow: 0 6px 20px rgba(0,0,0,.2);
-    opacity: 0; visibility: hidden; transform: translateY(10px);
-    transition: .25s ease; cursor: pointer;
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:1800;
+    width:48px;
+    height:48px;
+    border:0;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    background:var(--primary);
+    box-shadow:0 6px 20px rgba(0,0,0,.2);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+    transition:.25s ease;
+    cursor:pointer;
 }
-.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-.back-to-top:hover { background: #084e80; }
-@media (max-width: 768px) {
-    .overview-strip { grid-template-columns: 1fr; gap: 9px; }
-    .overview-item { padding: 12px 14px; }
-    .quick-tools { padding: 15px; }
-    .quick-tool-link, .quick-tool-button { font-size: .83rem; padding: 9px 11px; }
-    .hero-timetable { padding: 48px 18px; }
-    .batch-stats { gap: 14px; flex-wrap: wrap; }
-    .batch-stats > div { min-width: 42%; }
-    .smartday-body { padding: 21px; }
-    .smartday-header { padding: 18px 21px; }
-    .smartday-header h4 { font-size: 1.2rem; }
+
+.back-to-top.visible {
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
 }
+
+.back-to-top:hover {
+    background:#084e80;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from {
+        opacity:0;
+        transform:translateY(22px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.page-hero-content {
+    animation:fadeUp .8s ease both;
+}
+
+/* RESPONSIVE */
+@media(max-width:1200px) {
+    .top-header {
+        padding-left:2.5%;
+        padding-right:2.5%;
+        gap:12px;
+    }
+
+    .main-nav {
+        gap:9px;
+    }
+
+    .main-nav a {
+        font-size:12px;
+    }
+
+    .brand-name {
+        font-size:16px;
+    }
+}
+
+@media(max-width:900px) {
+    .top-strip {
+        padding:7px 16px;
+    }
+
+    .top-strip-left span,
+    .top-strip-right {
+        display:none;
+    }
+
+    .top-header {
+        min-height:76px;
+        padding:10px 16px;
+    }
+
+    .menu-toggle {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .main-nav {
+        display:none;
+    }
+
+    .page-hero {
+        min-height:320px;
+        padding:50px 6%;
+    }
+}
+
+@media(max-width:768px) {
+    .top-strip {
+        font-size:11px;
+    }
+
+    .top-strip-left {
+        gap:12px;
+    }
+
+    .brand-name {
+        font-size:14px;
+        white-space:normal;
+    }
+
+    .brand-subtitle {
+        font-size:10px;
+    }
+
+    .university-logo {
+        width:45px;
+        height:45px;
+    }
+
+    .header-left {
+        gap:9px;
+    }
+
+    .nav-actions {
+        gap:7px;
+    }
+
+    .theme-toggle-btn,
+    .menu-toggle {
+        width:38px;
+        height:38px;
+    }
+
+    .page-hero {
+        min-height:330px;
+        padding:45px 22px;
+    }
+
+    .page-hero h1 {
+        font-size:34px;
+    }
+
+    .page-hero p {
+        font-size:14px;
+    }
+
+    .section {
+        padding:48px 0;
+    }
+
+    .overview-strip {
+        grid-template-columns:1fr;
+        gap:9px;
+    }
+
+    .overview-item {
+        padding:12px 14px;
+    }
+
+    .quick-tools {
+        padding:15px;
+    }
+
+    .quick-tool-link,
+    .quick-tool-button {
+        font-size:.83rem;
+        padding:9px 11px;
+    }
+
+    .batch-stats {
+        gap:14px;
+        flex-wrap:wrap;
+    }
+
+    .batch-stats > div {
+        min-width:42%;
+    }
+
+    .smartday-body {
+        padding:21px;
+    }
+
+    .smartday-header {
+        padding:18px 21px;
+    }
+
+    .smartday-header h4 {
+        font-size:1.2rem;
+    }
+}
+
+@media(max-width:480px) {
+    .top-strip-left {
+        gap:9px;
+    }
+
+    .top-strip-left a {
+        font-size:10px;
+    }
+
+    .page-hero h1 {
+        font-size:29px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+
 @media print {
     .top-header, .sidebar, .sidebar-overlay, .quick-tools, .back-to-top,
-    .btn-outline, .search-section, footer { display: none !important; }
-    body { background: #fff !important; color: #000 !important; }
-    .batch-card, .smartday-card { break-inside: avoid; box-shadow: none !important; }
+    .btn-outline, .search-section, footer, .top-strip { display:none !important; }
+    body { background:#fff !important; color:#000 !important; }
+    .batch-card, .smartday-card { break-inside:avoid; box-shadow:none !important; }
 }
-
-/* === HOME-PAGE MATCHING HEADER & LEFT SIDEBAR === */
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-
-.top-header {
-    background: var(--nav-bg);
-    padding: 12px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 2000;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    transition: 0.3s;
-}
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-.university-logo {
-    width: 53px;
-    height: 53px;
-    object-fit: contain;
-    background: white;
-    border-radius: 50%;
-    padding: 3px;
-}
-.brand-name {
-    color: var(--nav-text);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-.brand-subtitle {
-    color: #888;
-    font-size: 12px;
-    font-weight: 500;
-}
-.menu-toggle {
-    width: 43px;
-    height: 43px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 19px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-.menu-toggle:hover {
-    background: var(--primary);
-    color: white;
-}
-.theme-toggle-btn {
-    background: transparent;
-    border: 1px solid var(--card-border);
-    color: var(--nav-text);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: 0.3s;
-}
-.theme-toggle-btn:hover {
-    background: var(--primary);
-    color: white;
-}
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: -290px;
-    width: 280px;
-    max-width: 85vw;
-    height: 100vh;
-    background: var(--nav-bg);
-    color: var(--nav-text);
-    z-index: 3000;
-    padding: 22px 18px;
-    overflow-y: auto;
-    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
-    transition: left 0.3s ease;
-}
-.sidebar.active { left: 0; }
-.sidebar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--card-border);
-}
-.sidebar-heading {
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--primary);
-}
-.sidebar-close {
-    border: none;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 22px;
-    cursor: pointer;
-}
-.sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    color: var(--nav-text);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.25s;
-    cursor: pointer;
-}
-.sidebar-link i {
-    width: 22px;
-    text-align: center;
-    color: var(--primary);
-}
-.sidebar-link:hover,
-.sidebar-link.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-}
-.sidebar-link.dropdown-toggle::after { margin-left: auto; }
-.submenu {
-    padding-left: 30px;
-    margin-bottom: 8px;
-}
-.submenu a {
-    display: block;
-    padding: 10px 12px;
-    color: var(--nav-text);
-    text-decoration: none;
-    font-size: 14px;
-    border-radius: 7px;
-}
-.submenu a:hover {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-}
-.sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    z-index: 2500;
-    display: none;
-}
-.sidebar-overlay.active { display: block; }
-body.dark-mode .sidebar {
-    box-shadow: 5px 0 25px rgba(0,0,0,0.45);
-}
-body.dark-mode .submenu a:hover {
-    background: rgba(255,255,255,0.1);
-}
-@media(max-width:768px) {
-    .top-header { padding: 10px 12px; }
-    .brand-name { font-size: 14px; }
-    .brand-subtitle { font-size: 11px; }
-    .university-logo { width: 43px; height: 43px; }
-    .header-left { gap: 9px; }
-    .theme-toggle-btn { width: 37px; height: 37px; }
-}
-@media(max-width:380px) {
-    .brand-name { font-size: 12px; }
-    .brand-subtitle { font-size: 10px; }
-    .menu-toggle { width: 39px; height: 39px; }
-}
-
 </style>
 </head>
 <body>
 
-<!-- HOME-PAGE MATCHING HEADER -->
+<!-- TOP STRIP -->
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
+        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
+    </div>
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+</div>
+
+<!-- HEADER -->
 <header class="top-header">
     <div class="header-left">
-        <button class="menu-toggle"
-                type="button"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu"
-                aria-controls="sidebar"
-                aria-expanded="false"
-                id="menuToggle">
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation">
             <i class="fas fa-bars"></i>
         </button>
-
-        <img src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-             alt="QUEST University Logo"
-             class="university-logo">
-
+        <img src="Department%20of%20Cyber%20Security%20Seal.png"
+             alt="Department of Cyber Security Logo" class="university-logo">
         <div>
             <div class="brand-name">Cyber Security Department</div>
             <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
     </div>
 
-    <button class="theme-toggle-btn"
-            type="button"
-            onclick="toggleTheme()"
-            title="Change Theme"
-            aria-label="Toggle dark and light mode">
-        <i class="fas fa-moon" id="theme-icon"></i>
-    </button>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger">About <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
+                <a href="department.html">Department</a>
+                <a href="labs.html">Laboratories</a>
+            </div>
+        </div>
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger active">Programs <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html" class="active">Timetable</a>
+            </div>
+        </div>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
 </header>
 
-<!-- LEFT SIDEBAR NAVIGATION — SAME STRUCTURE AS HOME PAGE -->
+<!-- MOBILE SIDEBAR -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sidebar-header">
         <div class="sidebar-heading">
-            <i class="fas fa-shield-halved me-2"></i>Navigation
+            <i class="fas fa-shield-halved me-2"></i> Navigation
         </div>
-        <button class="sidebar-close" type="button"
-                onclick="closeSidebar()" aria-label="Close navigation menu">
+        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
             <i class="fas fa-times"></i>
         </button>
     </div>
 
     <a href="index.html" class="sidebar-link" onclick="closeSidebar()">
-        <i class="fas fa-home"></i>Home
+        <i class="fas fa-home"></i> Home
     </a>
 
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse" href="#aboutMenu"
-       role="button" aria-expanded="false" aria-controls="aboutMenu">
-        <i class="fas fa-university"></i>About
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#aboutMenu" role="button">
+        <i class="fas fa-university"></i> About
     </a>
     <div class="collapse submenu" id="aboutMenu">
-        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i>Chairman</a>
-        <a href="department.html"><i class="fas fa-building me-2"></i>Department</a>
-        <a href="labs.html"><i class="fas fa-microscope me-2"></i>Laboratories</a>
+        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman &amp; Dean</a>
+        <a href="department.html"><i class="fas fa-shield-halved me-2"></i> Department</a>
+        <a href="labs.html"><i class="fas fa-microscope me-2"></i> Laboratories</a>
     </div>
 
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse" href="#programMenu"
-       role="button" aria-expanded="true" aria-controls="programMenu">
-        <i class="fas fa-graduation-cap"></i>Programs
+    <a class="sidebar-link active" data-bs-toggle="collapse" href="#programMenu" role="button">
+        <i class="fas fa-graduation-cap"></i> Programs
     </a>
     <div class="collapse show submenu" id="programMenu">
-        <a href="programs.html">🎓 Undergraduate (BS)</a>
-        <a href="curriculum.html">📚 Curriculum</a>
-        <a href="timetable.html" class="active" aria-current="page">🗓️ Timetable</a>
+        <a href="programs.html"><i class="fas fa-book me-2"></i> Undergraduate (BS)</a>
+        <a href="curriculum.html"><i class="fas fa-list me-2"></i> Curriculum</a>
+        <a href="timetable.html" class="active"><i class="fas fa-calendar me-2"></i> Timetable</a>
     </div>
 
     <a href="people.html" class="sidebar-link" onclick="closeSidebar()">
-        <i class="fas fa-users"></i>People
+        <i class="fas fa-users"></i> People
     </a>
-
     <a href="research.html" class="sidebar-link" onclick="closeSidebar()">
-        <i class="fas fa-flask"></i>Research
+        <i class="fas fa-flask"></i> Research
     </a>
-
     <a href="events.html" class="sidebar-link" onclick="closeSidebar()">
-        <i class="fas fa-calendar-alt"></i>Events
+        <i class="fas fa-calendar-alt"></i> Events
     </a>
-
     <a href="index.html#contact" class="sidebar-link" onclick="closeSidebar()">
-        <i class="fas fa-envelope"></i>Contact
+        <i class="fas fa-envelope"></i> Contact
     </a>
 </aside>
 
-<!-- HERO SECTION -->
-<div class="hero-timetable">
-  <div class="container">
-    <span class="hero-kicker"><i class="fas fa-graduation-cap"></i> QUEST NAWABSHAH · CYBER SECURITY</span>
-    <h1>Academic Timetables</h1>
-    <p>View the latest and previous semester timetables for each undergraduate batch.</p>
-  </div>
-</div>
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <div class="breadcrumb-custom">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Programs</span>
+            <i class="fas fa-chevron-right"></i>
+            <span>Timetable</span>
+        </div>
 
-<!-- QUICK OVERVIEW & PAGE SHORTCUTS -->
+        <span class="hero-label">
+            <i class="fas fa-calendar-alt me-2"></i>
+            QUEST NAWABSHAH
+        </span>
+
+        <h1>Academic<br>Timetables</h1>
+
+        <p>
+            View the latest and previous semester timetables for each
+            undergraduate batch — morning and evening shifts, all in one place.
+        </p>
+
+        <div class="hero-divider"></div>
+    </div>
+</section>
+
+<!-- QUICK TOOLS -->
 <div class="container">
-  <section class="quick-tools" aria-label="Timetable quick navigation">
-    <h5 class="quick-tools-heading"><i class="fas fa-compass me-2" style="color:var(--primary);"></i>Quick Navigation</h5>
-    <a class="quick-tool-link" href="#morning-shift"><i class="fas fa-sun"></i> Morning Shift</a>
-    <a class="quick-tool-link" href="#evening-shift"><i class="fas fa-moon"></i> Evening Shift</a>
-    <a class="quick-tool-link" href="#batch-container"><i class="fas fa-layer-group"></i> All Batches</a>
-    <a class="quick-tool-link" href="#timetable-search"><i class="fas fa-search"></i> Find a Timetable</a>
-    <button class="quick-tool-button" type="button" onclick="window.print()"><i class="fas fa-print"></i> Print Page</button>
-  </section>
-  <div class="overview-strip" aria-label="Timetable overview">
-    <div class="overview-item"><span class="overview-icon"><i class="fas fa-users"></i></span><div><strong>6 Batch Sections</strong><small>Morning and evening groups</small></div></div>
-    <div class="overview-item"><span class="overview-icon"><i class="fas fa-clock"></i></span><div><strong>2 Shifts</strong><small>Morning & evening</small></div></div>
-    <div class="overview-item"><span class="overview-icon"><i class="fas fa-mobile-screen-button"></i></span><div><strong>SmartDay</strong><small>Daily timetable access</small></div></div>
-  </div>
+    <section class="quick-tools" aria-label="Timetable quick navigation">
+        <h5 class="quick-tools-heading"><i class="fas fa-compass me-2" style="color:var(--primary);"></i>Quick Navigation</h5>
+        <a class="quick-tool-link" href="#morning-shift"><i class="fas fa-sun"></i> Morning Shift</a>
+        <a class="quick-tool-link" href="#evening-shift"><i class="fas fa-moon"></i> Evening Shift</a>
+        <a class="quick-tool-link" href="#batch-container"><i class="fas fa-layer-group"></i> All Batches</a>
+        <a class="quick-tool-link" href="#timetable-search"><i class="fas fa-search"></i> Find a Timetable</a>
+        <button class="quick-tool-button" type="button" onclick="window.print()"><i class="fas fa-print"></i> Print Page</button>
+    </section>
+
+    <div class="overview-strip" aria-label="Timetable overview">
+        <div class="overview-item">
+            <span class="overview-icon"><i class="fas fa-users"></i></span>
+            <div><strong>6 Batch Sections</strong><small>Morning and evening groups</small></div>
+        </div>
+        <div class="overview-item">
+            <span class="overview-icon"><i class="fas fa-clock"></i></span>
+            <div><strong>2 Shifts</strong><small>Morning &amp; evening</small></div>
+        </div>
+        <div class="overview-item">
+            <span class="overview-icon"><i class="fas fa-mobile-screen-button"></i></span>
+            <div><strong>SmartDay</strong><small>Daily timetable access</small></div>
+        </div>
+    </div>
 </div>
 
 <div class="container pb-5">
 
-  <!-- SMARTDAY CARD -->
-  <div class="smartday-card">
-    <div class="smartday-header">
-      <div>
-        <h4><i class="fas fa-mobile-alt"></i> SmartDay — Live Daily Timetable</h4>
-        <p>Always the updated timetable · scan the QR code or tap Open</p>
-      </div>
-      <div class="badge-updated">⭐ UPDATED TIMETABLE</div>
+    <!-- SMARTDAY CARD -->
+    <div class="smartday-card">
+        <div class="smartday-header">
+            <div>
+                <h4><i class="fas fa-mobile-alt"></i> SmartDay — Live Daily Timetable</h4>
+                <p>Always the updated timetable · scan the QR code or tap Open</p>
+            </div>
+            <div class="badge-updated">⭐ UPDATED TIMETABLE</div>
+        </div>
+        <div class="smartday-body">
+            <p>Choose your program and batch to see today's class card on your phone. It is designed for quick checks between classes.</p>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <ul class="features-list">
+                        <li><i class="fas fa-circle text-success" style="font-size:.7rem;"></i> What is on <b>now</b> and what is <b>next</b></li>
+                        <li><i class="fas fa-calendar-alt text-primary"></i> Full schedule of the day with rooms</li>
+                        <li><i class="fas fa-bell text-warning"></i> Department events of the day</li>
+                        <li><i class="fas fa-save text-secondary"></i> Save your day card as an image</li>
+                    </ul>
+
+                    <div class="mt-4">
+                        <a href="smartday.html" class="btn-open"><i class="fas fa-rocket"></i> Open SmartDay</a>
+                        <button onclick="copyLink()" class="btn-outline"><i class="fas fa-link"></i> Copy link</button>
+                        <button onclick="downloadQR()" class="btn-outline"><i class="fas fa-download"></i> Download QR</button>
+                    </div>
+                    <p class="mt-3" style="font-size:.8rem; color:var(--text-color); opacity:.6;">The PDF timetables below remain the official published copies.</p>
+                </div>
+
+                <div class="col-md-4 text-center">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://mariamkhan00.github.io/quest-zerotrace.github.io/smartday.html"
+                         alt="QR Code" class="qr-code" id="qrImage">
+                    <p style="font-size:.8rem; color:var(--text-color); opacity:.6; margin-top:10px;">Scan with your phone camera</p>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="smartday-body">
-      <p>Choose your program and batch to see today's class card on your phone. It is designed for quick checks between classes.</p>
 
-      <div class="row">
-        <div class="col-md-8">
-          <ul class="features-list">
-            <li><i class="fas fa-circle text-success" style="font-size: 0.7rem;"></i> What is on <b>now</b> and what is <b>next</b></li>
-            <li><i class="fas fa-calendar-alt text-primary"></i> Full schedule of the day with rooms</li>
-            <li><i class="fas fa-bell text-warning"></i> Department events of the day</li>
-            <li><i class="fas fa-save text-secondary"></i> Save your day card as an image</li>
-          </ul>
+    <div class="row">
+        <div class="col-lg-9 mx-auto">
 
-          <div class="mt-4">
-            <a href="smartday.html" class="btn-open"><i class="fas fa-rocket"></i> Open SmartDay</a>
-            <button onclick="copyLink()" class="btn-outline"><i class="fas fa-link"></i> Copy link</button>
-            <button onclick="downloadQR()" class="btn-outline"><i class="fas fa-download"></i> Download QR</button>
-          </div>
-          <p class="mt-3" style="font-size: 0.8rem; color: var(--text-color); opacity: 0.6;">The PDF timetables below remain the official published copies.</p>
+            <div id="batch-container">
+
+                <!-- ================= MORNING SHIFT START ================= -->
+                <div class="shift-divider" id="morning-shift">☀️ Morning Shift</div>
+
+                <!-- BATCH CYS26 MORNING -->
+                <div class="batch-card" id="batch-cys26-morning" data-batch="CYS26">
+                    <div class="batch-header">
+                        <div>
+                            <h4>🎓 Batch 2026 (CYS26)</h4>
+                            <span class="sub">1st Year - Morning</span>
+                        </div>
+                        <span class="badge-current">Current</span>
+                    </div>
+                    <div class="batch-body">
+                        <div class="batch-stats">
+                            <div><small>Current Semester</small><h6>Semester 1</h6></div>
+                            <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
+                            <div><small>Published</small><h6>1</h6></div>
+                        </div>
+                        <div class="latest-box">
+                            <div class="badge-latest">⭐ LATEST TIMETABLE</div>
+                            <h5>Semester 1</h5>
+                            <p>Current Published Timetable</p>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/26cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/26cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
+                        </div>
+                        <div class="accordion mb-3" id="accordionCYS26">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS26">📁 Previous Timetables</button>
+                                <div id="collapseCYS26" class="accordion-collapse collapse">
+                                    <div class="accordion-body p-3"><p class="mb-0" style="font-size:.9rem; color:var(--text-color); opacity:.7;">No previous timetables available.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-title">⏳ Upcoming Semesters</div>
+                        <div class="upcoming-grid">
+                            <div class="upcoming-box"><h6>Semester 2</h6><small>Coming Soon</small></div>
+                            <div class="upcoming-box"><h6>Semester 3</h6><small>Coming Soon</small></div>
+                            <div class="upcoming-box"><h6>Semester 4</h6><small>Coming Soon</small></div>
+                            <div class="upcoming-box"><h6>Semester 5</h6><small>Coming Soon</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BATCH CYS25 MORNING -->
+                <div class="batch-card" id="batch-cys25-morning" data-batch="CYS25">
+                    <div class="batch-header">
+                        <div>
+                            <h4>🎓 Batch 2025 (CYS25)</h4>
+                            <span class="sub">2nd Year - Morning</span>
+                        </div>
+                        <span class="badge-current">Current</span>
+                    </div>
+                    <div class="batch-body">
+                        <div class="batch-stats">
+                            <div><small>Current Semester</small><h6>Semester 3</h6></div>
+                            <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
+                            <div><small>Published</small><h6>3</h6></div>
+                        </div>
+                        <div class="latest-box">
+                            <div class="badge-latest">⭐ LATEST TIMETABLE</div>
+                            <h5>Semester 3</h5>
+                            <p>Current Published Timetable</p>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
+                        </div>
+                        <div class="accordion mb-3" id="accordionCYS25">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS25">📁 Previous Timetables</button>
+                                <div id="collapseCYS25" class="accordion-collapse collapse">
+                                    <div class="accordion-body p-3">
+                                        <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color:var(--text-color); opacity:.7;">PDF not uploaded</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-title">⏳ Upcoming Semesters</div>
+                        <div class="upcoming-grid">
+                            <div class="upcoming-box"><h6>Semester 4</h6><small>Coming Soon</small></div>
+                            <div class="upcoming-box"><h6>Semester 5</h6><small>Coming Soon</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BATCH CYS24 MORNING -->
+                <div class="batch-card" id="batch-cys24-morning" data-batch="CYS24">
+                    <div class="batch-header">
+                        <div>
+                            <h4>🎓 Batch 2024 (CYS24)</h4>
+                            <span class="sub">3rd Year - Morning</span>
+                        </div>
+                        <span class="badge-current">Current</span>
+                    </div>
+                    <div class="batch-body">
+                        <div class="batch-stats">
+                            <div><small>Current Semester</small><h6>Semester 5</h6></div>
+                            <div><small>Academic Session</small><h6>27 Jul 2026 - 18-Nov-26</h6></div>
+                            <div><small>Published</small><h6>5</h6></div>
+                        </div>
+                        <div class="latest-box">
+                            <div class="badge-latest">⭐ LATEST TIMETABLE</div>
+                            <h5>Semester 5</h5>
+                            <p>Current Published Timetable</p>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/24cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/24cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
+                        </div>
+                        <div class="accordion mb-3" id="accordionCYS24">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS24">📁 Previous Timetables</button>
+                                <div id="collapseCYS24" class="accordion-collapse collapse">
+                                    <div class="accordion-body p-3">
+                                        <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color:var(--text-color); opacity:.7;">PDF not uploaded</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-title">⏳ Upcoming Semesters</div>
+                        <div class="upcoming-grid">
+                            <div class="upcoming-box"><h6>Semester 6</h6><small>Coming Soon</small></div>
+                            <div class="upcoming-box"><h6>Semester 7</h6><small>Coming Soon</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BATCH CYS23 MORNING -->
+                <div class="batch-card" id="batch-cys23-morning" data-batch="CYS23">
+                    <div class="batch-header">
+                        <div>
+                            <h4>🎓 Batch 2023 (CYS23)</h4>
+                            <span class="sub">4th Year - Morning</span>
+                        </div>
+                        <span class="badge-current">Current</span>
+                    </div>
+                    <div class="batch-body">
+                        <div class="batch-stats">
+                            <div><small>Current Semester</small><h6>Semester 7</h6></div>
+                            <div><small>Academic Session</small><h6>27 Jul 2026 - 18-Nov-26</h6></div>
+                            <div><small>Published</small><h6>7</h6></div>
+                        </div>
+                        <div class="latest-box">
+                            <div class="badge-latest">⭐ LATEST TIMETABLE</div>
+                            <h5>Semester 7</h5>
+                            <p>Current Published Timetable</p>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/23cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/23cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
+                        </div>
+                        <div class="accordion mb-3" id="accordionCYS23">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS23">📁 Previous Timetables</button>
+                                <div id="collapseCYS23" class="accordion-collapse collapse">
+                                    <div class="accordion-body p-3">
+                                        <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color:var(--text-color); opacity:.7;">PDF not uploaded</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-title">⏳ Upcoming Semesters</div>
+                        <div class="upcoming-grid">
+                            <div class="upcoming-box"><h6>Semester 8</h6><small>Coming Soon</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= EVENING SHIFT START ================= -->
+                <div class="shift-divider" id="evening-shift">🌙 Evening Shift</div>
+
+                <!-- BATCH CYS26 EVENING -->
+                <div class="batch-card" id="batch-cys26-evening" data-batch="CYS26-Eve">
+                    <div class="batch-header evening-header">
+                        <div>
+                            <h4>🎓 Batch 2026 (CYS26)</h4>
+                            <span class="sub">1st Year - Evening</span>
+                        </div>
+                        <span class="badge-current">Current</span>
+                    </div>
+                    <div class="batch-body">
+                        <div class="batch-stats">
+                            <div><small>Current Semester</small><h6>Semester 1</h6></div>
+                            <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
+                            <div><small>Published</small><h6>1</h6></div>
+                        </div>
+                        <div class="latest-box">
+                            <div class="badge-latest">⭐ LATEST TIMETABLE</div>
+                            <h5>Semester 1 (Evening)</h5>
+                            <p>Current Published Timetable</p>
+                            <a href="https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/WhatsApp%20Image%202026-10-21%20at%203.32.57%20PM.jpeg" target="_blank" class="btn-view">👁 View</a>
+                            <a href="https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/WhatsApp%20Image%202026-10-21%20at%203.32.57%20PM.jpeg" download class="btn-download">↓ Download</a>
+                        </div>
+                        <div class="accordion mb-3" id="accordionCYS26Eve">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS26Eve">📁 Previous Timetables</button>
+                                <div id="collapseCYS26Eve" class="accordion-collapse collapse">
+                                    <div class="accordion-body p-3"><p class="mb-0" style="font-size:.9rem; color:var(--text-color); opacity:.7;">No previous timetables available.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-title">⏳ Upcoming Semesters</div>
+                        <div class="upcoming-grid">
+                            <div class="upcoming-box"><h6>Semester 2</h6><small>Coming Soon</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BATCH CYS25 EVENING -->
+                <div class="batch-card" id="batch-cys25-evening" data-batch="CYS25-Eve">
+                    <div class="batch-header evening-header">
+                        <div>
+                            <h4>🎓 Batch 2025 (CYS25)</h4>
+                            <span class="sub">2nd Year - Evening</span>
+                        </div>
+                        <span class="badge-current">Current</span>
+                    </div>
+                    <div class="batch-body">
+                        <div class="batch-stats">
+                            <div><small>Current Semester</small><h6>Semester 3</h6></div>
+                            <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
+                            <div><small>Published</small><h6>3</h6></div>
+                        </div>
+                        <div class="latest-box">
+                            <div class="badge-latest">⭐ LATEST TIMETABLE</div>
+                            <h5>Semester 3 (Evening)</h5>
+                            <p>Current Published Timetable</p>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cyse-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
+                            <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cyse-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
+                        </div>
+                        <div class="accordion mb-3" id="accordionCYS25Eve">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS25Eve">📁 Previous Timetables</button>
+                                <div id="collapseCYS25Eve" class="accordion-collapse collapse">
+                                    <div class="accordion-body p-3">
+                                        <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color:var(--text-color); opacity:.7;">PDF not uploaded</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-title">⏳ Upcoming Semesters</div>
+                        <div class="upcoming-grid">
+                            <div class="upcoming-box"><h6>Semester 4</h6><small>Coming Soon</small></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEARCH & FILTER -->
+            <div class="search-section" id="timetable-search">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <input type="text" id="searchInput" class="form-control search-input" placeholder="🔍 Search Batch, Study Year..." onkeyup="filterBatches()">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select filter-select" id="batchFilter" onchange="filterBatches()">
+                            <option value="all">All Batches</option>
+                            <option value="CYS26">Batch 2026 (Morning)</option>
+                            <option value="CYS25">Batch 2025 (Morning)</option>
+                            <option value="CYS24">Batch 2024 (Morning)</option>
+                            <option value="CYS23">Batch 2023 (Morning)</option>
+                            <option value="CYS26-Eve">Batch 2026 (Evening)</option>
+                            <option value="CYS25-Eve">Batch 2025 (Evening)</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="note-text">Timetables are updated by the Department Office. Students are advised to regularly check this page for the latest revisions.</p>
+            </div>
+
         </div>
-
-        <div class="col-md-4 text-center">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://mariamkhan00.github.io/quest-zerotrace.github.io/smartday.html" alt="QR Code" class="qr-code" id="qrImage">
-          <p style="font-size: 0.8rem; color: var(--text-color); opacity: 0.6; margin-top: 10px;">Scan with your phone camera</p>
-        </div>
-      </div>
     </div>
-  </div>
-
-  <div class="row">
-    <div class="col-lg-9 mx-auto">
-
-      <div id="batch-container">
-
-        <!-- ================= MORNING SHIFT START ================= -->
-        <div class="shift-divider" id="morning-shift">☀️ Morning Shift</div>
-
-        <!-- BATCH CYS26 MORNING -->
-        <div class="batch-card" id="batch-cys26-morning" data-batch="CYS26">
-          <div class="batch-header">
-            <div>
-              <h4>🎓 Batch 2026 (CYS26)</h4>
-              <span class="sub">1st Year - Morning</span>
-            </div>
-            <span class="badge-current">Current</span>
-          </div>
-          <div class="batch-body">
-            <div class="batch-stats">
-              <div><small>Current Semester</small><h6>Semester 1</h6></div>
-              <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
-              <div><small>Published</small><h6>1</h6></div>
-            </div>
-            <div class="latest-box">
-              <div class="badge-latest">⭐ LATEST TIMETABLE</div>
-              <h5>Semester 1</h5>
-              <p>Current Published Timetable</p>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/26cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/26cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
-            </div>
-            <div class="accordion mb-3" id="accordionCYS26">
-              <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS26">📁 Previous Timetables</button>
-                <div id="collapseCYS26" class="accordion-collapse collapse">
-                  <div class="accordion-body p-3"><p class="mb-0" style="font-size: 0.9rem; color: var(--text-color); opacity: 0.7;">No previous timetables available.</p></div>
-                </div>
-              </div>
-            </div>
-            <div class="upcoming-title">⏳ Upcoming Semesters</div>
-            <div class="upcoming-grid">
-              <div class="upcoming-box"><h6>Semester 2</h6><small>Coming Soon</small></div>
-              <div class="upcoming-box"><h6>Semester 3</h6><small>Coming Soon</small></div>
-              <div class="upcoming-box"><h6>Semester 4</h6><small>Coming Soon</small></div>
-              <div class="upcoming-box"><h6>Semester 5</h6><small>Coming Soon</small></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BATCH CYS25 MORNING -->
-        <div class="batch-card" id="batch-cys25-morning" data-batch="CYS25">
-          <div class="batch-header">
-            <div>
-              <h4>🎓 Batch 2025 (CYS25)</h4>
-              <span class="sub">2nd Year - Morning</span>
-            </div>
-            <span class="badge-current">Current</span>
-          </div>
-          <div class="batch-body">
-            <div class="batch-stats">
-              <div><small>Current Semester</small><h6>Semester 3</h6></div>
-              <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
-              <div><small>Published</small><h6>3</h6></div>
-            </div>
-            <div class="latest-box">
-              <div class="badge-latest">⭐ LATEST TIMETABLE</div>
-              <h5>Semester 3</h5>
-              <p>Current Published Timetable</p>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
-            </div>
-            <div class="accordion mb-3" id="accordionCYS25">
-              <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS25">📁 Previous Timetables</button>
-                <div id="collapseCYS25" class="accordion-collapse collapse">
-                  <div class="accordion-body p-3">
-                    <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color: var(--text-color); opacity: 0.7;">PDF not uploaded</small></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="upcoming-title">⏳ Upcoming Semesters</div>
-            <div class="upcoming-grid">
-              <div class="upcoming-box"><h6>Semester 4</h6><small>Coming Soon</small></div>
-              <div class="upcoming-box"><h6>Semester 5</h6><small>Coming Soon</small></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BATCH CYS24 MORNING -->
-        <div class="batch-card" id="batch-cys24-morning" data-batch="CYS24">
-          <div class="batch-header">
-            <div>
-              <h4>🎓 Batch 2024 (CYS24)</h4>
-              <span class="sub">3rd Year - Morning</span>
-            </div>
-            <span class="badge-current">Current</span>
-          </div>
-          <div class="batch-body">
-            <div class="batch-stats">
-              <div><small>Current Semester</small><h6>Semester 5</h6></div>
-              <div><small>Academic Session</small><h6>27 Jul 2026 - 18-Nov-26</h6></div>
-              <div><small>Published</small><h6>5</h6></div>
-            </div>
-            <div class="latest-box">
-              <div class="badge-latest">⭐ LATEST TIMETABLE</div>
-              <h5>Semester 5</h5>
-              <p>Current Published Timetable</p>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/24cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/24cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
-            </div>
-            <div class="accordion mb-3" id="accordionCYS24">
-              <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS24">📁 Previous Timetables</button>
-                <div id="collapseCYS24" class="accordion-collapse collapse">
-                  <div class="accordion-body p-3">
-                    <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color: var(--text-color); opacity: 0.7;">PDF not uploaded</small></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="upcoming-title">⏳ Upcoming Semesters</div>
-            <div class="upcoming-grid">
-              <div class="upcoming-box"><h6>Semester 6</h6><small>Coming Soon</small></div>
-              <div class="upcoming-box"><h6>Semester 7</h6><small>Coming Soon</small></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BATCH CYS23 MORNING -->
-        <div class="batch-card" id="batch-cys23-morning" data-batch="CYS23">
-          <div class="batch-header">
-            <div>
-              <h4>🎓 Batch 2023 (CYS23)</h4>
-              <span class="sub">4th Year - Morning</span>
-            </div>
-            <span class="badge-current">Current</span>
-          </div>
-          <div class="batch-body">
-            <div class="batch-stats">
-              <div><small>Current Semester</small><h6>Semester 7</h6></div>
-              <div><small>Academic Session</small><h6>27 Jul 2026 - 18-Nov-26</h6></div>
-              <div><small>Published</small><h6>7</h6></div>
-            </div>
-            <div class="latest-box">
-              <div class="badge-latest">⭐ LATEST TIMETABLE</div>
-              <h5>Semester 7</h5>
-              <p>Current Published Timetable</p>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/23cys-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/23cys-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
-            </div>
-            <div class="accordion mb-3" id="accordionCYS23">
-              <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS23">📁 Previous Timetables</button>
-                <div id="collapseCYS23" class="accordion-collapse collapse">
-                  <div class="accordion-body p-3">
-                    <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color: var(--text-color); opacity: 0.7;">PDF not uploaded</small></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="upcoming-title">⏳ Upcoming Semesters</div>
-            <div class="upcoming-grid">
-              <div class="upcoming-box"><h6>Semester 8</h6><small>Coming Soon</small></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= EVENING SHIFT START ================= -->
-        <div class="shift-divider" id="evening-shift">🌙 Evening Shift</div>
-
-        <!-- BATCH CYS26 EVENING -->
-        <div class="batch-card" id="batch-cys26-evening" data-batch="CYS26-Eve">
-          <div class="batch-header evening-header">
-            <div>
-              <h4>🎓 Batch 2026 (CYS26)</h4>
-              <span class="sub">1st Year - Evening</span>
-            </div>
-            <span class="badge-current">Current</span>
-          </div>
-          <div class="batch-body">
-            <div class="batch-stats">
-              <div><small>Current Semester</small><h6>Semester 1</h6></div>
-              <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
-              <div><small>Published</small><h6>1</h6></div>
-            </div>
-            <div class="latest-box">
-              <div class="badge-latest">⭐ LATEST TIMETABLE</div>
-              <h5>Semester 1 (Evening)</h5>
-              <p>Current Published Timetable</p>
-              <!-- NAYA LINK UPDATE KAR DIYA GAYA HAI -->
-              <a href="https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/WhatsApp%20Image%202026-10-21%20at%203.32.57%20PM.jpeg" target="_blank" class="btn-view">👁 View</a>
-              <a href="https://raw.githubusercontent.com/mariamkhan00/quest-zerotrace.github.io/main/WhatsApp%20Image%202026-10-21%20at%203.32.57%20PM.jpeg" download class="btn-download">↓ Download</a>
-            </div>
-            <div class="accordion mb-3" id="accordionCYS26Eve">
-              <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS26Eve">📁 Previous Timetables</button>
-                <div id="collapseCYS26Eve" class="accordion-collapse collapse">
-                  <div class="accordion-body p-3"><p class="mb-0" style="font-size: 0.9rem; color: var(--text-color); opacity: 0.7;">No previous timetables available.</p></div>
-                </div>
-              </div>
-            </div>
-            <div class="upcoming-title">⏳ Upcoming Semesters</div>
-            <div class="upcoming-grid">
-              <div class="upcoming-box"><h6>Semester 2</h6><small>Coming Soon</small></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BATCH CYS25 EVENING -->
-        <div class="batch-card" id="batch-cys25-evening" data-batch="CYS25-Eve">
-          <div class="batch-header evening-header">
-            <div>
-              <h4>🎓 Batch 2025 (CYS25)</h4>
-              <span class="sub">2nd Year - Evening</span>
-            </div>
-            <span class="badge-current">Current</span>
-          </div>
-          <div class="batch-body">
-            <div class="batch-stats">
-              <div><small>Current Semester</small><h6>Semester 3</h6></div>
-              <div><small>Academic Session</small><h6>20 Jul 2026 - 18-Nov-26</h6></div>
-              <div><small>Published</small><h6>3</h6></div>
-            </div>
-            <div class="latest-box">
-              <div class="badge-latest">⭐ LATEST TIMETABLE</div>
-              <h5>Semester 3 (Evening)</h5>
-              <p>Current Published Timetable</p>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cyse-timetable.pdf.jpeg" target="_blank" class="btn-view">👁 View</a>
-              <a href="https://mariamkhan00.github.io/quest-zerotrace.github.io/25cyse-timetable.pdf.jpeg" download class="btn-download">↓ Download</a>
-            </div>
-            <div class="accordion mb-3" id="accordionCYS25Eve">
-              <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCYS25Eve">📁 Previous Timetables</button>
-                <div id="collapseCYS25Eve" class="accordion-collapse collapse">
-                  <div class="accordion-body p-3">
-                    <div class="d-flex justify-content-between border-bottom py-2"><span>Semester 1</span><small style="color: var(--text-color); opacity: 0.7;">PDF not uploaded</small></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="upcoming-title">⏳ Upcoming Semesters</div>
-            <div class="upcoming-grid">
-              <div class="upcoming-box"><h6>Semester 4</h6><small>Coming Soon</small></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- SEARCH & FILTER -->
-      <div class="search-section" id="timetable-search">
-        <div class="row g-3">
-          <div class="col-md-8">
-            <input type="text" id="searchInput" class="form-control search-input" placeholder="🔍 Search Batch, Study Year..." onkeyup="filterBatches()">
-          </div>
-          <div class="col-md-4">
-            <select class="form-select filter-select" id="batchFilter" onchange="filterBatches()">
-              <option value="all">All Batches</option>
-              <option value="CYS26">Batch 2026 (Morning)</option>
-              <option value="CYS25">Batch 2025 (Morning)</option>
-              <option value="CYS24">Batch 2024 (Morning)</option>
-              <option value="CYS23">Batch 2023 (Morning)</option>
-              <option value="CYS26-Eve">Batch 2026 (Evening)</option>
-              <option value="CYS25-Eve">Batch 2025 (Evening)</option>
-            </select>
-          </div>
-        </div>
-        <p class="note-text">Timetables are updated by the Department Office. Students are advised to regularly check this page for the latest revisions.</p>
-      </div>
-
-    </div>
-  </div>
 </div>
 
-<!-- FOOTER — SAME CONTENT AND STYLE AS HOME PAGE -->
+<!-- FOOTER -->
 <footer>
-    <p>
-        © 2026 Cyber Security Department, QUEST.
-        All Rights Reserved.
-    </p>
-    <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">
-        Developed by Mariam Khan
-    </p>
+    <p>© 2026 Cyber Security Department, QUEST. All Rights Reserved.</p>
+    <p class="footer-credit">Developed by Mariam Khan</p>
 </footer>
 
 <button class="back-to-top" id="backToTop" type="button"
-        onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        onclick="window.scrollTo({top:0, behavior:'smooth'})"
         aria-label="Back to top" title="Back to top">
     <i class="fas fa-arrow-up"></i>
 </button>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // === HOME-PAGE SIDEBAR MENU LOGIC ===
+  // THEME (same as department page)
+  function applyTheme(theme) {
+      document.body.classList.toggle('dark-mode', theme === 'dark');
+      const icon = document.getElementById('theme-icon');
+      if(icon) {
+          icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      }
+  }
+
+  function toggleTheme() {
+      const newTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+      applyTheme(newTheme);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+      applyTheme(localStorage.getItem('theme') || 'light');
+  });
+
+  window.addEventListener('storage', function(event) {
+      if(event.key === 'theme') {
+          applyTheme(event.newValue || 'light');
+      }
+  });
+
+  // SIDEBAR
   function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      const toggle = document.getElementById('menuToggle');
-      const isOpen = sidebar.classList.toggle('active');
-      overlay.classList.toggle('active', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      document.getElementById('sidebar').classList.add('active');
+      document.getElementById('sidebarOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
   }
 
   function closeSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      const toggle = document.getElementById('menuToggle');
-      if (sidebar) sidebar.classList.remove('active');
-      if (overlay) overlay.classList.remove('active');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      document.getElementById('sidebar').classList.remove('active');
+      document.getElementById('sidebarOverlay').classList.remove('active');
       document.body.style.overflow = '';
   }
 
   document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') closeSidebar();
+      if(event.key === 'Escape') closeSidebar();
   });
 
-  // === THEME TOGGLE LOGIC ===
-  function toggleTheme() {
-      const body = document.body;
-      const icon = document.getElementById('theme-icon');
-
-      body.classList.toggle('dark-mode');
-
-      if (body.classList.contains('dark-mode')) {
-          localStorage.setItem('theme', 'dark');
-          icon.classList.remove('fa-moon');
-          icon.classList.add('fa-sun');
-      } else {
-          localStorage.setItem('theme', 'light');
-          icon.classList.remove('fa-sun');
-          icon.classList.add('fa-moon');
-      }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-      const savedTheme = localStorage.getItem('theme');
-      const icon = document.getElementById('theme-icon');
-
-      if (savedTheme === 'dark') {
-          document.body.classList.add('dark-mode');
-          if(icon) {
-              icon.classList.remove('fa-moon');
-              icon.classList.add('fa-sun');
-          }
-      }
-  });
-
-  // === BACK TO TOP BUTTON ===
+  // BACK TO TOP
   const backToTopButton = document.getElementById('backToTop');
   window.addEventListener('scroll', () => {
       if (backToTopButton) {
@@ -1229,7 +1776,7 @@ body.dark-mode .submenu a:hover {
       }
   }, { passive: true });
 
-  // === TIMETABLE FUNCTIONS ===
+  // TIMETABLE FUNCTIONS
   function copyLink() {
     navigator.clipboard.writeText(window.location.href);
     alert("Page link copied to clipboard!");
@@ -1239,7 +1786,7 @@ body.dark-mode .submenu a:hover {
     const qrUrl = document.getElementById('qrImage').src;
     const link = document.createElement('a');
     link.href = qrUrl;
-    link.download = 'SmartDay-QR.png'; 
+    link.download = 'SmartDay-QR.png';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1256,18 +1803,9 @@ body.dark-mode .submenu a:hover {
       const matchesSearch = cardText.includes(searchQuery);
       const matchesFilter = (selectedBatch === 'all' || selectedBatch === batchName);
 
-      if (matchesSearch && matchesFilter) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
-      }
+      card.style.display = (matchesSearch && matchesFilter) ? 'block' : 'none';
     });
   }
 </script>
 </body>
 </html>
-
-
-
-
-

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>News & Events - QUEST Cyber Security Department</title>
+<title>Events & Activities | Cyber Security Department - QUEST</title>
 
-<meta name="description" content="Stay updated with the latest news, events, workshops, seminars, and competitions organized by the Department of Cyber Security at QUEST Nawabshah.">
+<meta name="description" content="Stay updated with the latest events, workshops, seminars, and competitions organized by the Department of Cyber Security at QUEST Nawabshah.">
 
 <!-- ============ FAVICON (LARGE SIZE) ============ -->
 <link rel="icon" type="image/png" sizes="512x512" href="Department%20of%20Cyber%20Security%20Seal.png">
@@ -17,15 +17,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="Department%20of%20Cyber%20Security%20Seal.png">
 <link rel="shortcut icon" href="Department%20of%20Cyber%20Security%20Seal.png">
 
+<!-- ============ LIBRARIES ============ -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   1. SHARED THEME COLORS
-===================================== */
-
+/* ==============================
+   THEME VARIABLES (identical to department page)
+================================ */
 :root {
     --primary: #0B72B9;
     --primary-dark: #084e80;
@@ -34,9 +33,8 @@
     --body-bg: #f4f7fb;
     --text-color: #333333;
     --card-bg: #ffffff;
-    --card-border: rgba(0,0,0,0.08);
+    --card-border: rgba(0,0,0,.08);
     --footer-bg: #0A1929;
-    --footer-text: #ffffff;
     --muted: #778394;
 }
 
@@ -46,36 +44,26 @@ body.dark-mode {
     --body-bg: #0b1220;
     --text-color: #e2e8f0;
     --card-bg: #172338;
-    --card-border: rgba(255,255,255,0.1);
+    --card-border: rgba(255,255,255,.1);
     --footer-bg: #020617;
-    --footer-text: #e2e8f0;
     --muted: #a6b4c7;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
     background: var(--body-bg);
     color: var(--text-color);
-    transition: background-color 0.3s, color 0.3s;
+    transition: background .3s, color .3s;
 }
 
-a {
-    transition: .25s;
-}
+a { transition: .25s; }
 
-/* =====================================
-   TOP BLUE STRIP (same as department)
-===================================== */
+/* TOP BLUE STRIP (same as department) */
 .top-strip {
     min-height: 34px;
     padding: 0 6.2%;
@@ -97,9 +85,7 @@ a {
 .top-strip a:hover { color: #bfeaff; }
 .apply-top { background: #F39A12; padding: 9px 18px; font-weight: 700; }
 
-/* =====================================
-   MAIN NAVIGATION (same as department)
-===================================== */
+/* MAIN NAVIGATION (same as department) */
 .top-header {
     min-height: 86px;
     padding: 12px 6.2%;
@@ -150,9 +136,7 @@ a {
 .theme-toggle-btn:hover, .menu-toggle:hover { background: var(--primary); color: white; }
 .menu-toggle { display: none; }
 
-/* =====================================
-   SIDEBAR (same as department)
-===================================== */
+/* SIDEBAR (same as department) */
 .sidebar {
     position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
     background: var(--nav-bg); z-index: 3000; padding: 22px 18px; overflow-y: auto;
@@ -177,519 +161,107 @@ a {
 .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 2500; display: none; }
 .sidebar-overlay.active { display: block; }
 
-/* =====================================
-   4. PAGE BANNER
-===================================== */
-.news-banner {
-    background:
-        linear-gradient(rgba(10,25,41,0.82), rgba(10,25,41,0.82)),
-        url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg')
-        center/cover no-repeat;
-    padding: 65px 20px;
-    text-align: center;
-    color: white;
+/* ==============================
+   HERO
+================================ */
+.page-hero {
+    position: relative; overflow: hidden; min-height: 360px; display: flex; align-items: center;
+    padding: 65px 6.2%;
+    background: linear-gradient(110deg,rgba(4,23,48,.95),rgba(7,70,125,.82)),
+                url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg') center/cover no-repeat;
 }
-.news-banner-label {
-    display: inline-block;
-    border: 1px solid rgba(255,255,255,0.5);
-    padding: 7px 18px;
-    border-radius: 30px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+.page-hero:before {
+    content: ""; position: absolute; width: 400px; height: 400px; right: 5%; top: -100px;
+    border: 1px solid rgba(255,255,255,.12); border-radius: 50%;
+    box-shadow: 0 0 0 40px rgba(255,255,255,.025), 0 0 0 80px rgba(255,255,255,.02);
 }
-.news-banner h1 {
-    font-size: clamp(30px, 5vw, 45px);
-    font-weight: 750;
-    margin-bottom: 15px;
+.page-hero-content { position: relative; z-index: 2; max-width: 780px; color: white; }
+.breadcrumb-custom {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 13px; margin-bottom: 25px; color: rgba(255,255,255,.75);
 }
-.news-banner p {
-    max-width: 700px;
-    margin: auto;
-    font-size: 16px;
-    line-height: 1.8;
-    opacity: 0.9;
+.breadcrumb-custom a { color: white; text-decoration: none; }
+.breadcrumb-custom a:hover { color: #5ddcff; }
+.hero-label {
+    display: inline-block; padding: 8px 15px; border-radius: 30px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    font-size: 11px; letter-spacing: 2px; font-weight: 700; margin-bottom: 18px;
+}
+.page-hero h1 { font-size: clamp(34px,5vw,55px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; color: white; }
+.page-hero p { font-size: 17px; line-height: 1.8; color: rgba(255,255,255,.86); max-width: 670px; margin: 0; }
+.hero-divider { width: 75px; height: 4px; border-radius: 5px; background: #36b9ed; margin-top: 24px; }
+
+/* ==============================
+   EVENTS SECTION (New Look)
+================================ */
+.section { padding: 60px 0; }
+.section-label {
+    color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; text-align: center; display: block; margin-bottom: 12px;
+}
+.section-title {
+    color: var(--text-color); font-size: clamp(25px,3vw,34px); font-weight: 800;
+    text-align: center; margin-bottom: 14px;
+}
+.section-subtitle {
+    text-align: center; color: var(--muted); margin: 0 auto 42px; max-width: 680px; line-height: 1.8;
 }
 
-/* =====================================
-   5. NEWS CONTENT
-===================================== */
-.news-container {
-    max-width: 1150px;
-    margin: 45px auto;
-    padding: 0 15px;
-}
-.event-section {
-    display: none;
-    animation: fadeIn 0.4s ease;
-}
-.event-section.active {
-    display: block;
-}
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.article-header {
-    background: var(--card-bg);
-    padding: 38px 20px;
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    margin-bottom: 25px;
-    text-align: center;
-}
-.article-title {
-    color: var(--primary);
-    font-size: clamp(24px, 4vw, 36px);
-    font-weight: 750;
-    margin-bottom: 12px;
-}
-.article-date {
-    color: #888;
-    font-size: 14px;
-    margin: 0;
-}
-.article-content {
-    background: var(--card-bg);
-    padding: 35px;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    border: 1px solid var(--card-border);
-}
-.article-content p {
-    font-size: 16px;
-    line-height: 1.9;
-    color: var(--text-color);
-    margin-bottom: 20px;
-    text-align: justify;
-}
-.article-content h5 {
-    color: var(--text-color);
-    font-weight: 700;
-}
-
-/* =====================================
-   6. EXISTING EVENT GALLERY
-===================================== */
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 15px;
-    margin-bottom: 30px;
-}
-.gallery-img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-    border-radius: 9px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    transition: 0.3s;
-    cursor: pointer;
-}
-.gallery-img:hover {
-    transform: scale(1.025);
-    box-shadow: 0 8px 20px rgba(11,114,185,0.2);
-}
-.article-img {
-    width: 100%;
-    max-height: 480px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    cursor: pointer;
-}
-
-/* =====================================
-   7. NEW ALL NEWS & GALLERY DESIGN
-===================================== */
-.all-news-section {
-    width: 100%;
-}
-.gallery-intro {
-    text-align: center;
-    margin-bottom: 35px;
-}
-.gallery-intro .small-label {
-    display: inline-block;
-    color: var(--primary);
-    background: rgba(11,114,185,0.10);
-    padding: 8px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 12px;
-}
-.gallery-intro h2 {
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 800;
-    color: var(--text-color);
-    margin-bottom: 10px;
-}
-.gallery-intro p {
-    color: #888;
-    max-width: 650px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-/* FEATURED EVENT */
-.featured-event {
-    position: relative;
-    min-height: 390px;
-    overflow: hidden;
-    border-radius: 18px;
-    margin-bottom: 45px;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
-    background: #071b30;
-}
-.featured-event img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    inset: 0;
-    object-fit: cover;
-    transition: transform 0.7s ease;
-    cursor: pointer;
-}
-.featured-event:hover img {
-    transform: scale(1.06);
-}
-.featured-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(4,15,29,0.96) 0%,
-        rgba(4,15,29,0.76) 48%,
-        rgba(4,15,29,0.12) 100%
-    );
-    display: flex;
-    align-items: center;
-    padding: 45px;
-    pointer-events: none;
-}
-.featured-content {
-    max-width: 530px;
-    color: white;
-    position: relative;
-    z-index: 2;
-}
-.featured-label {
-    display: inline-block;
-    background: #0B72B9;
-    padding: 8px 15px;
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
-}
-.featured-content h2 {
-    font-size: clamp(28px, 4vw, 43px);
-    font-weight: 850;
-    line-height: 1.2;
-    margin-bottom: 15px;
-}
-.featured-content p {
-    color: rgba(255,255,255,0.85);
-    font-size: 15px;
-    line-height: 1.8;
-    margin-bottom: 20px;
-}
-.featured-btn {
-    display: inline-block;
-    background: white;
-    color: #0B72B9;
-    padding: 12px 21px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-weight: 750;
-    transition: 0.3s;
-    pointer-events: auto;
-}
-.featured-btn:hover {
-    background: #0B72B9;
-    color: white;
-    transform: translateY(-3px);
-}
-
-/* EVENT CARDS */
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-.section-heading h3 {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--text-color);
-    margin: 0;
-}
-.section-heading span {
-    color: #888;
-    font-size: 13px;
-}
-.event-card-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 50px;
-}
+/* New Event Card */
 .event-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 13px;
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--text-color);
-    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; flex-direction: row; background: var(--card-bg); border-radius: 16px;
+    border: 1px solid var(--card-border); overflow: hidden; margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.045); transition: transform .3s ease, box-shadow .3s ease;
 }
-.event-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 14px 30px rgba(11,114,185,0.15);
-    color: var(--text-color);
-}
-.event-card-image {
-    height: 170px;
-    position: relative;
-    overflow: hidden;
-    background: #dce7f0;
-}
-.event-card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
-}
-.event-card:hover .event-card-image img {
-    transform: scale(1.09);
-}
-.event-card-content {
-    padding: 18px;
-}
-.event-card-tag {
-    display: inline-block;
-    color: var(--primary);
-    background: rgba(11,114,185,0.10);
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 800;
-    margin-bottom: 11px;
-}
-.event-card-content h4 {
-    font-size: 16px;
-    line-height: 1.45;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
-.event-card-content p {
-    font-size: 12px;
-    color: #888;
-    margin: 0;
-}
-.event-card-content .read-more {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--primary);
-    font-size: 13px;
-    font-weight: 750;
-}
+.event-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(11,114,185,.12); }
 
-/* ALL PHOTOS */
-.all-gallery-wrapper {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 28px;
-    margin-top: 15px;
+.event-date {
+    flex: 0 0 140px; background: linear-gradient(135deg, #0B72B9, #19b9e8);
+    color: white; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
 }
-.all-gallery-heading {
-    margin-bottom: 25px;
-}
-.all-gallery-heading h3 {
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 7px;
-    color: var(--text-color);
-}
-.all-gallery-heading p {
-    color: #888;
-    margin: 0;
-    font-size: 14px;
-}
-.all-gallery-grid {
-    columns: 4 200px;
-    column-gap: 15px;
-}
-.all-gallery-item {
-    position: relative;
-    display: block;
-    width: 100%;
-    margin-bottom: 15px;
-    overflow: hidden;
-    border-radius: 11px;
-    break-inside: avoid;
-    background: #dce7f0;
-    cursor: pointer;
-}
-.all-gallery-item img {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 150px;
-    max-height: 320px;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-.all-gallery-item:hover img {
-    transform: scale(1.08);
-}
-.all-gallery-item::after {
-    content: "\f00e";
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    position: absolute;
-    inset: 0;
-    background: rgba(4,20,38,0.55);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-.all-gallery-item:hover::after {
-    opacity: 1;
-}
-.gallery-bottom-note {
-    text-align: center;
-    color: #888;
-    font-size: 13px;
-    margin-top: 20px;
-}
+.event-date .month { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.event-date .day { font-size: 38px; font-weight: 900; line-height: 1; margin: 5px 0; }
+.event-date .year { font-size: 14px; opacity: .8; }
 
-/* =====================================
-   8. EVENT DETAILS / BADGES
-===================================== */
+.event-image { flex: 0 0 240px; background: #e2e8f0; }
+.event-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.event-content { flex: 1; padding: 30px; display: flex; flex-direction: column; justify-content: center; }
 .event-tag {
-    display: inline-block;
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-    padding: 7px 13px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    margin: 5px 3px;
+    display: inline-block; background: rgba(11,114,185,.12); color: var(--primary);
+    padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; align-self: flex-start;
 }
-.event-divider {
-    border: none;
-    border-top: 1px solid var(--card-border);
-    margin: 28px 0;
-}
+.event-title { font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 12px; line-height: 1.3; }
+.event-desc { color: var(--text-color); opacity: .85; font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
 
-/* =====================================
-   9. BUTTONS
-===================================== */
-.btn-primary {
-    background: var(--primary) !important;
-    border-color: var(--primary) !important;
-}
-.btn-primary:hover {
-    background: #084e80 !important;
-    border-color: #084e80 !important;
-}
-.back-home-btn {
-    display: inline-block;
-    padding: 11px 20px;
-    border-radius: 7px;
-    background: var(--primary);
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s;
-}
-.back-home-btn:hover {
-    background: #084e80;
-    color: white;
-    transform: translateY(-2px);
-}
+.event-meta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--card-border); }
+.event-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.event-meta-item i { color: var(--primary); font-size: 15px; }
 
-/* =====================================
-   10. IMAGE LIGHTBOX
-===================================== */
-.lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.92);
-    z-index: 5000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
+.event-cta {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--primary);
+    color: white; text-decoration: none; padding: 10px 20px; border-radius: 8px;
+    font-weight: 700; font-size: 14px; margin-top: 20px; align-self: flex-start; transition: .25s;
 }
-.lightbox.active {
-    display: flex;
-}
-.lightbox img {
-    max-width: 95%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 8px;
-}
-.lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
-}
+.event-cta:hover { background: var(--primary-dark); color: white; transform: translateX(3px); }
 
-/* =====================================
-   11. FOOTER
-===================================== */
-footer {
-    background: var(--footer-bg);
-    color: var(--footer-text);
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 50px;
-}
-footer p {
-    margin: 5px;
-}
+/* FOOTER (same as department) */
+footer { background: var(--footer-bg); color: white; text-align: center; padding: 35px 15px; margin-top: 50px; }
+.footer-brand { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+.footer-credit { font-size: 13px; color: #aab5c5; margin-top: 12px; }
 
-/* =====================================
-   12. DARK MODE FIXES
-===================================== */
-body.dark-mode .article-content,
-body.dark-mode .article-header {
-    background: var(--card-bg);
-}
-body.dark-mode .submenu a:hover,
-body.dark-mode .submenu a.active {
-    background: rgba(255,255,255,0.1);
-}
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.page-hero-content { animation: fadeUp .8s ease both; }
 
-/* =====================================
-   13. MOBILE RESPONSIVE
-===================================== */
+/* RESPONSIVE */
 @media(max-width:1200px) {
     .top-header { padding-left: 2.5%; padding-right: 2.5%; gap: 12px; }
     .main-nav { gap: 9px; }
     .main-nav a { font-size: 12px; }
     .brand-name { font-size: 16px; }
-}
-@media(max-width:1000px) {
-    .event-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media(max-width:900px) {
     .top-strip { padding: 7px 16px; }
@@ -697,6 +269,11 @@ body.dark-mode .submenu a.active {
     .top-header { min-height: 76px; padding: 10px 16px; }
     .menu-toggle { display: flex; align-items: center; justify-content: center; }
     .main-nav { display: none; }
+    .page-hero { min-height: 320px; padding: 50px 6%; }
+    .event-card { flex-direction: column; }
+    .event-date { flex-direction: row; gap: 15px; padding: 15px; flex: 0 0 auto; }
+    .event-date .day { font-size: 28px; margin: 0; }
+    .event-image { flex: 0 0 200px; width: 100%; }
 }
 @media(max-width:768px) {
     .top-strip { font-size: 11px; }
@@ -706,41 +283,21 @@ body.dark-mode .submenu a.active {
     .header-left { gap: 9px; }
     .nav-actions { gap: 7px; }
     .theme-toggle-btn, .menu-toggle { width: 38px; height: 38px; }
-    .news-banner { padding: 48px 15px; }
-    .news-container { margin: 25px auto; }
-    .article-content { padding: 20px; }
-    .article-content p { font-size: 15px; text-align: left; }
-    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .gallery-img { height: 150px; }
-    .featured-event { min-height: 350px; }
-    .featured-overlay { padding: 25px; background: linear-gradient(90deg, rgba(4,15,29,0.93), rgba(4,15,29,0.58)); }
-    .featured-content p { font-size: 14px; }
-    .all-gallery-wrapper { padding: 17px; }
-    .all-gallery-grid { columns: 2 140px; column-gap: 10px; }
-    .all-gallery-item { margin-bottom: 10px; }
+    .page-hero { min-height: 330px; padding: 45px 22px; }
+    .page-hero h1 { font-size: 34px; }
+    .page-hero p { font-size: 14px; }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 26px; }
+    .event-content { padding: 20px; }
 }
-@media(max-width:500px) {
-    .event-card-grid { grid-template-columns: 1fr; }
-    .event-card-image { height: 200px; }
-    .section-heading { align-items: flex-start; flex-direction: column; }
-    .featured-event { min-height: 380px; }
-    .featured-overlay { padding: 20px; }
-    .all-gallery-grid { columns: 2 120px; }
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-@media(max-width:400px) {
-    .gallery-grid { grid-template-columns: 1fr; }
-    .gallery-img { height: 210px; }
-}
-
 </style>
 </head>
-
 <body>
 
-<!-- ==============================
-     HEADER WITH UNIVERSITY LOGO
-================================ -->
-
+<!-- TOP STRIP -->
 <div class="top-strip">
     <div class="top-strip-left">
         <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
@@ -752,13 +309,13 @@ body.dark-mode .submenu a.active {
     </div>
 </div>
 
+<!-- HEADER -->
 <header class="top-header">
     <div class="header-left">
-        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu">
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation">
             <i class="fas fa-bars"></i>
         </button>
-        <img src="Department%20of%20Cyber%20Security%20Seal.png"
-             alt="QUEST Department of Cyber Security Seal" class="university-logo">
+        <img src="Department%20of%20Cyber%20Security%20Seal.png" alt="Department of Cyber Security Logo" class="university-logo">
         <div>
             <div class="brand-name">Cyber Security Department</div>
             <div class="brand-subtitle">QUEST Nawabshah</div>
@@ -785,1234 +342,266 @@ body.dark-mode .submenu a.active {
         </div>
         <a href="people.html">People</a>
         <a href="research.html">Research</a>
-        <a href="events.html">Events</a>
-        <a href="#contact">Contact</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="index.html#contact">Contact</a>
     </nav>
 
     <div class="nav-actions">
-        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Change theme">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Toggle theme">
             <i class="fas fa-moon" id="theme-icon"></i>
         </button>
     </div>
 </header>
 
-<!-- ==============================
-     LEFT SIDEBAR MENU
-================================ -->
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-<div class="sidebar-overlay"
-     id="sidebarOverlay"
-     onclick="closeSidebar()">
-</div>
-
-<aside class="sidebar" id="sidebar">
-
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sidebar-header">
         <div class="sidebar-heading">
-            <i class="fas fa-shield-halved me-2"></i>
-            Navigation
+            <i class="fas fa-shield-halved me-2"></i> Navigation
         </div>
-        <button class="sidebar-close" onclick="closeSidebar()">
+        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
             <i class="fas fa-times"></i>
         </button>
     </div>
 
-    <!-- HOME -->
     <a href="index.html" class="sidebar-link" onclick="closeSidebar()">
         <i class="fas fa-home"></i> Home
     </a>
 
-    <!-- ABOUT DROPDOWN -->
-    <a class="sidebar-link dropdown-toggle" data-bs-toggle="collapse" href="#aboutMenu">
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#aboutMenu" role="button">
         <i class="fas fa-university"></i> About
     </a>
     <div class="collapse submenu" id="aboutMenu">
-        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman</a>
-        <a href="department.html"><i class="fas fa-building me-2"></i> Department</a>
+        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman &amp; Dean</a>
+        <a href="department.html"><i class="fas fa-shield-halved me-2"></i> Department</a>
         <a href="labs.html"><i class="fas fa-microscope me-2"></i> Laboratories</a>
     </div>
 
-    <!-- PROGRAMS DROPDOWN -->
-    <a class="sidebar-link dropdown-toggle" data-bs-toggle="collapse" href="#programMenu">
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#programMenu" role="button">
         <i class="fas fa-graduation-cap"></i> Programs
     </a>
     <div class="collapse submenu" id="programMenu">
-        <a href="programs.html">🎓 Undergraduate (BS)</a>
-        <a href="curriculum.html">📚 Curriculum</a>
-        <a href="timetable.html">🗓️ Timetable</a>
+        <a href="programs.html"><i class="fas fa-book me-2"></i> Undergraduate (BS)</a>
+        <a href="curriculum.html"><i class="fas fa-list me-2"></i> Curriculum</a>
+        <a href="timetable.html"><i class="fas fa-calendar me-2"></i> Timetable</a>
     </div>
 
-    <!-- PEOPLE -->
     <a href="people.html" class="sidebar-link" onclick="closeSidebar()">
         <i class="fas fa-users"></i> People
     </a>
-
-    <!-- RESEARCH -->
     <a href="research.html" class="sidebar-link" onclick="closeSidebar()">
         <i class="fas fa-flask"></i> Research
     </a>
-
-    <!-- EVENTS DROPDOWN -->
-    <a class="sidebar-link dropdown-toggle active" data-bs-toggle="collapse" href="#eventsMenu" role="button" aria-expanded="true">
+    <a href="events.html" class="sidebar-link active" onclick="closeSidebar()">
         <i class="fas fa-calendar-alt"></i> Events
     </a>
-    <div class="collapse submenu show" id="eventsMenu">
-        <a href="news.html?id=4" id="eventLink4"><i class="fas fa-flag me-2"></i> HECK READY 2026</a>
-        <a href="news.html?id=1" id="eventLink1"><i class="fas fa-bullhorn me-2"></i> Awareness Session</a>
-        <a href="news.html?id=2" id="eventLink2"><i class="fas fa-users me-2"></i> Batch Orientation</a>
-        <a href="news.html?id=3" id="eventLink3"><i class="fas fa-robot me-2"></i> Agentic AI Session</a>
-        <a href="news.html" id="allEventsLink"><i class="fas fa-newspaper me-2"></i> All News & Events</a>
-    </div>
-
-    <!-- CONTACT -->
     <a href="index.html#contact" class="sidebar-link" onclick="closeSidebar()">
         <i class="fas fa-envelope"></i> Contact
     </a>
-
 </aside>
 
-<!-- =====================================
-     PAGE BANNER
-===================================== -->
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <div class="breadcrumb-custom">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Events</span>
+        </div>
 
-<section class="news-banner">
-    <div class="container">
-        <span class="news-banner-label">
-            QUEST NAWABSHAH
+        <span class="hero-label">
+            <i class="fas fa-calendar-check me-2"></i> QUEST NAWABSHAH
         </span>
-        <h1>
-            News & Events
-        </h1>
+
+        <h1>Events &<br>Activities</h1>
+
         <p>
-            Explore the latest activities, academic events,
-            competitions, workshops and achievements of the
-            Cyber Security Department at QUEST Nawabshah.
+            Discover the latest workshops, seminars, competitions, and academic 
+            activities organized by the Department of Cyber Security.
         </p>
+
+        <div class="hero-divider"></div>
     </div>
 </section>
 
-<!-- =====================================
-     NEWS CONTENT
-===================================== -->
+<!-- EVENTS SECTION -->
+<section class="section">
+    <div class="container">
+        <span class="section-label">Stay Connected</span>
+        <h2 class="section-title">Upcoming & Recent Events</h2>
+        <p class="section-subtitle">
+            Join us in our mission to build a safer digital future through knowledge sharing and hands-on experiences.
+        </p>
 
-<main class="news-container">
-
-    <!-- =====================================
-         ALL NEWS & GALLERY HOME SECTION
-    ====================================== -->
-
-    <div id="allNews" class="event-section all-news-section">
-
-        <div class="gallery-intro">
-            <span class="small-label">
-                <i class="fas fa-newspaper me-2"></i>
-                DEPARTMENT UPDATES
-            </span>
-            <h2>All News & Events</h2>
-            <p>
-                Discover the activities, learning experiences,
-                competitions and memorable moments of the
-                QUEST Cyber Security Department.
-            </p>
-        </div>
-
-        <!-- FEATURED EVENT -->
-        <a href="news.html?id=4" class="featured-event d-block text-decoration-none">
-            <img src="https://i.ibb.co/7dbM3CHr/IMG-20261022-WA003
-                alt="HECK READY 2026 Featured Event">
-
-            <div class="featured-overlay">
-
-                <div class="featured-content">
-
-                    <span class="featured-label">
-                        <i class="fas fa-star me-1"></i>
-                        FEATURED EVENT
-                    </span>
-
-                    <h2>
-                        HECK READY 2026
-                        <br>
-                        MINI CTF
-                    </h2>
-
-                    <p>
-                        A cybersecurity competition bringing
-                        students together to test their skills
-                        in ethical hacking, problem-solving
-                        and practical security challenges.
-                    </p>
-
-                    <span class="featured-btn">
-                        Explore Event
-                        <i class="fas fa-arrow-right ms-2"></i>
-                    </span>
-
-                </div>
-
+        <!-- NEW EVENT: CONVOCATION 2026 -->
+        <div class="event-card">
+            <div class="event-date">
+                <div class="month">Nov</div>
+                <div class="day">22</div>
+                <div class="year">2026</div>
             </div>
-
-        </a>
-
-
-        <!-- RECENT EVENTS -->
-
-        <div class="section-heading">
-
-            <h3>
-                <i class="fas fa-calendar-check me-2"
-                   style="color:var(--primary);"></i>
-                Department Events
-            </h3>
-
-            <span>Explore our latest activities</span>
-
-        </div>
-
-
-        <div class="event-card-grid">
-
-
-            <!-- CARD 1 -->
-
-            <a href="news.html?id=1" class="event-card">
-
-                <div class="event-card-image">
-
-                    <img
-                        src="https://i.ibb.co/BK2Yhw81/IMG-20261019-WA0043.jpg"
-                        alt="CYSE 26 Awareness Session">
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-card-tag">
-                        AWARENESS SESSION
-                    </span>
-
-                    <h4>
-                        CYSE 26 Batch Awareness Session
-                    </h4>
-
-                    <p>
-                        <i class="far fa-calendar-alt me-1"></i>
-                        October 19, 2026
-                    </p>
-
-                    <span class="read-more">
-                        View Details
-                        <i class="fas fa-arrow-right ms-1"></i>
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- CARD 2 -->
-
-            <a href="news.html?id=2" class="event-card">
-
-                <div class="event-card-image">
-
-                    <img
-                        src="https://i.ibb.co/0V2HRXKc/IMG-20261019-WA0044.jpg"
-                        alt="CYSE 26 Batch Orientation">
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-card-tag">
-                        ORIENTATION
-                    </span>
-
-                    <h4>
-                        CYSE 26 Batch Orientation
-                    </h4>
-
-                    <p>
-                        <i class="far fa-calendar-alt me-1"></i>
-                        October 18, 2026
-                    </p>
-
-                    <span class="read-more">
-                        View Details
-                        <i class="fas fa-arrow-right ms-1"></i>
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- CARD 3 -->
-
-            <a href="news.html?id=3" class="event-card">
-
-                <div class="event-card-image">
-
-                    <img
-                        src="https://i.ibb.co/B2tzdjFD/IMG-20261019-WA0041.jpg"
-                        alt="Agentic AI Cybersecurity Session">
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-card-tag">
-                        TECHNICAL SEMINAR
-                    </span>
-
-                    <h4>
-                        Agentic AI Session for Cybersecurity
-                    </h4>
-
-                    <p>
-                        <i class="far fa-calendar-alt me-1"></i>
-                        October 17, 2026
-                    </p>
-
-                    <span class="read-more">
-                        View Details
-                        <i class="fas fa-arrow-right ms-1"></i>
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- CARD 4 -->
-
-            <a href="news.html?id=4" class="event-card">
-
-                <div class="event-card-image">
-
-                    <img
-                        src="https://i.ibb.co/7dbM3CHr/IMG-20261022-WA0032.jpg"
-                        alt="HECK READY 2026 Mini CTF">
-
-                </div>
-
-                <div class="event-card-content">
-
-                    <span class="event-card-tag">
-                        CYBERSECURITY COMPETITION
-                    </span>
-
-                    <h4>
-                        HECK READY 2026 - Mini CTF
-                    </h4>
-
-                    <p>
-                        <i class="far fa-calendar-alt me-1"></i>
-                        October 21, 2026
-                    </p>
-
-                    <span class="read-more">
-                        View Details
-                        <i class="fas fa-arrow-right ms-1"></i>
-                    </span>
-
-                </div>
-
-            </a>
-
-        </div>
-
-
-        <!-- ALL EVENT PHOTOS -->
-
-        <div class="all-gallery-wrapper">
-
-            <div class="all-gallery-heading">
-
-                <h3>
-                    <i class="fas fa-images me-2"
-                       style="color:var(--primary);"></i>
-                    Moments & Memories
-                </h3>
-
-                <p>
-                    A visual collection of events, activities
-                    and memorable moments from our department.
+            <div class="event-image">
+                <img src="https://raw.githubusercontent.com/mariamkhan00/cybersecurity-departmentportal/main/WhatsApp%20Image%202026-11-22%20at%202.48.34%20PM.jpeg" alt="Second Convocation 2026">
+            </div>
+            <div class="event-content">
+                <span class="event-tag">Ceremony / Special Event</span>
+                <h3 class="event-title">Second Convocation 2026</h3>
+                <p class="event-desc">
+                    The Department of Cyber Security proudly celebrated the academic achievements of its graduating students at the Second Convocation 2026. The event was graced by distinguished guests, faculty members, and proud families who gathered to honor the hard work, dedication, and success of our future cybersecurity professionals.
                 </p>
-
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i> QUEST Main Auditorium</div>
+                    <div class="event-meta-item"><i class="fas fa-clock"></i> 10:00 AM - 2:00 PM</div>
+                </div>
+                <a href="https://raw.githubusercontent.com/mariamkhan00/cybersecurity-departmentportal/main/WhatsApp%20Image%202026-11-22%20at%202.48.34%20PM.jpeg" target="_blank" class="event-cta">
+                    View Event Details <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
+        </div>
 
-
-            <div class="all-gallery-grid">
-
-
-                <!-- AWARENESS SESSION PHOTOS -->
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/BK2Yhw81/IMG-20261019-WA0043.jpg"
-                         class="gallery-img"
-                         alt="Awareness Session Photo 1">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/nsCr1zBg/IMG-20261019-WA0050.jpg"
-                         class="gallery-img"
-                         alt="Awareness Session Photo 2">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/xSLPq0Ks/IMG-20261019-WA0048.jpg"
-                         class="gallery-img"
-                         alt="Awareness Session Photo 3">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/zw9q1gL/IMG-20261019-WA0049.jpg"
-                         class="gallery-img"
-                         alt="Awareness Session Photo 4">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/bMzgBMvy/IMG-20261019-WA0047.jpg"
-                         class="gallery-img"
-                         alt="Awareness Session Photo 5">
-                </div>
-
-
-                <!-- ORIENTATION PHOTOS -->
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/0V2HRXKc/IMG-20261019-WA0044.jpg"
-                         class="gallery-img"
-                         alt="Batch Orientation Photo 1">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/XZ6HdNhg/IMG-20261019-WA0045.jpg"
-                         class="gallery-img"
-                         alt="Batch Orientation Photo 2">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/35njvnX2/IMG-20261019-WA0042.jpg"
-                         class="gallery-img"
-                         alt="Batch Orientation Photo 3">
-                </div>
-
-
-                <!-- AGENTIC AI PHOTO -->
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/B2tzdjFD/IMG-20261019-WA0041.jpg"
-                         class="gallery-img"
-                         alt="Agentic AI Session">
-                </div>
-
-
-                <!-- HECK READY 2026 PHOTOS -->
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/7dbM3CHr/IMG-20261022-WA0032.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Main Event">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/mVshJLzk/IMG-20261022-WA0033.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 1">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/60crY3kb/IMG-20261022-WA0034.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 2">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/4nyc1C8z/IMG-20261022-WA0035.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 3">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/xK61KbPj/IMG-20261022-WA0036.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 4">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/LXZMX0Fk/IMG-20261022-WA0025.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 5">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/mVDmvY9t/IMG-20261022-WA0026.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 6">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/zWP9FGMh/IMG-20261022-WA0027.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 7">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/BVzYMdc0/IMG-20261022-WA0028.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 8">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/S4c3ckDp/IMG-20261022-WA0029.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 9">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/B52m6v6B/IMG-20261022-WA0016.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 10">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/XkGSzsgB/IMG-20261022-WA0030.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 11">
-                </div>
-
-                <div class="all-gallery-item">
-                    <img src="https://i.ibb.co/FkyFpscr/IMG-20261022-WA0031.jpg"
-                         class="gallery-img"
-                         alt="HECK READY Gallery Photo 12">
-                </div>
-
+        <!-- OLD EVENT 1: HECK READY 2026 -->
+        <div class="event-card">
+            <div class="event-date">
+                <div class="month">Oct</div>
+                <div class="day">21</div>
+                <div class="year">2026</div>
             </div>
+            <div class="event-image">
+                <img src="https://i.ibb.co/7dbM3CHr/IMG-20261022-WA0032.jpg" alt="HECK READY 2026 Mini CTF">
+            </div>
+            <div class="event-content">
+                <span class="event-tag">Competition / CTF</span>
+                <h3 class="event-title">HECK READY 2026 – Mini CTF</h3>
+                <p class="event-desc">
+                    An intensive, hands-on Capture The Flag competition to bridge the gap between theory and real-world cyber defense. Students tested their skills in cryptography, web exploitation, forensics, and more.
+                </p>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i> Cyber Security Lab</div>
+                    <div class="event-meta-item"><i class="fas fa-clock"></i> 9:00 AM - 5:00 PM</div>
+                </div>
+                <a href="news.html?id=4" class="event-cta">
+                    Read Full Story <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
+        <!-- OLD EVENT 2: CYSE 26 AWARENESS SESSION -->
+        <div class="event-card">
+            <div class="event-date">
+                <div class="month">Oct</div>
+                <div class="day">19</div>
+                <div class="year">2026</div>
+            </div>
+            <div class="event-image">
+                <img src="https://i.ibb.co/BK2Yhw81/IMG-20261019-WA0043.jpg" alt="CYSE 26 Batch Awareness Session">
+            </div>
+            <div class="event-content">
+                <span class="event-tag">Awareness Session</span>
+                <h3 class="event-title">CYSE 26 Batch Awareness Session</h3>
+                <p class="event-desc">
+                    The Cyber Security Department successfully organized an Awareness Session for the newly inducted CYSE 26 batch, focusing on academic guidelines, career paths, and the importance of cybersecurity in the modern world.
+                </p>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i> Seminar Hall, QUEST</div>
+                    <div class="event-meta-item"><i class="fas fa-clock"></i> 11:00 AM - 1:00 PM</div>
+                </div>
+                <a href="news.html?id=1" class="event-cta">
+                    Read More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
-            <p class="gallery-bottom-note">
-                <i class="fas fa-camera me-1"></i>
-                Capturing learning, teamwork and achievements
-                at QUEST Cyber Security Department.
-            </p>
+        <!-- OLD EVENT 3: CYSE 26 ORIENTATION -->
+        <div class="event-card">
+            <div class="event-date">
+                <div class="month">Oct</div>
+                <div class="day">18</div>
+                <div class="year">2026</div>
+            </div>
+            <div class="event-image">
+                <img src="https://i.ibb.co/0V2HRXKc/IMG-20261019-WA0044.jpg" alt="CYSE 26 Batch Orientation">
+            </div>
+            <div class="event-content">
+                <span class="event-tag">Orientation</span>
+                <h3 class="event-title">CYSE 26 Batch Orientation</h3>
+                <p class="event-desc">
+                    The Department of Cyber Security hosted a warm Orientation Ceremony to welcome the new batch of students. The event introduced them to the faculty, campus facilities, and the exciting journey ahead.
+                </p>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i> Main Auditorium, QUEST</div>
+                    <div class="event-meta-item"><i class="fas fa-clock"></i> 10:00 AM - 12:00 PM</div>
+                </div>
+                <a href="news.html?id=2" class="event-cta">
+                    Read More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
+        <!-- OLD EVENT 4: AGENTIC AI SESSION -->
+        <div class="event-card">
+            <div class="event-date">
+                <div class="month">Oct</div>
+                <div class="day">17</div>
+                <div class="year">2026</div>
+            </div>
+            <div class="event-image">
+                <img src="https://i.ibb.co/B2tzdjFD/IMG-20261019-WA0041.jpg" alt="Agentic AI Session">
+            </div>
+            <div class="event-content">
+                <span class="event-tag">Technical Session</span>
+                <h3 class="event-title">Agentic AI Session</h3>
+                <p class="event-desc">
+                    An insightful technical session on Agentic AI in Cybersecurity was conducted, exploring how autonomous AI agents are reshaping threat detection, response, and modern security strategies.
+                </p>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i> Video Conference Room</div>
+                    <div class="event-meta-item"><i class="fas fa-clock"></i> 2:00 PM - 4:00 PM</div>
+                </div>
+                <a href="news.html?id=3" class="event-cta">
+                    Read More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
     </div>
+</section>
 
-
-    <!-- =====================================
-         EVENT 1: AWARENESS SESSION
-    ====================================== -->
-
-    <div id="event1" class="event-section">
-
-        <div class="article-header">
-
-            <span class="event-tag">
-                <i class="fas fa-bullhorn me-1"></i>
-                Awareness Session
-            </span>
-
-            <h1 class="article-title">
-                CYSE 26 BATCH AWARENESS SESSION
-            </h1>
-
-            <p class="article-date">
-                <i class="far fa-calendar-alt"></i>
-                October 19, 2026
-                |
-                <i class="fas fa-tag"></i>
-                Events
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            <div class="col-lg-10 mx-auto">
-
-                <div class="article-content">
-
-                    <div class="gallery-grid">
-
-                        <img src="https://i.ibb.co/BK2Yhw81/IMG-20261019-WA0043.jpg"
-                             class="gallery-img"
-                             alt="Awareness Session 1">
-
-                        <img src="https://i.ibb.co/nsCr1zBg/IMG-20261019-WA0050.jpg"
-                             class="gallery-img"
-                             alt="Awareness Session 2">
-
-                        <img src="https://i.ibb.co/xSLPq0Ks/IMG-20261019-WA0048.jpg"
-                             class="gallery-img"
-                             alt="Awareness Session 3">
-
-                        <img src="https://i.ibb.co/zw9q1gL/IMG-20261019-WA0049.jpg"
-                             class="gallery-img"
-                             alt="Awareness Session 4">
-
-                        <img src="https://i.ibb.co/bMzgBMvy/IMG-20261019-WA0047.jpg"
-                             class="gallery-img"
-                             alt="Awareness Session 5">
-
-                    </div>
-
-
-                    <p>
-                        The Cyber Security Department successfully
-                        organized an <strong>Awareness Session</strong>
-                        for the newly inducted CYSE 26 Batch.
-                        The session aimed to introduce students to
-                        the importance of cybersecurity in the
-                        modern digital era.
-                    </p>
-
-                    <p>
-                        Faculty members discussed the curriculum,
-                        career opportunities, and the ethical
-                        responsibilities of a cybersecurity
-                        professional. Students were highly
-                        interactive and showed great enthusiasm
-                        for their upcoming academic journey.
-                    </p>
-
-                    <hr class="event-divider">
-
-                    <div class="mt-4">
-
-                        <a href="index.html" class="back-home-btn">
-                            <i class="fas fa-arrow-left me-2"></i>
-                            Back to Home
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================
-         EVENT 2: ORIENTATION
-    ====================================== -->
-
-    <div id="event2" class="event-section">
-
-        <div class="article-header">
-
-            <span class="event-tag">
-                <i class="fas fa-users me-1"></i>
-                Orientation
-            </span>
-
-            <h1 class="article-title">
-                CYSE 26 BATCH ORIENTATION
-            </h1>
-
-            <p class="article-date">
-                <i class="far fa-calendar-alt"></i>
-                October 18, 2026
-                |
-                <i class="fas fa-tag"></i>
-                Events
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            <div class="col-lg-10 mx-auto">
-
-                <div class="article-content">
-
-                    <div class="gallery-grid">
-
-                        <img src="https://i.ibb.co/0V2HRXKc/IMG-20261019-WA0044.jpg"
-                             class="gallery-img"
-                             alt="Orientation 1">
-
-                        <img src="https://i.ibb.co/XZ6HdNhg/IMG-20261019-WA0045.jpg"
-                             class="gallery-img"
-                             alt="Orientation 2">
-
-                        <img src="https://i.ibb.co/35njvnX2/IMG-20261019-WA0042.jpg"
-                             class="gallery-img"
-                             alt="Orientation 3">
-
-                    </div>
-
-
-                    <p>
-                        The Department of Cyber Security hosted a
-                        warm <strong>Orientation Ceremony</strong>
-                        to welcome the CYSE 26 Batch. The event was
-                        graced by the Chairman, Dean, and esteemed
-                        faculty members.
-                    </p>
-
-                    <p>
-                        Students were briefed about the university's
-                        code of conduct, the BS Cyber Security
-                        program structure, and the state-of-the-art
-                        laboratory facilities available to them.
-                        The orientation helped students build a
-                        connection with their teachers and peers.
-                    </p>
-
-                    <hr class="event-divider">
-
-                    <div class="mt-4">
-
-                        <a href="index.html" class="back-home-btn">
-                            <i class="fas fa-arrow-left me-2"></i>
-                            Back to Home
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================
-         EVENT 3: AGENTIC AI SESSION
-    ====================================== -->
-
-    <div id="event3" class="event-section">
-
-        <div class="article-header">
-
-            <span class="event-tag">
-                <i class="fas fa-robot me-1"></i>
-                Technical Seminar
-            </span>
-
-            <h1 class="article-title">
-                AGENTIC AI SESSION FOR CYBERSECURITY
-            </h1>
-
-            <p class="article-date">
-                <i class="far fa-calendar-alt"></i>
-                October 17, 2026
-                |
-                <i class="fas fa-tag"></i>
-                Seminar
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            <div class="col-lg-10 mx-auto">
-
-                <div class="article-content">
-
-                    <div class="gallery-grid">
-
-                        <img src="https://i.ibb.co/B2tzdjFD/IMG-20261019-WA0041.jpg"
-                             class="gallery-img"
-                             alt="Agentic AI Session">
-
-                    </div>
-
-
-                    <p>
-                        An insightful technical session on
-                        <strong>Agentic AI in Cybersecurity</strong>
-                        was conducted for the students. The session
-                        explored how autonomous AI agents are
-                        revolutionizing threat detection, automated
-                        response, and vulnerability management.
-                    </p>
-
-                    <p>
-                        Students learned about the intersection of
-                        AI and security, and how modern enterprises
-                        are using AI-driven tools to defend against
-                        sophisticated cyber attacks. The session
-                        concluded with a Q&A round.
-                    </p>
-
-                    <hr class="event-divider">
-
-                    <div class="mt-4">
-
-                        <a href="index.html" class="back-home-btn">
-                            <i class="fas fa-arrow-left me-2"></i>
-                            Back to Home
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================
-         EVENT 4: HECK READY 2026
-    ====================================== -->
-
-    <div id="event4" class="event-section">
-
-        <div class="article-header">
-
-            <span class="event-tag">
-                <i class="fas fa-flag me-1"></i>
-                Cybersecurity Competition
-            </span>
-
-            <h1 class="article-title">
-                HECK READY 2026 - MINI CTF
-            </h1>
-
-            <p class="article-date">
-                <i class="far fa-calendar-alt"></i>
-                October 21, 2026
-                |
-                <i class="fas fa-tag"></i>
-                Competition
-            </p>
-
-        </div>
-
-
-        <div class="row">
-
-            <div class="col-lg-10 mx-auto">
-
-                <div class="article-content">
-
-                    <img src="https://i.ibb.co/7dbM3CHr/IMG-20261022-WA0032.jpg"
-                         class="article-img"
-                         alt="HECK READY 2026 Main Event">
-
-
-                    <p>
-                        The Cyber Security Department at QUEST
-                        successfully organized the
-                        <strong>HECK READY 2026 - Mini Capture The
-                        Flag (CTF)</strong> competition on
-                        October 21, 2026. The event brought together
-                        talented students who are passionate about
-                        ethical hacking and cybersecurity.
-                    </p>
-
-                    <p>
-                        This Mini CTF was designed to test the
-                        practical skills of students in various
-                        domains, including Web Exploitation,
-                        Cryptography, Reverse Engineering, and
-                        Digital Forensics. Participants faced
-                        real-world challenges in a controlled
-                        environment, which helped bridge the gap
-                        between theoretical knowledge and
-                        industry practices.
-                    </p>
-
-                    <p>
-                        The competition saw overwhelming
-                        participation and enthusiasm from students
-                        across different batches. The worthy
-                        Chairman, along with faculty members,
-                        appreciated the participants for their
-                        problem-solving skills and teamwork.
-                        Such initiatives are crucial for building
-                        the next generation of cybersecurity
-                        professionals in Pakistan.
-                    </p>
-
-
-                    <hr class="event-divider">
-
-
-                    <h5 class="mt-4 mb-3">
-                        <i class="fas fa-images me-2"
-                           style="color:var(--primary);"></i>
-                        Event Highlights - Gallery
-                    </h5>
-
-
-                    <div class="gallery-grid">
-
-                        <img src="https://i.ibb.co/mVshJLzk/IMG-20261022-WA0033.jpg"
-                             class="gallery-img" alt="Gallery 1">
-
-                        <img src="https://i.ibb.co/60crY3kb/IMG-20261022-WA0034.jpg"
-                             class="gallery-img" alt="Gallery 2">
-
-                        <img src="https://i.ibb.co/4nyc1C8z/IMG-20261022-WA0035.jpg"
-                             class="gallery-img" alt="Gallery 3">
-
-                        <img src="https://i.ibb.co/xK61KbPj/IMG-20261022-WA0036.jpg"
-                             class="gallery-img" alt="Gallery 4">
-
-                        <img src="https://i.ibb.co/LXZMX0Fk/IMG-20261022-WA0025.jpg"
-                             class="gallery-img" alt="Gallery 5">
-
-                        <img src="https://i.ibb.co/mVDmvY9t/IMG-20261022-WA0026.jpg"
-                             class="gallery-img" alt="Gallery 6">
-
-                        <img src="https://i.ibb.co/zWP9FGMh/IMG-20261022-WA0027.jpg"
-                             class="gallery-img" alt="Gallery 7">
-
-                        <img src="https://i.ibb.co/BVzYMdc0/IMG-20261022-WA0028.jpg"
-                             class="gallery-img" alt="Gallery 8">
-
-                        <img src="https://i.ibb.co/S4c3ckDp/IMG-20261022-WA0029.jpg"
-                             class="gallery-img" alt="Gallery 9">
-
-                        <img src="https://i.ibb.co/B52m6v6B/IMG-20261022-WA0016.jpg"
-                             class="gallery-img" alt="Gallery 10">
-
-                        <img src="https://i.ibb.co/XkGSzsgB/IMG-20261022-WA0030.jpg"
-                             class="gallery-img" alt="Gallery 11">
-
-                        <img src="https://i.ibb.co/FkyFpscr/IMG-20261022-WA0031.jpg"
-                             class="gallery-img" alt="Gallery 12">
-
-                    </div>
-
-
-                    <hr class="event-divider">
-
-
-                    <div class="mt-4">
-
-                        <a href="index.html" class="back-home-btn">
-                            <i class="fas fa-arrow-left me-2"></i>
-                            Back to Home
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- INVALID EVENT MESSAGE -->
-
-    <div id="notFound" class="event-section">
-
-        <div class="article-header">
-
-            <i class="fas fa-calendar-times"
-               style="font-size:45px;color:var(--primary);margin-bottom:15px;"></i>
-
-            <h2 class="article-title">
-                Event Not Found
-            </h2>
-
-            <p class="article-date">
-                The requested event could not be found.
-            </p>
-
-            <a href="news.html?id=4" class="back-home-btn mt-3">
-                View Latest Event
-            </a>
-
-        </div>
-
-    </div>
-
-</main>
-
-
-<!-- =====================================
-     IMAGE LIGHTBOX
-===================================== -->
-
-<div class="lightbox" id="lightbox"
-     onclick="closeLightbox()">
-
-    <button class="lightbox-close"
-            onclick="closeLightbox()"
-            aria-label="Close image">
-
-        <i class="fas fa-times"></i>
-
-    </button>
-
-    <img src="" id="lightboxImage" alt="Expanded event image">
-
-</div>
-
-
-<!-- =====================================
-     FOOTER
-===================================== -->
-
+<!-- FOOTER -->
 <footer>
-
-    <p>
-        © 2026 Cyber Security Department, QUEST.
-        All Rights Reserved.
-    </p>
-
-    <p style="font-size:0.8rem;color:#888;margin-top:10px;">
-        Developed by Mariam Khan
-    </p>
-
+    <p>© 2026 Cyber Security Department, QUEST. All Rights Reserved.</p>
+    <p class="footer-credit">Developed by Mariam Khan</p>
 </footer>
 
-
-<!-- =====================================
-     SCRIPTS
-===================================== -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 <script>
-
-/* =====================================
-   1. DARK / LIGHT THEME
-===================================== */
-
-function toggleTheme() {
-
-    const body = document.body;
-    const icon = document.getElementById('theme-icon');
-
-    body.classList.toggle('dark-mode');
-
-    if (body.classList.contains('dark-mode')) {
-
-        localStorage.setItem('theme', 'dark');
-
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-
-    } else {
-
-        localStorage.setItem('theme', 'light');
-
-        if (icon) {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
-        }
-
-    }
-
-}
-
-
-/* Load previously selected theme */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const savedTheme = localStorage.getItem('theme');
-    const icon = document.getElementById('theme-icon');
-
-    if (savedTheme === 'dark') {
-
-        document.body.classList.add('dark-mode');
-
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-
-    }
-
-});
-
-
-/* =====================================
-   2. SIDEBAR CONTROLS
-===================================== */
-
-function toggleSidebar() {
-
-    document.getElementById('sidebar').classList.add('active');
-
-    document.getElementById('sidebarOverlay').classList.add('active');
-
-}
-
-function closeSidebar() {
-
-    document.getElementById('sidebar').classList.remove('active');
-
-    document.getElementById('sidebarOverlay').classList.remove('active');
-
-}
-
-
-/* Close sidebar with Escape key */
-
-document.addEventListener('keydown', function(event) {
-
-    if (event.key === 'Escape') {
-
-        closeSidebar();
-        closeLightbox();
-
-    }
-
-});
-
-
-/* =====================================
-   3. SHOW EVENT USING URL ID
-===================================== */
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    const urlParams = new URLSearchParams(window.location.search);
-
-    const newsId = urlParams.get('id');
-
-    const eventSections = document.querySelectorAll('.event-section');
-
-    eventSections.forEach(function(section) {
-        section.classList.remove('active');
-    });
-
-
-    const eventLinks = {
-        '1': 'eventLink1',
-        '2': 'eventLink2',
-        '3': 'eventLink3',
-        '4': 'eventLink4'
-    };
-
-
-    let selectedEvent = null;
-
-
-    /* No ID = Show All News & Gallery */
-
-    if (newsId === null || newsId === '') {
-
-        selectedEvent = document.getElementById('allNews');
-
-    } else {
-
-        selectedEvent = document.getElementById('event' + newsId);
-
-    }
-
-
-    if (selectedEvent && selectedEvent.id !== 'notFound') {
-
-        selectedEvent.classList.add('active');
-
-    } else {
-
-        document.getElementById('notFound').classList.add('active');
-
-    }
-
-
-    /* Highlight current event in sidebar */
-
-    Object.values(eventLinks).forEach(function(linkId) {
-
-        const link = document.getElementById(linkId);
-
-        if (link) {
-            link.classList.remove('active');
-        }
-
-    });
-
-
-    const allEventsLink = document.getElementById('allEventsLink');
-
-    if (allEventsLink) {
-        allEventsLink.classList.remove('active');
-    }
-
-
-    if (newsId === null || newsId === '') {
-
-        if (allEventsLink) {
-            allEventsLink.classList.add('active');
-        }
-
-    } else {
-
-        const activeLink = eventLinks[newsId];
-
-        if (activeLink) {
-
-            document.getElementById(activeLink).classList.add('active');
-
-        }
-
-    }
-
-});
-
-
-/* =====================================
-   4. IMAGE LIGHTBOX
-===================================== */
-
-document.querySelectorAll('.gallery-img, .article-img, .featured-event img').forEach(function(img) {
-
-    img.addEventListener('click', function(event) {
-
-        /* Prevent featured image click from opening event link */
-        if (this.closest('.featured-event')) {
-            event.preventDefault();
-        }
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImage = document.getElementById('lightboxImage');
-
-        lightboxImage.src = this.src;
-
-        lightboxImage.alt = this.alt;
-
-        lightbox.classList.add('active');
-
-    });
-
-});
-
-
-function closeLightbox() {
-
-    const lightbox = document.getElementById('lightbox');
-
-    if (lightbox) {
-        lightbox.classList.remove('active');
-    }
-
-}
-
+  // THEME
+  function applyTheme(theme) {
+      document.body.classList.toggle('dark-mode', theme === 'dark');
+      const icon = document.getElementById('theme-icon');
+      if(icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  }
+  function toggleTheme() {
+      const newTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+      applyTheme(newTheme);
+  }
+  document.addEventListener('DOMContentLoaded', () => applyTheme(localStorage.getItem('theme') || 'light'));
+  window.addEventListener('storage', (e) => { if(e.key === 'theme') applyTheme(e.newValue || 'light'); });
+
+  // SIDEBAR
+  function toggleSidebar() {
+      document.getElementById('sidebar').classList.add('active');
+      document.getElementById('sidebarOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('active');
+      document.getElementById('sidebarOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeSidebar(); });
 </script>
-
 </body>
 </html>

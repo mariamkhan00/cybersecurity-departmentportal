@@ -861,6 +861,7 @@ body.dark-mode .submenu a.active {
         <a href="news.html?id=1" id="eventLink1"><i class="fas fa-bullhorn me-2"></i> Awareness Session</a>
         <a href="news.html?id=2" id="eventLink2"><i class="fas fa-users me-2"></i> Batch Orientation</a>
         <a href="news.html?id=3" id="eventLink3"><i class="fas fa-robot me-2"></i> Agentic AI Session</a>
+        <a href="news.html?id=5" id="eventLink5"><i class="fas fa-graduation-cap me-2"></i> Cyber Security Convocation 2026</a>
         <a href="news.html" id="allEventsLink"><i class="fas fa-newspaper me-2"></i> All News & Events</a>
     </div>
 
@@ -1115,7 +1116,13 @@ body.dark-mode .submenu a.active {
                         View Details
                         <i class="fas fa-arrow-right ms-1"></i>
                     </span>
-               <!-- CARD 5 -->
+
+                </div>
+
+            </a>
+
+
+            <!-- CARD 5: CONVOCATION 2026 -->
 
             <a href="news.html?id=5" class="event-card">
 
@@ -2059,10 +2066,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
         const activeLink = eventLinks[newsId];
 
-        if (activeLink) {
+        const activeElement = activeLink ? document.getElementById(activeLink) : null;
 
-            document.getElementById(activeLink).classList.add('active');
-
+        if (activeElement) {
+            activeElement.classList.add('active');
         }
 
     }

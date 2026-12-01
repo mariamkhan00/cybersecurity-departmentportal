@@ -1,273 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>People - QUEST Cyber Security</title>
+<title>Faculty Members - QUEST Cyber Security</title>
 
+<meta name="description" content="Meet the expert faculty members of the Department of Cyber Security at QUEST Nawabshah.">
+
+<!-- ============ FAVICON (LARGE SIZE) ============ -->
+<link rel="icon" type="image/png" sizes="512x512" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="192x192" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="96x96" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="32x32" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="16x16" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="shortcut icon" href="Department%20of%20Cyber%20Security%20Seal.png">
+
+<!-- ============ LIBRARIES ============ -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 <style>
 /* ==============================
-   1. THEME COLORS - SAME AS INDEX
+   THEME VARIABLES (identical to department)
 ================================ */
-
 :root {
     --primary: #0B72B9;
+    --primary-dark: #084e80;
     --nav-bg: #ffffff;
     --nav-text: #333333;
     --body-bg: #f4f7fb;
     --text-color: #333333;
     --card-bg: #ffffff;
-    --card-border: rgba(0,0,0,0.08);
+    --card-border: rgba(0,0,0,.08);
     --footer-bg: #0A1929;
-    --footer-text: #ffffff;
-    --header-bg: #0B72B9;
-    --header-text: #ffffff;
+    --muted: #778394;
 }
 
 body.dark-mode {
     --nav-bg: #0f172a;
     --nav-text: #e2e8f0;
-    --body-bg: #0f172a;
+    --body-bg: #0b1220;
     --text-color: #e2e8f0;
-    --card-bg: #1e293b;
-    --card-border: rgba(255,255,255,0.1);
+    --card-bg: #172338;
+    --card-border: rgba(255,255,255,.1);
     --footer-bg: #020617;
-    --footer-text: #e2e8f0;
-    --header-bg: #0B72B9;
-    --header-text: #ffffff;
+    --muted: #a6b4c7;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
     background: var(--body-bg);
     color: var(--text-color);
-    transition: 0.3s;
+    transition: background .3s, color .3s;
 }
 
-/* ==============================
-   2. TOP HEADER - SAME AS INDEX
-================================ */
+a { transition: .25s; }
 
-.top-header {
-    background: var(--nav-bg);
-    padding: 12px 22px;
+/* ==============================
+   TOP BLUE STRIP
+================================ */
+.top-strip {
+    min-height: 34px;
+    padding: 0 6.2%;
+    background: #0B4F91;
+    color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+.top-strip-left, .top-strip-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.top-strip a { color: white; text-decoration: none; }
+.top-strip a:hover { color: #bfeaff; }
+.apply-top { background: #F39A12; padding: 9px 18px; font-weight: 700; }
+
+/* ==============================
+   MAIN NAVIGATION
+================================ */
+.top-header {
+    min-height: 86px;
+    padding: 12px 6.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
     position: sticky;
     top: 0;
     z-index: 2000;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    transition: 0.3s;
+    background: var(--nav-bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
 }
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
+.header-left { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .university-logo {
-    width: 53px;
-    height: 53px;
+    width: 57px;
+    height: 57px;
     object-fit: contain;
-    background: white;
+    background: #fff;
     border-radius: 50%;
     padding: 3px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
 }
+.brand-name { color: var(--nav-text); font-size: 19px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.brand-subtitle { color: #888; font-size: 11px; font-weight: 500; letter-spacing: .35px; }
 
-.brand-name {
-    color: var(--nav-text);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-}
+.main-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px,1.45vw,23px); margin-left: auto; }
+.main-nav a { color: var(--nav-text); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.main-nav a:hover, .main-nav a.active { color: var(--primary); }
 
-.brand-subtitle {
-    color: #888;
-    font-size: 12px;
-    font-weight: 500;
+.nav-dropdown { position: relative; }
+.nav-drop-trigger { display: flex; align-items: center; gap: 6px; padding: 12px 0; }
+.nav-drop-trigger i { font-size: 10px; }
+.nav-dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0; min-width: 205px; padding: 8px;
+    background: var(--nav-bg); border: 1px solid var(--card-border); border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.16); z-index: 2500;
 }
+.nav-dropdown-menu a { display: block; padding: 10px 12px; border-radius: 7px; }
+.nav-dropdown-menu a:hover { background: rgba(11,114,185,.12); }
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { display: block; }
 
-.menu-toggle {
-    width: 43px;
-    height: 43px;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 19px;
-    cursor: pointer;
-    transition: 0.3s;
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.theme-toggle-btn, .menu-toggle {
+    width: 42px; height: 42px; border: 1px solid var(--card-border); border-radius: 10px;
+    background: transparent; color: var(--nav-text); cursor: pointer; font-size: 17px; transition: .25s;
 }
-
-.menu-toggle:hover {
-    background: var(--primary);
-    color: white;
-}
-
-.theme-toggle-btn {
-    background: transparent;
-    border: 1px solid var(--card-border);
-    color: var(--nav-text);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.theme-toggle-btn:hover {
-    background: var(--primary);
-    color: white;
-}
+.theme-toggle-btn:hover, .menu-toggle:hover { background: var(--primary); color: white; }
+.menu-toggle { display: none; }
 
 /* ==============================
-   3. SIDEBAR - SAME AS INDEX
+   SIDEBAR
 ================================ */
-
 .sidebar {
-    position: fixed;
-    top: 0;
-    left: -290px;
-    width: 280px;
-    height: 100vh;
-    background: var(--nav-bg);
-    z-index: 3000;
-    padding: 22px 18px;
-    overflow-y: auto;
-    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
-    transition: left 0.3s ease;
+    position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
+    background: var(--nav-bg); z-index: 3000; padding: 22px 18px; overflow-y: auto;
+    box-shadow: 5px 0 25px rgba(0,0,0,.15); transition: left .3s ease;
 }
-
-.sidebar.active {
-    left: 0;
-}
-
+.sidebar.active { left: 0; }
 .sidebar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--card-border);
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--card-border);
 }
-
-.sidebar-heading {
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--primary);
-}
-
-.sidebar-close {
-    border: none;
-    background: transparent;
-    color: var(--nav-text);
-    font-size: 22px;
-    cursor: pointer;
-}
-
+.sidebar-heading { font-weight: 700; font-size: 18px; color: var(--primary); }
+.sidebar-close { border: none; background: transparent; color: var(--nav-text); font-size: 22px; cursor: pointer; }
 .sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    color: var(--nav-text);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.25s;
+    display: flex; align-items: center; gap: 13px; padding: 13px 14px; margin-bottom: 5px;
+    border-radius: 8px; color: var(--nav-text); text-decoration: none; font-size: 15px; font-weight: 600; cursor: pointer;
 }
-
-.sidebar-link i {
-    width: 22px;
-    text-align: center;
-    color: var(--primary);
-}
-
-.sidebar-link:hover,
-.sidebar-link.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-}
-
-.sidebar-link.dropdown-toggle::after {
-    margin-left: auto;
-}
-
-.submenu {
-    padding-left: 30px;
-    margin-bottom: 8px;
-}
-
-.submenu a {
-    display: block;
-    padding: 10px 12px;
-    color: var(--nav-text);
-    text-decoration: none;
-    font-size: 14px;
-    border-radius: 7px;
-}
-
-.submenu a:hover,
-.submenu a.active {
-    background: rgba(11,114,185,0.12);
-    color: var(--primary);
-}
-
-.sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    z-index: 2500;
-    display: none;
-}
-
-.sidebar-overlay.active {
-    display: block;
-}
+.sidebar-link i { width: 22px; text-align: center; color: var(--primary); }
+.sidebar-link:hover, .sidebar-link.active { background: rgba(11,114,185,.12); color: var(--primary); }
+.submenu { padding-left: 30px; margin-bottom: 8px; }
+.submenu a { display: block; padding: 10px 12px; color: var(--nav-text); text-decoration: none; font-size: 14px; border-radius: 7px; }
+.submenu a:hover, .submenu a.active { background: rgba(11,114,185,.12); color: var(--primary); }
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 2500; display: none; }
+.sidebar-overlay.active { display: block; }
 
 /* ==============================
-   4. PAGE HEADER
+   PAGE HEADER
 ================================ */
-
 .page-header {
-    background: var(--header-bg);
-    color: var(--header-text);
-    padding: 40px 20px;
+    background:
+        linear-gradient(110deg, rgba(4,23,48,.95), rgba(7,70,125,.82)),
+        url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg') center/cover no-repeat;
+    padding: 65px 20px;
     text-align: center;
+    color: white;
 }
-
 .page-header h1 {
-    font-weight: 700;
-    margin-bottom: 5px;
+    font-weight: 800;
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 10px;
+    text-shadow: 2px 3px 10px rgba(0,0,0,.42);
 }
-
 .page-header p {
     margin-bottom: 0;
+    font-size: 16px;
+    opacity: .9;
 }
 
 /* ==============================
-   5. FILTER SECTION
+   FILTER SECTION
 ================================ */
-
 .filter-section {
     background: var(--card-bg);
     padding: 15px 0;
@@ -275,31 +200,27 @@ body {
     margin-bottom: 30px;
     transition: 0.3s;
 }
-
 .filter-label {
     font-weight: 600;
     color: var(--text-color);
     margin-right: 15px;
 }
-
 .form-select {
     background-color: var(--body-bg);
     color: var(--text-color);
     border: 1px solid var(--card-border);
 }
-
 .form-select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 0.2rem rgba(11,114,185,0.15);
 }
 
 /* ==============================
-   6. SECTION TITLES
+   SECTION TITLES
 ================================ */
-
 .section-title {
     color: var(--primary);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 1.8rem;
     margin-top: 40px;
     margin-bottom: 20px;
@@ -309,9 +230,8 @@ body {
     align-items: center;
     gap: 10px;
 }
-
 .section-title .badge {
-    background: #e3f2fd;
+    background: rgba(11,114,185,0.1);
     color: var(--primary);
     font-size: 1rem;
     border-radius: 50%;
@@ -323,13 +243,12 @@ body {
 }
 
 /* ==============================
-   7. FACULTY CARDS
+   FACULTY CARDS
 ================================ */
-
 .faculty-card {
     background: var(--card-bg);
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
     overflow: hidden;
     transition: 0.3s;
     text-align: center;
@@ -337,36 +256,30 @@ body {
     border: 1px solid var(--card-border);
     position: relative;
 }
-
 .faculty-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(11,114,185,0.15);
+    box-shadow: 0 15px 35px rgba(11,114,185,0.15);
 }
-
 .faculty-img {
     width: 100%;
     height: 250px;
     object-fit: cover;
 }
-
 .faculty-info {
-    padding: 20px;
+    padding: 25px 20px;
 }
-
 .faculty-name {
     color: var(--text-color);
     font-weight: 700;
     font-size: 1.2rem;
     margin-bottom: 5px;
 }
-
 .faculty-role {
     color: var(--primary);
     font-weight: 600;
     font-size: 0.95rem;
     margin-bottom: 15px;
 }
-
 .faculty-icons {
     display: flex;
     justify-content: center;
@@ -375,44 +288,33 @@ body {
     font-size: 1.2rem;
     color: #666;
 }
-
 .faculty-icons a {
     color: #666;
     transition: 0.3s;
 }
-
 body.dark-mode .faculty-icons a {
     color: #aaa;
 }
-
 .faculty-icons a:hover {
     color: var(--primary);
 }
-
 .btn-profile {
     color: var(--primary);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     font-size: 0.95rem;
     display: inline-block;
 }
-
 .btn-profile:hover {
     text-decoration: underline;
-    color: var(--text-color);
+    color: var(--primary-dark);
 }
 
 /* ==============================
-   8. PROFILE DETAILS
+   PROFILE DETAILS
 ================================ */
-
-.profile-details {
-    display: none;
-}
-
-.profile-details.active {
-    display: block;
-}
+.profile-details { display: none; }
+.profile-details.active { display: block; }
 
 .profile-header {
     background: var(--card-bg);
@@ -423,7 +325,6 @@ body.dark-mode .faculty-icons a {
     border-bottom: 5px solid var(--primary);
     transition: 0.3s;
 }
-
 .profile-pic-large {
     width: 200px;
     height: 200px;
@@ -433,13 +334,11 @@ body.dark-mode .faculty-icons a {
     margin: 0 auto 20px;
     display: block;
 }
-
 .profile-name-large {
     color: var(--primary);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 2.5rem;
 }
-
 .profile-title-large {
     color: var(--text-color);
     opacity: 0.8;
@@ -447,10 +346,9 @@ body.dark-mode .faculty-icons a {
     font-size: 1.2rem;
     margin-bottom: 15px;
 }
-
 .profile-tags span {
-    background: #e3f2fd;
-    color: #0A1929;
+    background: rgba(11,114,185,0.1);
+    color: var(--primary);
     padding: 5px 15px;
     border-radius: 20px;
     font-size: 0.9rem;
@@ -459,9 +357,8 @@ body.dark-mode .faculty-icons a {
     margin-bottom: 10px;
     font-weight: 600;
 }
-
 body.dark-mode .profile-tags span {
-    background: #334155;
+    background: rgba(11,114,185,0.2);
     color: #e2e8f0;
 }
 
@@ -471,20 +368,13 @@ body.dark-mode .profile-tags span {
     color: var(--text-color);
     transition: 0.3s;
 }
-
-.profile-details .card .text-dark,
-.profile-details .card li {
-    color: var(--text-color) !important;
-}
-
 .profile-details .card h5 {
     color: var(--primary) !important;
 }
 
 /* ==============================
-   9. STATS SECTION
+   STATS SECTION
 ================================ */
-
 .stats-container {
     background: var(--card-bg);
     border-radius: 15px;
@@ -495,23 +385,17 @@ body.dark-mode .profile-tags span {
     transition: 0.3s;
     border: 1px solid var(--card-border);
 }
-
-.stat-box {
-    padding: 15px;
-}
-
+.stat-box { padding: 15px; }
 .stat-icon {
     font-size: 2rem;
     color: var(--primary);
     margin-bottom: 10px;
 }
-
 .stat-number {
     font-size: 2.2rem;
     font-weight: 700;
     color: var(--text-color);
 }
-
 .stat-label {
     font-size: 0.9rem;
     color: var(--text-color);
@@ -520,292 +404,167 @@ body.dark-mode .profile-tags span {
 }
 
 /* ==============================
-   10. FOOTER - SAME AS INDEX
+   FOOTER
 ================================ */
-
 footer {
     background: var(--footer-bg);
-    color: var(--footer-text);
-    padding: 30px 15px;
-    text-align: center;
-    margin-top: 50px;
-    transition: 0.3s;
-}
-
-footer p {
-    margin: 5px;
-}
-
-/* ==============================
-   11. DARK MODE FIXES
-================================ */
-
-body.dark-mode .faculty-card,
-body.dark-mode .profile-header,
-body.dark-mode .stats-container {
-    color: var(--text-color);
-}
-
-body.dark-mode .faculty-name {
-    color: var(--text-color);
-}
-
-body.dark-mode .bg-light {
-    background: #334155 !important;
-    color: #e2e8f0 !important;
-}
-
-body.dark-mode .text-secondary {
-    color: #cbd5e1 !important;
-}
-
-body.dark-mode .btn-outline-primary {
-    color: #60a5fa;
-    border-color: #60a5fa;
-}
-
-body.dark-mode .btn-outline-primary:hover {
-    background: var(--primary);
     color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
 }
+footer p { margin: 5px; }
+.footer-credit { font-size: 13px; color: #aab5c5; margin-top: 12px; }
 
 /* ==============================
-   12. MOBILE RESPONSIVE
+   RESPONSIVE
 ================================ */
-
+@media(max-width:1200px) {
+    .top-header { padding-left: 2.5%; padding-right: 2.5%; gap: 12px; }
+    .main-nav { gap: 9px; }
+    .main-nav a { font-size: 12px; }
+    .brand-name { font-size: 16px; }
+}
+@media(max-width:900px) {
+    .top-strip { padding: 7px 16px; }
+    .top-strip-left span, .top-strip-right { display: none; }
+    .top-header { min-height: 76px; padding: 10px 16px; }
+    .menu-toggle { display: flex; align-items: center; justify-content: center; }
+    .main-nav { display: none; }
+}
 @media(max-width:768px) {
-    .top-header {
-        padding: 10px 12px;
-    }
-
-    .brand-name {
-        font-size: 14px;
-    }
-
-    .brand-subtitle {
-        font-size: 11px;
-    }
-
-    .university-logo {
-        width: 43px;
-        height: 43px;
-    }
-
-    .header-left {
-        gap: 9px;
-    }
-
-    .theme-toggle-btn {
-        width: 37px;
-        height: 37px;
-    }
-
-    .page-header {
-        padding: 32px 15px;
-    }
-
-    .page-header h1 {
-        font-size: 27px;
-    }
-
-    .filter-section .container {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .filter-label {
-        margin-right: 0;
-    }
-
-    .form-select {
-        width: 100% !important;
-    }
-
-    .section-title {
-        font-size: 1.4rem;
-    }
-
-    .faculty-img {
-        height: 230px;
-    }
-
-    .profile-name-large {
-        font-size: 1.8rem;
-    }
-
-    .profile-pic-large {
-        width: 160px;
-        height: 160px;
-    }
-
-    .profile-header {
-        padding: 25px 15px;
-    }
-
-    .stats-container {
-        padding: 15px;
-    }
-
-    .stat-number {
-        font-size: 1.7rem;
-    }
+    .top-strip { font-size: 11px; }
+    .brand-name { font-size: 14px; white-space: normal; }
+    .brand-subtitle { font-size: 10px; }
+    .university-logo { width: 45px; height: 45px; }
+    .header-left { gap: 9px; }
+    .nav-actions { gap: 7px; }
+    .theme-toggle-btn, .menu-toggle { width: 38px; height: 38px; }
+    
+    .page-header { padding: 50px 20px; }
+    .page-header h1 { font-size: 28px; }
+    .filter-section .container { flex-wrap: wrap; gap: 10px; }
+    .filter-label { margin-right: 0; }
+    .form-select { width: 100% !important; }
+    .section-title { font-size: 1.4rem; }
+    .faculty-img { height: 230px; }
+    .profile-name-large { font-size: 1.8rem; }
+    .profile-pic-large { width: 160px; height: 160px; }
+    .profile-header { padding: 25px 15px; }
+    .stats-container { padding: 15px; }
+    .stat-number { font-size: 1.7rem; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ==============================
-     TOP HEADER - SAME AS INDEX
-================================ -->
+<!-- TOP STRIP -->
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
+        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
+    </div>
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+</div>
 
+<!-- HEADER -->
 <header class="top-header">
     <div class="header-left">
-
-        <button class="menu-toggle"
-                onclick="toggleSidebar()"
-                aria-label="Open navigation menu">
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation">
             <i class="fas fa-bars"></i>
         </button>
-
-        <img
-            src="https://i.ibb.co/HfBDmCbn/quest-logo.jpg"
-            alt="QUEST University Logo"
-            class="university-logo">
-
+        <img src="Department%20of%20Cyber%20Security%20Seal.png" alt="Department of Cyber Security Logo" class="university-logo">
         <div>
             <div class="brand-name">Cyber Security Department</div>
             <div class="brand-subtitle">QUEST Nawabshah</div>
         </div>
-
     </div>
 
-    <button class="theme-toggle-btn"
-            onclick="toggleTheme()"
-            title="Change Theme"
-            aria-label="Toggle dark and light theme">
-        <i class="fas fa-moon" id="theme-icon"></i>
-    </button>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger">About <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
+                <a href="department.html">Department</a>
+                <a href="labs.html">Laboratories</a>
+            </div>
+        </div>
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger">Programs <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+        <a href="people.html" class="active">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
 </header>
 
-<!-- ==============================
-     SIDEBAR - SAME AS INDEX
-================================ -->
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-<div class="sidebar-overlay"
-     id="sidebarOverlay"
-     onclick="closeSidebar()">
-</div>
-
-<aside class="sidebar" id="sidebar">
-
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sidebar-header">
         <div class="sidebar-heading">
-            <i class="fas fa-shield-halved me-2"></i>
-            Navigation
+            <i class="fas fa-shield-halved me-2"></i> Navigation
         </div>
-
-        <button class="sidebar-close"
-                onclick="closeSidebar()"
-                aria-label="Close navigation menu">
+        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
             <i class="fas fa-times"></i>
         </button>
     </div>
 
-    <a href="index.html" class="sidebar-link"
-       onclick="closeSidebar()">
-        <i class="fas fa-home"></i>
-        Home
+    <a href="index.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-home"></i> Home
     </a>
 
-    <!-- ABOUT -->
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse"
-       href="#aboutMenu"
-       role="button"
-       aria-expanded="false">
-        <i class="fas fa-university"></i>
-        About
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#aboutMenu" role="button">
+        <i class="fas fa-university"></i> About
     </a>
-
     <div class="collapse submenu" id="aboutMenu">
-        <a href="chairman.html">
-            <i class="fas fa-user-tie me-2"></i>
-            Chairman
-        </a>
-
-        <a href="department.html">
-            <i class="fas fa-building me-2"></i>
-            Department
-        </a>
-
-        <a href="labs.html">
-            <i class="fas fa-microscope me-2"></i>
-            Laboratories
-        </a>
+        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman &amp; Dean</a>
+        <a href="department.html"><i class="fas fa-shield-halved me-2"></i> Department</a>
+        <a href="labs.html"><i class="fas fa-microscope me-2"></i> Laboratories</a>
     </div>
 
-    <!-- PROGRAMS -->
-    <a class="sidebar-link dropdown-toggle"
-       data-bs-toggle="collapse"
-       href="#programMenu"
-       role="button"
-       aria-expanded="false">
-        <i class="fas fa-graduation-cap"></i>
-        Programs
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#programMenu" role="button">
+        <i class="fas fa-graduation-cap"></i> Programs
     </a>
-
     <div class="collapse submenu" id="programMenu">
-        <a href="programs.html">
-            <i class="fas fa-book-open me-2"></i>
-            Undergraduate (BS)
-        </a>
-
-        <a href="curriculum.html">
-            <i class="fas fa-book me-2"></i>
-            Curriculum
-        </a>
-
-        <a href="timetable.html">
-            <i class="fas fa-calendar-alt me-2"></i>
-            Timetable
-        </a>
+        <a href="programs.html"><i class="fas fa-book me-2"></i> Undergraduate (BS)</a>
+        <a href="curriculum.html"><i class="fas fa-list me-2"></i> Curriculum</a>
+        <a href="timetable.html"><i class="fas fa-calendar me-2"></i> Timetable</a>
     </div>
 
-    <a href="people.html"
-       class="sidebar-link active"
-       onclick="closeSidebar()">
-        <i class="fas fa-users"></i>
-        People
+    <a href="people.html" class="sidebar-link active" onclick="closeSidebar()">
+        <i class="fas fa-users"></i> People
     </a>
-
-    <a href="research.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-        <i class="fas fa-flask"></i>
-        Research
+    <a href="research.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-flask"></i> Research
     </a>
-
-    <a href="events.html"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-        <i class="fas fa-calendar-alt"></i>
-        Events
+    <a href="events.html" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-calendar-alt"></i> Events
     </a>
-
-    <a href="index.html#contact"
-       class="sidebar-link"
-       onclick="closeSidebar()">
-        <i class="fas fa-envelope"></i>
-        Contact
+    <a href="index.html#contact" class="sidebar-link" onclick="closeSidebar()">
+        <i class="fas fa-envelope"></i> Contact
     </a>
-
 </aside>
 
-<!-- ==============================
-     PAGE HEADER
-================================ -->
-
+<!-- PAGE HEADER -->
 <div class="page-header" id="main-header">
     <div class="container">
         <h1>Faculty Members</h1>
@@ -813,31 +572,22 @@ body.dark-mode .btn-outline-primary:hover {
     </div>
 </div>
 
-<!-- ==============================
-     FILTER SECTION
-================================ -->
-
+<!-- FILTER SECTION -->
 <div class="filter-section" id="filter-section">
     <div class="container d-flex align-items-center">
         <span class="filter-label">Jump to designation</span>
-
-        <select class="form-select w-auto"
-                onchange="jumpToSection(this.value)">
-
+        <select class="form-select w-auto" onchange="jumpToSection(this.value)">
             <option value="prof">Professor (2)</option>
             <option value="assoc">Associate Professor (1)</option>
             <option value="asst">Assistant Professor (1)</option>
             <option value="lect">Lecturer (1)</option>
             <option value="ta">Teaching Assistant (1)</option>
-
+            <option value="subject">Subject Teacher (4)</option>
         </select>
     </div>
 </div>
 
-<!-- ==============================
-     MAIN FACULTY CONTENT
-================================ -->
-
+<!-- MAIN FACULTY CONTENT -->
 <div class="container mb-5" id="main-container">
 
     <!-- PROFESSORS -->
@@ -850,28 +600,15 @@ body.dark-mode .btn-outline-primary:hover {
         <!-- DEAN -->
         <div class="col-md-4">
             <div class="faculty-card">
-
-                <img src="https://i.ibb.co/ynYfQ7Nv/518b1f4d14336643edb42d5e8a82ed9adb.jpg"
-                     class="faculty-img"
-                     alt="Dean">
-
+                <img src="https://i.ibb.co/ynYfQ7Nv/518b1f4d14336643edb42d5e8a82ed9adb.jpg" class="faculty-img" alt="Dean">
                 <div class="faculty-info">
                     <h4 class="faculty-name">Prof. Dr. M. Ibrahim Channa</h4>
                     <div class="faculty-role">Dean / Professor</div>
-
                     <div class="faculty-icons">
-                        <a href="tel:03331909997" aria-label="Call Dean">
-                            <i class="fas fa-phone"></i>
-                        </a>
-                        <a href="mailto:ibrahim.channa@quest.edu.pk" aria-label="Email Dean">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                        <a href="tel:03331909997" aria-label="Call Dean"><i class="fas fa-phone"></i></a>
+                        <a href="mailto:ibrahim.channa@quest.edu.pk" aria-label="Email Dean"><i class="fas fa-envelope"></i></a>
                     </div>
-
-                    <a href="#" class="btn-profile"
-                       onclick="showProfile('dean'); return false;">
-                        View Full Profile &rarr;
-                    </a>
+                    <a href="#" class="btn-profile" onclick="showProfile('dean'); return false;">View Full Profile &rarr;</a>
                 </div>
             </div>
         </div>
@@ -879,28 +616,17 @@ body.dark-mode .btn-outline-primary:hover {
         <!-- DR SAIFULLAH -->
         <div class="col-md-4">
             <div class="faculty-card">
-
                 <div class="faculty-img d-flex align-items-center justify-content-center bg-light text-secondary">
                     <i class="fas fa-user-tie fa-5x"></i>
                 </div>
-
                 <div class="faculty-info">
                     <h4 class="faculty-name">Dr. Saifullah Memon</h4>
                     <div class="faculty-role">Professor</div>
-
                     <div class="faculty-icons">
-                        <a href="tel:03178003004" aria-label="Call Dr Saifullah">
-                            <i class="fas fa-phone"></i>
-                        </a>
-                        <a href="mailto:memonsaifullah@quest.edu.pk" aria-label="Email Dr Saifullah">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                        <a href="tel:03178003004" aria-label="Call Dr Saifullah"><i class="fas fa-phone"></i></a>
+                        <a href="mailto:memonsaifullah@quest.edu.pk" aria-label="Email Dr Saifullah"><i class="fas fa-envelope"></i></a>
                     </div>
-
-                    <a href="#" class="btn-profile"
-                       onclick="showProfile('saifullah'); return false;">
-                        View Full Profile &rarr;
-                    </a>
+                    <a href="#" class="btn-profile" onclick="showProfile('saifullah'); return false;">View Full Profile &rarr;</a>
                 </div>
             </div>
         </div>
@@ -917,28 +643,15 @@ body.dark-mode .btn-outline-primary:hover {
         <!-- CHAIRMAN -->
         <div class="col-md-4">
             <div class="faculty-card">
-
-                <img src="https://i.ibb.co/0ypSvtRv/2298f54a1aaca2040c79c6c6c23a3cd59a1.jpg"
-                     class="faculty-img"
-                     alt="Chairman">
-
+                <img src="https://i.ibb.co/0ypSvtRv/2298f54a1aaca2040c79c6c6c23a3cd59a1.jpg" class="faculty-img" alt="Chairman">
                 <div class="faculty-info">
                     <h4 class="faculty-name">Dr. Adnan Ahmed Arain</h4>
                     <div class="faculty-role">Chairman / Assoc. Professor</div>
-
                     <div class="faculty-icons">
-                        <a href="tel:03337019868" aria-label="Call Chairman">
-                            <i class="fas fa-phone"></i>
-                        </a>
-                        <a href="mailto:adnan.ahmed03@quest.edu.pk" aria-label="Email Chairman">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                        <a href="tel:03337019868" aria-label="Call Chairman"><i class="fas fa-phone"></i></a>
+                        <a href="mailto:adnan.ahmed03@quest.edu.pk" aria-label="Email Chairman"><i class="fas fa-envelope"></i></a>
                     </div>
-
-                    <a href="#" class="btn-profile"
-                       onclick="showProfile('adnan'); return false;">
-                        View Full Profile &rarr;
-                    </a>
+                    <a href="#" class="btn-profile" onclick="showProfile('adnan'); return false;">View Full Profile &rarr;</a>
                 </div>
             </div>
         </div>
@@ -954,25 +667,14 @@ body.dark-mode .btn-outline-primary:hover {
 
         <div class="col-md-4">
             <div class="faculty-card">
-
-                <img src="https://i.ibb.co/1xjmKYX/IMG-20261018-WA0042.jpg"
-                     class="faculty-img"
-                     alt="Dr Muhammad Awais Rajput">
-
+                <img src="https://i.ibb.co/1xjmKYX/IMG-20261018-WA0042.jpg" class="faculty-img" alt="Dr Muhammad Awais Rajput">
                 <div class="faculty-info">
                     <h4 class="faculty-name">Dr. Muhammad Awais Rajput</h4>
                     <div class="faculty-role">Assistant Professor</div>
-
                     <div class="faculty-icons">
-                        <a href="mailto:awaisrajput@quest.edu.pk" aria-label="Email Dr Awais">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                        <a href="mailto:awaisrajput@quest.edu.pk" aria-label="Email Dr Awais"><i class="fas fa-envelope"></i></a>
                     </div>
-
-                    <a href="#" class="btn-profile"
-                       onclick="showProfile('awais'); return false;">
-                        View Full Profile &rarr;
-                    </a>
+                    <a href="#" class="btn-profile" onclick="showProfile('awais'); return false;">View Full Profile &rarr;</a>
                 </div>
             </div>
         </div>
@@ -988,28 +690,15 @@ body.dark-mode .btn-outline-primary:hover {
 
         <div class="col-md-4">
             <div class="faculty-card">
-
-                <img src="https://i.ibb.co/ch2S23Fs/34609bd3c23eb144859883d6e49113d5c96.png"
-                     class="faculty-img"
-                     alt="Muhammad Aurangzeb">
-
+                <img src="https://i.ibb.co/ch2S23Fs/34609bd3c23eb144859883d6e49113d5c96.png" class="faculty-img" alt="Muhammad Aurangzeb">
                 <div class="faculty-info">
                     <h4 class="faculty-name">Mr. Muhammad Aurangzeb</h4>
                     <div class="faculty-role">Lecturer</div>
-
                     <div class="faculty-icons">
-                        <a href="tel:03025126916" aria-label="Call Lecturer">
-                            <i class="fas fa-phone"></i>
-                        </a>
-                        <a href="mailto:m.aurangzeb@quest.edu.pk" aria-label="Email Lecturer">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                        <a href="tel:03025126916" aria-label="Call Lecturer"><i class="fas fa-phone"></i></a>
+                        <a href="mailto:m.aurangzeb@quest.edu.pk" aria-label="Email Lecturer"><i class="fas fa-envelope"></i></a>
                     </div>
-
-                    <a href="#" class="btn-profile"
-                       onclick="showProfile('aurangzeb'); return false;">
-                        View Full Profile &rarr;
-                    </a>
+                    <a href="#" class="btn-profile" onclick="showProfile('aurangzeb'); return false;">View Full Profile &rarr;</a>
                 </div>
             </div>
         </div>
@@ -1025,28 +714,92 @@ body.dark-mode .btn-outline-primary:hover {
 
         <div class="col-md-4">
             <div class="faculty-card">
-
-                <img src="https://i.ibb.co/9HCYGWmR/344e3fb7c75b32d4f3d9c0c1a61f7a71478.jpg"
-                     class="faculty-img"
-                     alt="Muhammad Umar">
-
+                <img src="https://i.ibb.co/9HCYGWmR/344e3fb7c75b32d4f3d9c0c1a61f7a71478.jpg" class="faculty-img" alt="Muhammad Umar">
                 <div class="faculty-info">
                     <h4 class="faculty-name">Mr. Muhammad Umar</h4>
                     <div class="faculty-role">Teaching Assistant</div>
-
                     <div class="faculty-icons">
-                        <a href="tel:03403555064" aria-label="Call Teaching Assistant">
-                            <i class="fas fa-phone"></i>
-                        </a>
-                        <a href="mailto:muhammadumar@quest.edu.pk" aria-label="Email Teaching Assistant">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                        <a href="tel:03403555064" aria-label="Call Teaching Assistant"><i class="fas fa-phone"></i></a>
+                        <a href="mailto:muhammadumar@quest.edu.pk" aria-label="Email Teaching Assistant"><i class="fas fa-envelope"></i></a>
                     </div>
+                    <a href="#" class="btn-profile" onclick="showProfile('umar'); return false;">View Full Profile &rarr;</a>
+                </div>
+            </div>
+        </div>
 
-                    <a href="#" class="btn-profile"
-                       onclick="showProfile('umar'); return false;">
-                        View Full Profile &rarr;
-                    </a>
+    </div>
+
+    <!-- SUBJECT TEACHERS -->
+    <h2 class="section-title" id="subject-section">
+        <span class="badge">4</span> Subject Teachers
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- ALI ASGHAR -->
+        <div class="col-md-4">
+            <div class="faculty-card">
+                <div class="faculty-img d-flex align-items-center justify-content-center bg-light text-secondary">
+                    <i class="fas fa-user-tie fa-5x"></i>
+                </div>
+                <div class="faculty-info">
+                    <h4 class="faculty-name">Mr. Ali Asghar Chandio</h4>
+                    <div class="faculty-role">Subject Teacher (Functional English)</div>
+                    <div class="faculty-icons">
+                        <a href="#" aria-label="Email Ali Asghar"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <a href="#" class="btn-profile" onclick="showProfile('ali'); return false;">View Full Profile &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALIMULLAH -->
+        <div class="col-md-4">
+            <div class="faculty-card">
+                <div class="faculty-img d-flex align-items-center justify-content-center bg-light text-secondary">
+                    <i class="fas fa-user-tie fa-5x"></i>
+                </div>
+                <div class="faculty-info">
+                    <h4 class="faculty-name">Mr. Salimullah Bhutto</h4>
+                    <div class="faculty-role">Subject Teacher (Islamic Studies / Ethics)</div>
+                    <div class="faculty-icons">
+                        <a href="#" aria-label="Email Salimullah"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <a href="#" class="btn-profile" onclick="showProfile('salimullah'); return false;">View Full Profile &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TARIQ KERIO -->
+        <div class="col-md-4">
+            <div class="faculty-card">
+                <div class="faculty-img d-flex align-items-center justify-content-center bg-light text-secondary">
+                    <i class="fas fa-user-tie fa-5x"></i>
+                </div>
+                <div class="faculty-info">
+                    <h4 class="faculty-name">Mr. Tariq Kerio</h4>
+                    <div class="faculty-role">Subject Teacher (Pakistan Studies)</div>
+                    <div class="faculty-icons">
+                        <a href="#" aria-label="Email Tariq Kerio"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <a href="#" class="btn-profile" onclick="showProfile('tariq'); return false;">View Full Profile &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- RAVI KUMAR -->
+        <div class="col-md-4">
+            <div class="faculty-card">
+                <div class="faculty-img d-flex align-items-center justify-content-center bg-light text-secondary">
+                    <i class="fas fa-user-tie fa-5x"></i>
+                </div>
+                <div class="faculty-info">
+                    <h4 class="faculty-name">Mr. Ravi Kumar</h4>
+                    <div class="faculty-role">Subject Teacher (Pre-Calculus-I)</div>
+                    <div class="faculty-icons">
+                        <a href="#" aria-label="Email Ravi Kumar"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <a href="#" class="btn-profile" onclick="showProfile('ravi'); return false;">View Full Profile &rarr;</a>
                 </div>
             </div>
         </div>
@@ -1058,75 +811,40 @@ body.dark-mode .btn-outline-primary:hover {
 <!-- ==============================
      DEAN PROFILE
 ================================ -->
-
 <div id="profile-dean" class="profile-details container mb-5">
-
-    <a href="#" onclick="hideProfile(); return false;"
-       class="btn btn-outline-primary mb-4">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4">
         <i class="fas fa-arrow-left"></i> Back to Faculty
     </a>
-
     <div class="profile-header">
         <div class="row align-items-center">
-
             <div class="col-md-3 text-center">
-                <img src="https://i.ibb.co/ynYfQ7Nv/518b1f4d14336643edb42d5e8a82ed9adb.jpg"
-                     class="profile-pic-large"
-                     alt="Prof Dr M Ibrahim Channa">
+                <img src="https://i.ibb.co/ynYfQ7Nv/518b1f4d14336643edb42d5e8a82ed9adb.jpg" class="profile-pic-large" alt="Prof Dr M Ibrahim Channa">
             </div>
-
             <div class="col-md-9">
                 <h1 class="profile-name-large">Prof. Dr. M. Ibrahim Channa</h1>
-
-                <p class="profile-title-large">
-                    Dean - Faculty of Information Sciences & Technology<br>
-                    Professor - Department of Cyber Security
-                </p>
-
+                <p class="profile-title-large">Dean - Faculty of Information Sciences & Technology<br>Professor - Department of Cyber Security</p>
                 <div class="profile-tags">
                     <span>Ph.D. (Computer Engineering)</span>
                     <span>M.E. (Computer Systems)</span>
                     <span>B.E. (Computer Systems)</span>
                 </div>
-
                 <p class="mt-3" style="color:var(--text-color); opacity:0.8;">
                     He is one of the senior-most faculty members of the university and has previously served as the Chairman of the Department of Information Technology. With over 18 years of teaching and research experience, he has contributed significantly to the academic growth of the university.
                 </p>
             </div>
-
         </div>
     </div>
-
     <div class="stats-container">
         <div class="row">
-
-            <div class="col-4 stat-box">
-                <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                <div class="stat-number">18+</div>
-                <div class="stat-label">Years Teaching</div>
-            </div>
-
-            <div class="col-4 stat-box">
-                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
-                <div class="stat-number">4</div>
-                <div class="stat-label">Key Positions</div>
-            </div>
-
-            <div class="col-4 stat-box">
-                <div class="stat-icon"><i class="fas fa-microscope"></i></div>
-                <div class="stat-number">4</div>
-                <div class="stat-label">Research Areas</div>
-            </div>
-
+            <div class="col-4 stat-box"><div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div><div class="stat-number">18+</div><div class="stat-label">Years Teaching</div></div>
+            <div class="col-4 stat-box"><div class="stat-icon"><i class="fas fa-briefcase"></i></div><div class="stat-number">4</div><div class="stat-label">Key Positions</div></div>
+            <div class="col-4 stat-box"><div class="stat-icon"><i class="fas fa-microscope"></i></div><div class="stat-number">4</div><div class="stat-label">Research Areas</div></div>
         </div>
     </div>
-
     <div class="row">
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Experience</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Professor & Dean, Faculty of IST (2025 - Present)</li>
                     <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Associate Professor, QUEST (2018 - 2025)</li>
@@ -1135,19 +853,15 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Contact Info</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> ibrahim.channa@quest.edu.pk</li>
                     <li class="mb-2"><i class="fas fa-phone text-primary me-2"></i> 0333-1909997</li>
                     <li><i class="fas fa-map-marker-alt text-primary me-2"></i> Dean Office, Faculty of IST, QUEST</li>
                 </ul>
-
                 <h5 class="text-primary fw-bold mb-3 mt-3">Research Interests</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Cyber Security and Network Security</li>
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Power Quality Disturbances Classification</li>
@@ -1155,54 +869,39 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
     </div>
 </div>
 
 <!-- ==============================
      CHAIRMAN PROFILE
 ================================ -->
-
 <div id="profile-adnan" class="profile-details container mb-5">
-
-    <a href="#" onclick="hideProfile(); return false;"
-       class="btn btn-outline-primary mb-4">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4">
         <i class="fas fa-arrow-left"></i> Back to Faculty
     </a>
-
     <div class="profile-header">
         <div class="row align-items-center">
-
             <div class="col-md-3 text-center">
-                <img src="https://i.ibb.co/0ypSvtRv/2298f54a1aaca2040c79c6c6c23a3cd59a1.jpg"
-                     class="profile-pic-large"
-                     alt="Dr Adnan Ahmed Arain">
+                <img src="https://i.ibb.co/0ypSvtRv/2298f54a1aaca2040c79c6c6c23a3cd59a1.jpg" class="profile-pic-large" alt="Dr Adnan Ahmed Arain">
             </div>
-
             <div class="col-md-9">
                 <h1 class="profile-name-large">Dr. Adnan Ahmed Arain</h1>
                 <p class="profile-title-large">Chairman - Department of Cyber Security</p>
-
                 <div class="profile-tags">
                     <span>Ph.D. (Malaysia)</span>
                     <span>M.S. (Malaysia)</span>
                     <span>B.E. (QUEST)</span>
                 </div>
-
                 <p class="mt-3" style="color:var(--text-color); opacity:0.8;">
                     He is leading the department with a focus on excellence and innovation. He has also served as a core organizer for international conferences like ICCSET at QUEST.
                 </p>
             </div>
-
         </div>
     </div>
-
     <div class="row">
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Experience</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Chairman, Cyber Security Dept, QUEST (2022 - Present)</li>
                     <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Assistant Professor, QUEST (2015 - 2025)</li>
@@ -1210,19 +909,15 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Contact Info</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> adnan.ahmed03@quest.edu.pk</li>
                     <li class="mb-2"><i class="fas fa-phone text-primary me-2"></i> 0333-7019868</li>
                     <li><i class="fas fa-map-marker-alt text-primary me-2"></i> Chairman Office, Cyber Security Dept</li>
                 </ul>
-
                 <h5 class="text-primary fw-bold mb-3 mt-3">Research Interests</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Cyber Security & Network Security</li>
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Digital Forensics & Penetration Testing</li>
@@ -1230,54 +925,41 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
     </div>
 </div>
 
 <!-- ==============================
      SAIFULLAH PROFILE
 ================================ -->
-
 <div id="profile-saifullah" class="profile-details container mb-5">
-
-    <a href="#" onclick="hideProfile(); return false;"
-       class="btn btn-outline-primary mb-4">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4">
         <i class="fas fa-arrow-left"></i> Back to Faculty
     </a>
-
     <div class="profile-header">
         <div class="row align-items-center">
-
             <div class="col-md-3 text-center">
                 <div class="profile-pic-large d-flex align-items-center justify-content-center bg-light text-secondary">
                     <i class="fas fa-user-tie fa-5x"></i>
                 </div>
             </div>
-
             <div class="col-md-9">
                 <h1 class="profile-name-large">Dr. Saifullah Memon</h1>
                 <p class="profile-title-large">Professor</p>
-
                 <div class="profile-tags">
                     <span>Ph.D. (Computer Science)</span>
                     <span>M.E. (Computer Systems)</span>
                     <span>B.E. (Computer Systems)</span>
                 </div>
-
                 <p class="mt-3" style="color:var(--text-color); opacity:0.8;">
                     He is one of the senior faculty members of the department with extensive experience in teaching and research. He has contributed significantly to research in wireless sensor networks.
                 </p>
             </div>
-
         </div>
     </div>
-
     <div class="row">
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Experience</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Professor, QUEST (2022 - Present)</li>
                     <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Associate Professor, QUEST (2018 - 2022)</li>
@@ -1285,18 +967,14 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Contact Info</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> memonsaifullah@quest.edu.pk</li>
                     <li class="mb-2"><i class="fas fa-phone text-primary me-2"></i> 0317-8003004</li>
                 </ul>
-
                 <h5 class="text-primary fw-bold mb-3 mt-3">Research Interests</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Wireless Body Area Networks</li>
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Wireless Sensor Networks (WSN)</li>
@@ -1304,65 +982,48 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
     </div>
 </div>
 
 <!-- ==============================
      AWAIS PROFILE
 ================================ -->
-
 <div id="profile-awais" class="profile-details container mb-5">
-
-    <a href="#" onclick="hideProfile(); return false;"
-       class="btn btn-outline-primary mb-4">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4">
         <i class="fas fa-arrow-left"></i> Back to Faculty
     </a>
-
     <div class="profile-header">
         <div class="row align-items-center">
-
             <div class="col-md-3 text-center">
-                <img src="https://i.ibb.co/1xjmKYX/IMG-20261018-WA0042.jpg"
-                     class="profile-pic-large"
-                     alt="Dr Muhammad Awais Rajput">
+                <img src="https://i.ibb.co/1xjmKYX/IMG-20261018-WA0042.jpg" class="profile-pic-large" alt="Dr Muhammad Awais Rajput">
             </div>
-
             <div class="col-md-9">
                 <h1 class="profile-name-large">Dr. Muhammad Awais Rajput</h1>
                 <p class="profile-title-large">Assistant Professor</p>
-
                 <div class="profile-tags">
                     <span>Ph.D. (CS / IT)</span>
                     <span>M.E. (Computer Systems)</span>
                     <span>B.E. (Computer Systems)</span>
                 </div>
-
                 <p class="mt-3" style="color:var(--text-color); opacity:0.8;">
                     He is part of the core faculty team since the establishment of the department in 2022. He has a strong background in computer science and cyber security education with a focus on emerging cyber threats and secure systems.
                 </p>
             </div>
-
         </div>
     </div>
-
     <div class="row">
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Contact Info</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> awaisrajput@quest.edu.pk</li>
                     <li><i class="fas fa-map-marker-alt text-primary me-2"></i> Faculty Office, Cyber Security Dept</li>
                 </ul>
             </div>
         </div>
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Research Interests</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Cyber Security Intelligence & Blockchain</li>
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> DDoS Attack Detection</li>
@@ -1370,287 +1031,245 @@ body.dark-mode .btn-outline-primary:hover {
                 </ul>
             </div>
         </div>
-
     </div>
 </div>
 
 <!-- ==============================
      AURANGZEB PROFILE
 ================================ -->
-
 <div id="profile-aurangzeb" class="profile-details container mb-5">
-
-    <a href="#" onclick="hideProfile(); return false;"
-       class="btn btn-outline-primary mb-4">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4">
         <i class="fas fa-arrow-left"></i> Back to Faculty
     </a>
-
     <div class="profile-header">
         <div class="row align-items-center">
-
             <div class="col-md-3 text-center">
-                <img src="https://i.ibb.co/ch2S23Fs/34609bd3c23eb144859883d6e49113d5c96.png"
-                     class="profile-pic-large"
-                     alt="Muhammad Aurangzeb">
+                <img src="https://i.ibb.co/ch2S23Fs/34609bd3c23eb144859883d6e49113d5c96.png" class="profile-pic-large" alt="Muhammad Aurangzeb">
             </div>
-
             <div class="col-md-9">
                 <h1 class="profile-name-large">Mr. Muhammad Aurangzeb</h1>
                 <p class="profile-title-large">Lecturer</p>
-
                 <div class="profile-tags">
                     <span>M.E. (Computer Systems)</span>
                     <span>B.E. (Computer Systems)</span>
                 </div>
-
                 <p class="mt-3" style="color:var(--text-color); opacity:0.8;">
                     He is a dedicated faculty member involved in teaching core cyber security and computer science subjects to undergraduate students. He is actively involved in lab work and academic development of the department.
                 </p>
             </div>
-
         </div>
     </div>
-
     <div class="row">
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Contact Info</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> m.aurangzeb@quest.edu.pk</li>
                     <li class="mb-2"><i class="fas fa-phone text-primary me-2"></i> 0302-5126916</li>
                 </ul>
             </div>
         </div>
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Research Interests</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Cyber Security & Network Security</li>
                     <li><i class="fas fa-flask text-primary me-2"></i> Ethical Hacking & Vulnerability Assessment</li>
                 </ul>
             </div>
         </div>
-
     </div>
 </div>
 
 <!-- ==============================
      UMAR PROFILE
 ================================ -->
-
 <div id="profile-umar" class="profile-details container mb-5">
-
-    <a href="#" onclick="hideProfile(); return false;"
-       class="btn btn-outline-primary mb-4">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4">
         <i class="fas fa-arrow-left"></i> Back to Faculty
     </a>
-
     <div class="profile-header">
         <div class="row align-items-center">
-
             <div class="col-md-3 text-center">
-                <img src="https://i.ibb.co/9HCYGWmR/344e3fb7c75b32d4f3d9c0c1a61f7a71478.jpg"
-                     class="profile-pic-large"
-                     alt="Muhammad Umar">
+                <img src="https://i.ibb.co/9HCYGWmR/344e3fb7c75b32d4f3d9c0c1a61f7a71478.jpg" class="profile-pic-large" alt="Muhammad Umar">
             </div>
-
             <div class="col-md-9">
                 <h1 class="profile-name-large">Mr. Muhammad Umar</h1>
                 <p class="profile-title-large">Teaching Assistant</p>
-
                 <div class="profile-tags">
                     <span>M.S. (In Progress)</span>
                     <span>B.E. (Computer Systems)</span>
                 </div>
-
                 <p class="mt-3" style="color:var(--text-color); opacity:0.8;">
                     He assists in conducting lab sessions, managing practical work, and supporting students in core programming and cyber security courses. He plays a vital role in the academic and laboratory activities of the department.
                 </p>
             </div>
-
         </div>
     </div>
-
     <div class="row">
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Contact Info</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> muhammadumar@quest.edu.pk</li>
                     <li class="mb-2"><i class="fas fa-phone text-primary me-2"></i> 0340-3555064</li>
                 </ul>
             </div>
         </div>
-
         <div class="col-md-6 mb-4">
             <div class="card p-4 h-100 shadow-sm border-0">
                 <h5 class="text-primary fw-bold mb-3">Research Interests</h5>
-
                 <ul class="list-unstyled">
                     <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i> Cyber Security & Digital Forensics</li>
                     <li><i class="fas fa-flask text-primary me-2"></i> Computer Networks & System Administration</li>
                 </ul>
             </div>
         </div>
-
     </div>
 </div>
 
 <!-- ==============================
-     FOOTER - SAME AS INDEX
+     SUBJECT TEACHER PROFILES (Placeholders)
 ================================ -->
+<div id="profile-ali" class="profile-details container mb-5">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4"><i class="fas fa-arrow-left"></i> Back to Faculty</a>
+    <div class="profile-header">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <div class="profile-pic-large d-flex align-items-center justify-content-center bg-light text-secondary"><i class="fas fa-user-tie fa-5x"></i></div>
+            </div>
+            <div class="col-md-9">
+                <h1 class="profile-name-large">Mr. Ali Asghar Chandio</h1>
+                <p class="profile-title-large">Subject Teacher - Functional English</p>
+                <div class="profile-tags"><span>English Language</span><span>Communication</span></div>
+                <p class="mt-3" style="color:var(--text-color); opacity:0.8;">Detailed profile coming soon.</p>
+            </div>
+        </div>
+    </div>
+</div>
 
+<div id="profile-salimullah" class="profile-details container mb-5">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4"><i class="fas fa-arrow-left"></i> Back to Faculty</a>
+    <div class="profile-header">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <div class="profile-pic-large d-flex align-items-center justify-content-center bg-light text-secondary"><i class="fas fa-user-tie fa-5x"></i></div>
+            </div>
+            <div class="col-md-9">
+                <h1 class="profile-name-large">Mr. Salimullah Bhutto</h1>
+                <p class="profile-title-large">Subject Teacher - Islamic Studies / Ethics</p>
+                <div class="profile-tags"><span>Islamic Studies</span><span>Ethics</span></div>
+                <p class="mt-3" style="color:var(--text-color); opacity:0.8;">Detailed profile coming soon.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="profile-tariq" class="profile-details container mb-5">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4"><i class="fas fa-arrow-left"></i> Back to Faculty</a>
+    <div class="profile-header">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <div class="profile-pic-large d-flex align-items-center justify-content-center bg-light text-secondary"><i class="fas fa-user-tie fa-5x"></i></div>
+            </div>
+            <div class="col-md-9">
+                <h1 class="profile-name-large">Mr. Tariq Kerio</h1>
+                <p class="profile-title-large">Subject Teacher - Pakistan Studies</p>
+                <div class="profile-tags"><span>Pakistan Studies</span><span>History</span></div>
+                <p class="mt-3" style="color:var(--text-color); opacity:0.8;">Detailed profile coming soon.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="profile-ravi" class="profile-details container mb-5">
+    <a href="#" onclick="hideProfile(); return false;" class="btn btn-outline-primary mb-4"><i class="fas fa-arrow-left"></i> Back to Faculty</a>
+    <div class="profile-header">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <div class="profile-pic-large d-flex align-items-center justify-content-center bg-light text-secondary"><i class="fas fa-user-tie fa-5x"></i></div>
+            </div>
+            <div class="col-md-9">
+                <h1 class="profile-name-large">Mr. Ravi Kumar</h1>
+                <p class="profile-title-large">Subject Teacher - Pre-Calculus-I</p>
+                <div class="profile-tags"><span>Mathematics</span><span>Pre-Calculus</span></div>
+                <p class="mt-3" style="color:var(--text-color); opacity:0.8;">Detailed profile coming soon.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
 <footer>
     <p>© 2026 Cyber Security Department, QUEST. All Rights Reserved.</p>
-    <p style="font-size:0.8rem; color:#888; margin-top:10px;">
-        Developed by Mariam Khan
-    </p>
+    <p class="footer-credit">Developed by Mariam Khan</p>
 </footer>
 
-<!-- ==============================
-     SCRIPTS
-================================ -->
-
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 <script>
+  // THEME
+  function applyTheme(theme) {
+      document.body.classList.toggle('dark-mode', theme === 'dark');
+      const icon = document.getElementById('theme-icon');
+      if(icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  }
+  function toggleTheme() {
+      const newTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', newTheme);
+      applyTheme(newTheme);
+  }
+  document.addEventListener('DOMContentLoaded', () => applyTheme(localStorage.getItem('theme') || 'light'));
+  window.addEventListener('storage', (e) => { if(e.key === 'theme') applyTheme(e.newValue || 'light'); });
 
-/* ==============================
-   THEME TOGGLE
-   Shared theme with index.html
-================================ */
+  // SIDEBAR
+  function toggleSidebar() {
+      document.getElementById('sidebar').classList.add('active');
+      document.getElementById('sidebarOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('active');
+      document.getElementById('sidebarOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeSidebar(); });
 
-function toggleTheme() {
-    const body = document.body;
-    const icon = document.getElementById('theme-icon');
+  // PROFILE FUNCTIONS
+  function showProfile(profileId) {
+      document.getElementById('main-header').style.display = 'none';
+      document.getElementById('filter-section').style.display = 'none';
+      document.getElementById('main-container').style.display = 'none';
+      
+      const profiles = document.querySelectorAll('.profile-details');
+      profiles.forEach(profile => profile.classList.remove('active'));
+      
+      const selectedProfile = document.getElementById('profile-' + profileId);
+      if (selectedProfile) {
+          selectedProfile.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    body.classList.toggle('dark-mode');
+  function hideProfile() {
+      const profiles = document.querySelectorAll('.profile-details');
+      profiles.forEach(profile => profile.classList.remove('active'));
+      
+      document.getElementById('main-header').style.display = 'block';
+      document.getElementById('filter-section').style.display = 'block';
+      document.getElementById('main-container').style.display = 'block';
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    if (body.classList.contains('dark-mode')) {
-        localStorage.setItem('theme', 'dark');
-
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-    } else {
-        localStorage.setItem('theme', 'light');
-
-        if (icon) {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
-        }
-    }
-}
-
-/* Load saved theme when page opens */
-document.addEventListener("DOMContentLoaded", () => {
-    const savedTheme = localStorage.getItem('theme');
-    const icon = document.getElementById('theme-icon');
-
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark-mode');
-
-        if (icon) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-    }
-});
-
-/* ==============================
-   SIDEBAR FUNCTIONS
-================================ */
-
-function toggleSidebar() {
-    document.getElementById('sidebar').classList.add('active');
-    document.getElementById('sidebarOverlay').classList.add('active');
-}
-
-function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('active');
-    document.getElementById('sidebarOverlay').classList.remove('active');
-}
-
-/* Close sidebar with Escape key */
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        closeSidebar();
-    }
-});
-
-/* ==============================
-   PROFILE FUNCTIONS
-================================ */
-
-function showProfile(profileId) {
-
-    document.getElementById('main-header').style.display = 'none';
-    document.getElementById('filter-section').style.display = 'none';
-    document.getElementById('main-container').style.display = 'none';
-
-    const profiles = document.querySelectorAll('.profile-details');
-
-    profiles.forEach(profile => {
-        profile.classList.remove('active');
-    });
-
-    const selectedProfile = document.getElementById('profile-' + profileId);
-
-    if (selectedProfile) {
-        selectedProfile.classList.add('active');
-    } else {
-        console.log("Profile not found: " + profileId);
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-function hideProfile() {
-
-    const profiles = document.querySelectorAll('.profile-details');
-
-    profiles.forEach(profile => {
-        profile.classList.remove('active');
-    });
-
-    document.getElementById('main-header').style.display = 'block';
-    document.getElementById('filter-section').style.display = 'block';
-    document.getElementById('main-container').style.display = 'block';
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-/* ==============================
-   DESIGNATION FILTER
-================================ */
-
-function jumpToSection(sectionId) {
-
-    hideProfile();
-
-    const element = document.getElementById(sectionId + '-section');
-
-    if (element) {
-        element.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    }
-}
-
+  // DESIGNATION FILTER
+  function jumpToSection(sectionId) {
+      hideProfile();
+      const element = document.getElementById(sectionId + '-section');
+      if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+  }
 </script>
 
 </body>

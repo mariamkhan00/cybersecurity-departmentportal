@@ -1,1 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research | Cyber Security Department - QUEST Nawabshah</title>
+<meta name="description" content="Explore cybersecurity research themes, student research, research facilities and academic collaboration at the Cyber Security Department, QUEST Nawabshah.">
 
+<!-- Department logo and large browser-tab favicon -->
+<link rel="icon" type="image/png" sizes="512x512" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="icon" type="image/png" sizes="192x192" href="Department%20of%20Cyber%20Security%20Seal.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Department%20of%20Cyber%20Security%20Seal.png">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#0B72B9;
+    --primary-dark:#084e80;
+    --nav-bg:#ffffff;
+    --nav-text:#333333;
+    --body-bg:#f4f7fb;
+    --text-color:#333333;
+    --card-bg:#ffffff;
+    --card-border:rgba(0,0,0,.08);
+    --footer-bg:#0A1929;
+    --muted:#778394;
+}
+body.dark-mode{
+    --nav-bg:#0f172a;
+    --nav-text:#e2e8f0;
+    --body-bg:#0b1220;
+    --text-color:#e2e8f0;
+    --card-bg:#172338;
+    --card-border:rgba(255,255,255,.1);
+    --footer-bg:#020617;
+    --muted:#a6b4c7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    background:var(--body-bg);
+    color:var(--text-color);
+    transition:background .3s,color .3s;
+}
+a{transition:.25s}
+.top-strip{
+    min-height:34px;padding:0 6.2%;background:#0B4F91;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px;
+}
+.top-strip-left,.top-strip-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top-strip a{color:#fff;text-decoration:none}
+.top-strip a:hover{color:#bfeaff}
+.apply-top{background:#F39A12;padding:9px 18px;font-weight:700}
+.top-header{
+    min-height:86px;padding:12px 6.2%;display:flex;align-items:center;justify-content:space-between;
+    gap:22px;position:sticky;top:0;z-index:2000;background:var(--nav-bg);
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+.header-left{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.university-logo{
+    width:57px;height:57px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.brand-name{color:var(--nav-text);font-size:19px;font-weight:700;line-height:1.3;white-space:nowrap}
+.brand-subtitle{color:#888;font-size:11px;font-weight:500;letter-spacing:.35px}
+.main-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.45vw,23px);margin-left:auto}
+.main-nav a{color:var(--nav-text);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+.main-nav a:hover,.main-nav a.active{color:var(--primary)}
+.nav-dropdown{position:relative}
+.nav-drop-trigger{display:flex;align-items:center;gap:6px;padding:12px 0}
+.nav-drop-trigger i{font-size:10px}
+.nav-dropdown-menu{
+    display:none;position:absolute;top:100%;left:0;min-width:205px;padding:8px;
+    background:var(--nav-bg);border:1px solid var(--card-border);border-radius:10px;
+    box-shadow:0 12px 28px rgba(0,0,0,.16);z-index:2500;
+}
+.nav-dropdown-menu a{display:block;padding:10px 12px;border-radius:7px}
+.nav-dropdown-menu a:hover{background:rgba(11,114,185,.12)}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle-btn,.menu-toggle{
+    width:42px;height:42px;border:1px solid var(--card-border);border-radius:10px;
+    background:transparent;color:var(--nav-text);cursor:pointer;font-size:17px;transition:.25s;
+}
+.theme-toggle-btn:hover,.menu-toggle:hover{background:var(--primary);color:#fff}
+.menu-toggle{display:none}
+.sidebar{
+    position:fixed;top:0;left:-290px;width:280px;height:100vh;background:var(--nav-bg);
+    z-index:3000;padding:22px 18px;overflow-y:auto;box-shadow:5px 0 25px rgba(0,0,0,.15);
+    transition:left .3s ease;
+}
+.sidebar.active{left:0}
+.sidebar-header{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    padding-bottom:18px;border-bottom:1px solid var(--card-border);
+}
+.sidebar-heading{font-weight:700;font-size:18px;color:var(--primary)}
+.sidebar-close{border:0;background:transparent;color:var(--nav-text);font-size:22px;cursor:pointer}
+.sidebar-link{
+    display:flex;align-items:center;gap:13px;padding:13px 14px;margin-bottom:5px;
+    border-radius:8px;color:var(--nav-text);text-decoration:none;font-size:15px;font-weight:600;
+}
+.sidebar-link i{width:22px;text-align:center;color:var(--primary)}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(11,114,185,.12);color:var(--primary)}
+.submenu{padding-left:30px;margin-bottom:8px}
+.submenu a{display:block;padding:10px 12px;color:var(--nav-text);text-decoration:none;font-size:14px;border-radius:7px}
+.submenu a:hover{background:rgba(11,114,185,.12);color:var(--primary)}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2500;display:none}
+.sidebar-overlay.active{display:block}
+
+/* Hero */
+.page-hero{
+    position:relative;overflow:hidden;min-height:390px;display:flex;align-items:center;padding:65px 6.2%;
+    background:linear-gradient(110deg,rgba(4,23,48,.96),rgba(7,70,125,.84)),
+    url('https://i.ibb.co/b5BmC0BQ/telecom-building.jpg') center/cover no-repeat;
+}
+.page-hero:before{
+    content:"";position:absolute;width:400px;height:400px;right:5%;top:-100px;
+    border:1px solid rgba(255,255,255,.12);border-radius:50%;
+    box-shadow:0 0 0 40px rgba(255,255,255,.025),0 0 0 80px rgba(255,255,255,.02);
+}
+.page-hero-content{position:relative;z-index:2;max-width:850px;color:#fff;animation:fadeUp .8s ease both}
+.breadcrumb-custom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:25px;color:rgba(255,255,255,.75)}
+.breadcrumb-custom a{color:#fff;text-decoration:none}
+.breadcrumb-custom a:hover{color:#5ddcff}
+.hero-label{
+    display:inline-block;padding:8px 15px;border-radius:30px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:18px;
+}
+.page-hero h1{font-size:clamp(34px,5vw,55px);font-weight:800;line-height:1.15;margin-bottom:18px;color:#fff}
+.page-hero p{font-size:17px;line-height:1.8;color:rgba(255,255,255,.86);max-width:700px;margin:0}
+.hero-divider{width:75px;height:4px;border-radius:5px;background:#36b9ed;margin-top:24px}
+
+/* Shared section styles */
+.section{padding:75px 0}
+.section-label{
+    color:var(--primary);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    text-align:center;display:block;margin-bottom:12px;
+}
+.section-title{color:var(--text-color);font-size:clamp(25px,3vw,34px);font-weight:800;text-align:center;margin-bottom:14px}
+.section-subtitle{text-align:center;color:var(--muted);margin:0 auto 42px;max-width:760px;line-height:1.8}
+.intro-section{background:var(--card-bg);border-bottom:1px solid var(--card-border)}
+.intro-panel{
+    display:flex;align-items:center;gap:30px;max-width:1000px;margin:auto;padding:32px;
+    border-radius:18px;background:var(--body-bg);border:1px solid var(--card-border);
+}
+.intro-icon{
+    width:88px;height:88px;flex-shrink:0;border-radius:20px;display:flex;align-items:center;
+    justify-content:center;background:linear-gradient(135deg,#0B72B9,#19b9e8);color:#fff;
+    font-size:37px;box-shadow:0 10px 25px rgba(11,114,185,.2);
+}
+.intro-panel h3{font-size:23px;font-weight:800;margin-bottom:10px}
+.intro-panel p{color:var(--muted);line-height:1.9;margin:0}
+.research-card{
+    position:relative;height:100%;padding:30px;border-radius:17px;background:var(--card-bg);
+    border:1px solid var(--card-border);box-shadow:0 8px 25px rgba(0,0,0,.045);
+    overflow:hidden;transition:.3s;
+}
+.research-card:before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:4px;
+    background:linear-gradient(90deg,#0B72B9,#36c6ec);
+}
+.research-card:hover{transform:translateY(-7px);box-shadow:0 15px 35px rgba(11,114,185,.12)}
+.card-icon{
+    width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    background:rgba(11,114,185,.12);color:var(--primary);font-size:27px;margin-bottom:20px;
+}
+.research-card h4{color:var(--primary);font-weight:800;font-size:20px;margin-bottom:13px}
+.research-card p{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
+.research-card ul{padding-left:19px;margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
+.theme-section{background:var(--card-bg)}
+.theme-card{
+    display:flex;gap:18px;height:100%;padding:25px;border:1px solid var(--card-border);
+    border-radius:15px;background:var(--body-bg);transition:.3s;
+}
+.theme-card:hover{transform:translateY(-5px);border-color:rgba(11,114,185,.4);box-shadow:0 12px 25px rgba(11,114,185,.1)}
+.theme-number{
+    width:48px;height:48px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;
+    justify-content:center;color:#fff;background:linear-gradient(135deg,#0B72B9,#19b9e8);
+    font-size:18px;font-weight:800;
+}
+.theme-card h5{color:var(--primary);font-size:16px;font-weight:800;margin-bottom:8px}
+.theme-card p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.process-section{position:relative}
+.process-step{
+    text-align:center;height:100%;padding:28px 22px;border-radius:16px;background:var(--card-bg);
+    border:1px solid var(--card-border);transition:.3s;
+}
+.process-step:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(11,114,185,.1)}
+.process-icon{
+    width:68px;height:68px;margin:0 auto 18px;border-radius:19px;display:flex;align-items:center;
+    justify-content:center;background:rgba(11,114,185,.12);color:var(--primary);font-size:27px;
+}
+.process-step h5{font-weight:800;font-size:17px;margin-bottom:10px}
+.process-step p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.highlight-band{
+    background:linear-gradient(120deg,#092b4e,#0B72B9);color:#fff;border-radius:20px;
+    padding:42px;text-align:center;box-shadow:0 12px 30px rgba(11,114,185,.16);
+}
+.highlight-band h2{font-weight:800;font-size:clamp(23px,3vw,32px);margin-bottom:13px}
+.highlight-band p{max-width:760px;margin:0 auto 22px;color:rgba(255,255,255,.85);line-height:1.8}
+.highlight-band a{
+    display:inline-block;background:#fff;color:#07558b;text-decoration:none;font-weight:800;
+    padding:12px 22px;border-radius:8px;
+}
+.highlight-band a:hover{background:#dff5ff;transform:translateY(-2px)}
+.note-panel{
+    padding:22px 25px;border-left:4px solid var(--primary);background:var(--card-bg);
+    border-radius:0 12px 12px 0;color:var(--muted);line-height:1.8;
+}
+footer{background:var(--footer-bg);color:#fff;text-align:center;padding:35px 15px}
+.footer-brand{font-size:18px;font-weight:800;margin-bottom:10px}
+.footer-credit{font-size:13px;color:#aab5c5;margin-top:12px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1200px){
+    .top-header{padding-left:2.5%;padding-right:2.5%;gap:12px}
+    .main-nav{gap:9px}
+    .main-nav a{font-size:12px}
+    .brand-name{font-size:16px}
+}
+@media(max-width:900px){
+    .top-strip{padding:7px 16px}
+    .top-strip-left span,.top-strip-right{display:none}
+    .top-header{min-height:76px;padding:10px 16px}
+    .menu-toggle{display:flex;align-items:center;justify-content:center}
+    .main-nav{display:none}
+    .page-hero{min-height:340px;padding:50px 6%}
+}
+@media(max-width:768px){
+    .top-strip{font-size:11px}
+    .top-strip-left{gap:12px}
+    .brand-name{font-size:14px;white-space:normal}
+    .brand-subtitle{font-size:10px}
+    .university-logo{width:45px;height:45px}
+    .header-left{gap:9px}
+    .nav-actions{gap:7px}
+    .theme-toggle-btn,.menu-toggle{width:38px;height:38px}
+    .page-hero{min-height:350px;padding:45px 22px}
+    .page-hero h1{font-size:34px}
+    .page-hero p{font-size:14px}
+    .section{padding:48px 0}
+    .section-title{font-size:26px}
+    .intro-panel{flex-direction:column;align-items:flex-start;padding:24px}
+    .highlight-band{padding:30px 22px}
+}
+@media(max-width:480px){
+    .top-strip-left{gap:9px}
+    .top-strip-left a{font-size:10px}
+    .page-hero h1{font-size:29px}
+    .theme-card{padding:20px;gap:13px}
+    .theme-number{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<!-- TOP BLUE STRIP -->
+<div class="top-strip">
+    <div class="top-strip-left">
+        <a href="mailto:info@quest.edu.pk"><i class="fas fa-envelope me-1"></i> info@quest.edu.pk</a>
+        <a href="tel:+922449370367"><i class="fas fa-phone me-1"></i> +92 244 9370367</a>
+    </div>
+    <div class="top-strip-right">
+        <a href="https://quest.edu.pk/" target="_blank" rel="noopener">QUEST Official Website <i class="fas fa-external-link-alt ms-1"></i></a>
+        <a class="apply-top" href="https://quest.edu.pk/apply-now/" target="_blank" rel="noopener">APPLY NOW <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+</div>
+
+<!-- STICKY HEADER / NAVIGATION -->
+<header class="top-header">
+    <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fas fa-bars"></i></button>
+        <img src="Department%20of%20Cyber%20Security%20Seal.png" alt="Department of Cyber Security Logo" class="university-logo">
+        <div>
+            <div class="brand-name">Cyber Security Department</div>
+            <div class="brand-subtitle">QUEST Nawabshah</div>
+        </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+            <a href="department.html" class="nav-drop-trigger">About <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="chairman.html">Chairman &amp; Dean</a>
+                <a href="department.html">Department</a>
+                <a href="labs.html">Laboratories</a>
+            </div>
+        </div>
+        <div class="nav-dropdown">
+            <a href="programs.html" class="nav-drop-trigger">Programs <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="programs.html">Undergraduate (BS)</a>
+                <a href="curriculum.html">Curriculum</a>
+                <a href="timetable.html">Timetable</a>
+            </div>
+        </div>
+        <a href="people.html">People</a>
+        <a href="research.html" class="active">Research</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change Theme" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
+</header>
+
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-heading"><i class="fas fa-shield-halved me-2"></i> Navigation</div>
+        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu"><i class="fas fa-times"></i></button>
+    </div>
+    <a href="index.html" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-home"></i> Home</a>
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#aboutMenu" role="button"><i class="fas fa-university"></i> About</a>
+    <div class="collapse submenu" id="aboutMenu">
+        <a href="chairman.html"><i class="fas fa-user-tie me-2"></i> Chairman &amp; Dean</a>
+        <a href="department.html"><i class="fas fa-shield-halved me-2"></i> Department</a>
+        <a href="labs.html"><i class="fas fa-microscope me-2"></i> Laboratories</a>
+    </div>
+    <a class="sidebar-link" data-bs-toggle="collapse" href="#programMenu" role="button"><i class="fas fa-graduation-cap"></i> Programs</a>
+    <div class="collapse submenu" id="programMenu">
+        <a href="programs.html"><i class="fas fa-book me-2"></i> Undergraduate (BS)</a>
+        <a href="curriculum.html"><i class="fas fa-list me-2"></i> Curriculum</a>
+        <a href="timetable.html"><i class="fas fa-calendar me-2"></i> Timetable</a>
+    </div>
+    <a href="people.html" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-users"></i> People</a>
+    <a href="research.html" class="sidebar-link active" onclick="closeSidebar()"><i class="fas fa-flask"></i> Research</a>
+    <a href="events.html" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-calendar-alt"></i> Events</a>
+    <a href="index.html#contact" class="sidebar-link" onclick="closeSidebar()"><i class="fas fa-envelope"></i> Contact</a>
+</aside>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <div class="breadcrumb-custom">
+            <a href="index.html">Home</a><i class="fas fa-chevron-right"></i>
+            <span>Research</span>
+        </div>
+        <span class="hero-label"><i class="fas fa-microscope me-2"></i> QUEST NAWABSHAH</span>
+        <h1>Research &amp;<br>Innovation</h1>
+        <p>Exploring cybersecurity challenges, developing practical solutions and encouraging research-led learning for a safer digital future.</p>
+        <div class="hero-divider"></div>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="section intro-section">
+    <div class="container">
+        <span class="section-label">Research at QUEST</span>
+        <h2 class="section-title">Advancing Knowledge in Cyber Security</h2>
+        <p class="section-subtitle">Research connects academic knowledge with real-world security challenges. It helps students and researchers investigate emerging threats, test ideas and develop responsible technology solutions.</p>
+        <div class="intro-panel">
+            <div class="intro-icon"><i class="fas fa-shield-halved"></i></div>
+            <div>
+                <h3>Building a Research-Oriented Environment</h3>
+                <p>The Department of Cyber Security aims to promote curiosity, analytical thinking, practical investigation and innovation. Research activities can support learning in areas such as network security, digital forensics, secure software, privacy and emerging technologies. Students are encouraged to explore problems, study existing work, conduct ethical experiments and communicate their findings clearly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESEARCH OBJECTIVES -->
+<section class="section">
+    <div class="container">
+        <span class="section-label">Our Direction</span>
+        <h2 class="section-title">Research Objectives</h2>
+        <p class="section-subtitle">A strong research culture supports academic development and prepares students to respond thoughtfully to evolving cybersecurity needs.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h4>Innovation</h4>
+                    <p>Encourage new ideas and practical approaches for identifying, understanding and addressing cybersecurity problems.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                    <h4>Knowledge Development</h4>
+                    <p>Build strong foundations through literature review, technical study, experimentation and critical evaluation.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h4>Student Engagement</h4>
+                    <p>Involve students in research discussions, supervised projects, technical exploration and academic presentations.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>Collaboration</h4>
+                    <p>Promote knowledge exchange and opportunities to work with academic, professional and technology communities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESEARCH AREAS -->
+<section class="section theme-section">
+    <div class="container">
+        <span class="section-label">Areas of Exploration</span>
+        <h2 class="section-title">Research Focus Areas</h2>
+        <p class="section-subtitle">These are broad cybersecurity research themes suitable for academic exploration, student projects and future research initiatives.</p>
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">01</div>
+                    <div><h5>Network &amp; Infrastructure Security</h5><p>Study network architectures, secure communication, intrusion detection, traffic analysis and protection of digital infrastructure.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">02</div>
+                    <div><h5>Digital Forensics &amp; Incident Response</h5><p>Explore digital evidence handling, forensic investigation methods, incident analysis and processes for responding to security events.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">03</div>
+                    <div><h5>Artificial Intelligence in Cyber Security</h5><p>Investigate responsible uses of machine learning for anomaly detection, threat classification, security automation and risk analysis.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">04</div>
+                    <div><h5>Application &amp; Web Security</h5><p>Examine secure software development, web application weaknesses, vulnerability assessment and practical defensive techniques.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">05</div>
+                    <div><h5>Cryptography &amp; Data Privacy</h5><p>Study encryption concepts, authentication, data protection, privacy-preserving systems and secure information sharing.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">06</div>
+                    <div><h5>Cloud, IoT &amp; Emerging Technologies</h5><p>Explore security and privacy challenges in cloud environments, connected devices, smart systems and emerging digital platforms.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">07</div>
+                    <div><h5>Cyber Threat Intelligence</h5><p>Understand threat actors, attack patterns, indicators of compromise and methods for turning security information into defensive insight.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="theme-card">
+                    <div class="theme-number">08</div>
+                    <div><h5>Cybersecurity Awareness &amp; Policy</h5><p>Research human factors, security awareness, governance, risk management, digital safety and responsible technology use.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESEARCH PROCESS -->
+<section class="section process-section">
+    <div class="container">
+        <span class="section-label">From Idea to Outcome</span>
+        <h2 class="section-title">Research &amp; Project Development</h2>
+        <p class="section-subtitle">A structured approach helps students turn a question into a well-documented academic or technical project.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-question-circle"></i></div>
+                    <h5>1. Identify a Problem</h5>
+                    <p>Select a relevant cybersecurity challenge and define a clear research question or project objective.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-search"></i></div>
+                    <h5>2. Review Existing Work</h5>
+                    <p>Study credible papers, documentation and previous approaches to understand the problem and research gap.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-flask"></i></div>
+                    <h5>3. Investigate &amp; Test</h5>
+                    <p>Plan a suitable method, perform authorized experiments and evaluate results carefully and ethically.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-file-alt"></i></div>
+                    <h5>4. Document Findings</h5>
+                    <p>Present the method, evidence, limitations and conclusions in a clear report or academic presentation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STUDENT RESEARCH -->
+<section class="section theme-section">
+    <div class="container">
+        <span class="section-label">Learning Through Research</span>
+        <h2 class="section-title">Student Research &amp; Final Year Projects</h2>
+        <p class="section-subtitle">Student projects provide an opportunity to apply classroom concepts to carefully scoped and supervised cybersecurity problems.</p>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h4>Undergraduate Research</h4>
+                    <p>Students can build research skills through technical reports, literature reviews, practical labs, case studies and guided investigations. Projects should have clear objectives, appropriate methods and measurable outcomes.</p>
+                    <ul>
+                        <li>Research question and project proposal</li>
+                        <li>Literature review and technical background</li>
+                        <li>Methodology, testing and evaluation</li>
+                        <li>Final report and presentation</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h4>Practical Cybersecurity Projects</h4>
+                    <p>Practical work may include defensive tools, security awareness solutions, controlled lab experiments, secure applications and analysis systems. All testing must be performed only on systems for which permission has been granted.</p>
+                    <ul>
+                        <li>Secure web and software development</li>
+                        <li>Network monitoring and defensive analysis</li>
+                        <li>Digital forensics learning exercises</li>
+                        <li>Privacy and data protection solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LABS AND FACILITIES -->
+<section class="section">
+    <div class="container">
+        <span class="section-label">Practical Learning</span>
+        <h2 class="section-title">Research Facilities &amp; Laboratories</h2>
+        <p class="section-subtitle">Practical learning environments can help students explore cybersecurity concepts through controlled exercises and supervised technical activities.</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h4>Network Security Labs</h4>
+                    <p>Learning activities can cover network configuration, traffic observation, defensive monitoring and secure network design.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-magnifying-glass"></i></div>
+                    <h4>Digital Forensics Labs</h4>
+                    <p>Controlled exercises can introduce evidence preservation, file-system analysis, investigation workflows and reporting.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h4>Application Security Labs</h4>
+                    <p>Students can learn secure coding, application testing and vulnerability remediation using authorized practice environments.</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4">
+            <div class="note-panel"><strong>Note:</strong> The areas above describe possible research and teaching activities. Add the department's confirmed laboratory names, equipment, facilities and available resources here when those details are finalized.</div>
+        </div>
+    </div>
+</section>
+
+<!-- PUBLICATIONS AND PROJECTS -->
+<section class="section theme-section">
+    <div class="container">
+        <span class="section-label">Research Output</span>
+        <h2 class="section-title">Publications &amp; Research Projects</h2>
+        <p class="section-subtitle">This section is prepared for verified faculty publications, conference papers, funded research, student projects and completed research work.</p>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+                    <h4>Research Publications</h4>
+                    <p>Showcase peer-reviewed journal articles, conference papers, book chapters and other scholarly contributions by department faculty and students.</p>
+                    <ul>
+                        <li>Paper title and author names</li>
+                        <li>Journal or conference name</li>
+                        <li>Publication year and DOI/link</li>
+                        <li>Short abstract or research summary</li>
+                    </ul>
+                    <p class="mt-3"><em>Verified publication records can be added here.</em></p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-diagram-project"></i></div>
+                    <h4>Research &amp; Innovation Projects</h4>
+                    <p>Present completed and ongoing research projects with their objectives, methods, outcomes, supervisors and participating students.</p>
+                    <ul>
+                        <li>Project title and research area</li>
+                        <li>Project status and duration</li>
+                        <li>Supervisor or research team</li>
+                        <li>Demonstration, report or project link</li>
+                    </ul>
+                    <p class="mt-3"><em>Confirmed department project details can be added here.</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ETHICS -->
+<section class="section">
+    <div class="container">
+        <span class="section-label">Responsible Research</span>
+        <h2 class="section-title">Research Ethics &amp; Responsible Practice</h2>
+        <p class="section-subtitle">Cybersecurity research must protect people, systems, information and the integrity of academic work.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-scale-balanced"></i></div>
+                    <h4>Authorization</h4>
+                    <p>Conduct security testing only with clear permission and within an approved scope.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+                    <h4>Privacy</h4>
+                    <p>Handle personal, confidential and sensitive information carefully and responsibly.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h4>Academic Integrity</h4>
+                    <p>Use accurate citations, acknowledge contributions and report findings honestly.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h4>Safe Disclosure</h4>
+                    <p>Report vulnerabilities through responsible channels and avoid exposing users or systems to harm.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COLLABORATION CTA -->
+<section class="section pt-0">
+    <div class="container">
+        <div class="highlight-band">
+            <h2>Connect, Collaborate &amp; Explore</h2>
+            <p>Academic collaboration and knowledge sharing can create valuable opportunities for students, faculty members and the wider cybersecurity community.</p>
+            <a href="index.html#contact"><i class="fas fa-envelope me-2"></i> Contact the Department</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    
+    <p class="mb-0">© 2026 Cyber Security Department, QUEST. All Rights Reserved.</p>
+    <p class="footer-credit">Developed by Mariam Khan</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Theme: synchronized with the other department pages
+function applyTheme(theme){
+    document.body.classList.toggle('dark-mode',theme==='dark');
+    const icon=document.getElementById('theme-icon');
+    if(icon) icon.className=theme==='dark'?'fas fa-sun':'fas fa-moon';
+}
+function toggleTheme(){
+    const newTheme=document.body.classList.contains('dark-mode')?'light':'dark';
+    localStorage.setItem('theme',newTheme);
+    applyTheme(newTheme);
+}
+document.addEventListener('DOMContentLoaded',function(){
+    applyTheme(localStorage.getItem('theme')||'light');
+});
+window.addEventListener('storage',function(event){
+    if(event.key==='theme') applyTheme(event.newValue||'light');
+});
+
+// Mobile sidebar
+function toggleSidebar(){
+    document.getElementById('sidebar').classList.add('active');
+    document.getElementById('sidebarOverlay').classList.add('active');
+}
+function closeSidebar(){
+    document.getElementById('sidebar').classList.remove('active');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+}
+document.addEventListener('keydown',function(event){
+    if(event.key==='Escape') closeSidebar();
+});
+</script>
+</body>
+</html>
